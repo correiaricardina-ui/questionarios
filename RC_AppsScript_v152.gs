@@ -4,6 +4,18 @@
 // Versão 72.0 — maio 2026
 //
 // ════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v153.0 — robustez de receção (nenhum instrumento muda de colunas nem de cotação)
+//   · HEADERS — removida a 2.ª definição de HEADERS['EDEQ'] (versão antiga de
+//     17 colunas, que anulava a de 21 colunas e não coincidia com buildRow). Só afeta a criação de
+//     uma aba EDEQ nova; ⚠ confirmar que o cabeçalho da aba EDEQ existente tem 21 colunas.
+//   · doPost — resolverAba_(): tolerância a maiúsculas/espaços/sufixo _vN no nome do instrumento
+//     (o mapa ABA continua a ter prioridade); antes devolvia 'Tipo desconhecido' e perdia a resposta.
+//   · doPost — LockService: escritas serializadas (upsert já não pode sobrepor-se a outro envio).
+//   · doPost — separador 'Registo_Erros' (criado automaticamente): TIPO_DESCONHECIDO, SEM_CODIGO,
+//     COLUNAS_DESALINHADAS, ALIAS_APROXIMADO e ERRO, com o payload recebido. Rever periodicamente.
+//   · Diff aditivo: buildRow, DEDUPE_KEYS, doGet, lerAba e verificarEntrega_ intactos.
+//
+// ════════════════════════════════════════════════════════════════════════
 // ALTERAÇÕES v152.0 — EMAR (Escala de Mitos do Amor Romântico; Grané-Morcillo, Costa-Ramalho,
 //   Pérez-Testor & Vall, 2025, CC BY 4.0; escala original Bonilla-Algovia & Rivas-Rivero, 2020)
 //   · 11 itens, escala 1-5, 2 fatores (Amor Idealizado 1-7; Amor Distorcido 8-11); descritiva,
@@ -4423,13 +4435,6 @@ var HEADERS = {
     'Respostas'
   ],
 
-  EDEQ: [
-    'Data', 'Código', 'Nome', 'DataNasc', 'Sexo',
-    'Restraint', 'EatingConcern', 'ShapeConcern', 'WeightConcern', 'Global',
-    'Q13_OBE', 'Q14_OBE_ctrl', 'Q15_dias', 'Q16_vomito', 'Q17_laxantes', 'Q18_exercicio',
-    'Respostas'
-  ],
-
   SEQ_C: [
     'Data', 'Código', 'NomeCriança', 'Idade', 'AnoEscolar', 'Género', 'Retenções',
     'AE_Acad', 'AE_Social', 'AE_Emoc', 'AE_Global',
@@ -7471,9 +7476,49 @@ function verificarEntrega_(e) {
 }
 
 
-function doPost(e) {
+// ── v153.0 · robustez de receção ─────────────────────────────────────────
+// Resolve o nome do instrumento com tolerância (maiúsculas, espaços, sufixo _vN).
+// Antes, um nome ligeiramente diferente devolvia 'Tipo desconhecido' e a resposta
+// perdia-se sem aviso. O mapa ABA continua a ter prioridade absoluta.
+function resolverAba_(tipo) {
+  var t = String(tipo === undefined || tipo === null ? '' : tipo).trim();
+  if (!t) return { aba: '', aprox: false };
+  if (ABA[t]) return { aba: ABA[t], aprox: false };
+  var cands = [t.toLowerCase(), t.toLowerCase().replace(/_v\d+$/, '')];
+  var keys = Object.keys(ABA);
+  for (var c = 0; c < cands.length; c++) {
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].toLowerCase() === cands[c]) return { aba: ABA[keys[i]], aprox: true };
+    }
+  }
+  return { aba: '', aprox: false };
+}
+
+// Regista ocorrências (erros e avisos) no separador 'Registo_Erros', com o payload
+// recebido (truncado), para que nenhuma resposta se perca sem rasto. Nunca lança erro.
+function registarOcorrencia_(tipo, codigo, motivo, raw) {
   try {
-    var raw = (e.postData && e.postData.contents) ? e.postData.contents : '';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName('Registo_Erros');
+    if (!sh) {
+      sh = ss.insertSheet('Registo_Erros');
+      sh.appendRow(['Quando', 'Tipo', 'Código', 'Ocorrência', 'Payload (truncado)']);
+      sh.getRange(1, 1, 1, 5).setBackground('#3B5A7A').setFontColor('white').setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([
+      Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss'),
+      String(tipo || ''), String(codigo || ''), String(motivo || ''),
+      String(raw || '').substring(0, 45000)
+    ]);
+  } catch (e2) { /* o registo nunca pode impedir a receção */ }
+}
+
+
+function doPost(e) {
+  var raw = '', tipoLog = '', lock = null;
+  try {
+    raw = (e.postData && e.postData.contents) ? e.postData.contents : '';
     var payload = JSON.parse(raw);
 
     var tipo, d;
@@ -7485,10 +7530,30 @@ function doPost(e) {
       d    = payload;
     }
 
-    var abaNome = ABA[tipo];
-    if (!abaNome) return jsonResponse({ status: 'error', message: 'Tipo desconhecido: ' + tipo });
+    tipoLog = tipo;
+    var res = resolverAba_(tipo);
+    var abaNome = res.aba;
+    if (!abaNome) {
+      registarOcorrencia_(tipo, '', 'TIPO_DESCONHECIDO — resposta NÃO gravada', raw);
+      return jsonResponse({ status: 'error', message: 'Tipo desconhecido: ' + tipo });
+    }
+    if (res.aprox) registarOcorrencia_(tipo, '', 'ALIAS_APROXIMADO → gravado em ' + abaNome, '');
+
+    // v153.0 · serializa as escritas (o upsert lê e escreve; dois envios em simultâneo
+    // podiam sobrepor-se). Se não for possível obter o bloqueio, grava na mesma.
+    try { lock = LockService.getScriptLock(); lock.waitLock(25000); } catch (eL) { lock = null; }
+
     var sh  = getOrCreateSheet(abaNome);
     var row = buildRow(abaNome, d);
+
+    // v153.0 · avisos (a linha é gravada na mesma): sem código → o RC não a associa;
+    // nº de colunas diferente do cabeçalho → colunas desalinhadas.
+    var hdrs = HEADERS[abaNome] || [];
+    var iCodW = -1;
+    for (var h = 0; h < hdrs.length; h++) { if (/^c[oó]digo/i.test(String(hdrs[h]))) { iCodW = h; break; } }
+    var codW = iCodW >= 0 ? String(row[iCodW] === undefined || row[iCodW] === null ? '' : row[iCodW]).trim() : '';
+    if (iCodW >= 0 && !codW) registarOcorrencia_(tipo, '', 'SEM_CODIGO — gravada, mas o RC não a consegue associar a um paciente', raw);
+    if (hdrs.length && row.length !== hdrs.length) registarOcorrencia_(tipo, codW, 'COLUNAS_DESALINHADAS — buildRow=' + row.length + ' / HEADERS=' + hdrs.length, raw);
 
     // ── v112.0 · DIVA-5: forçar a coluna 'Respostas' a texto literal ───────
     // Âmbito deliberadamente limitado ao DIVA5 — nenhum outro instrumento
@@ -7513,7 +7578,10 @@ function doPost(e) {
     }
     return jsonResponse({ status: 'ok', aba: abaNome, updated: updated });
   } catch(err) {
+    registarOcorrencia_(tipoLog, '', 'ERRO — ' + err.toString(), raw);
     return jsonResponse({ status: 'error', message: err.toString() });
+  } finally {
+    try { if (lock) lock.releaseLock(); } catch (eR) {}
   }
 }
 

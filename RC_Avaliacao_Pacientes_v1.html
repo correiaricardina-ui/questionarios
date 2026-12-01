@@ -1932,7 +1932,7 @@ const RC_NC_G = {
                 'CTRF_15':['Informante'],'BRIEF_Pais':['NomeRespondente'],'BRIEF_Professores':['Professor'],
                 'SCARED_R_CRIANCA':['NomeInformante'],'SCARED_R_PAIS':['NomeInformante'],
                 'SPAS_Pais':['NomeInformante'],'SPAS_Prof':['NomeInformante'],
-                'ABAS3_PAIS':['NomeCrianca','NomeInformante'],'ABAS3_PROF':['NomeCrianca','NomeInformante'],'ABAS3_ADULT':['NomeCrianca','NomeInformante'],'ABAS3_05':['Informante'],'ABAS3_05P':['Informante'],
+                'ABAS3_PAIS':['NomeCrianca','NomeInformante'],'ABAS3_PROF':['NomeCrianca','NomeInformante'],'ABAS3_ADULT':[],'ABAS3_05':['Informante'],'ABAS3_05P':['Informante'],
                 'QEDP':['Informante','NomeInformante'],'QC_Coparentalidade':['NomeRespondente','Respondente'],
                 'FAD_GF':['Relação','Nome Respondente'],'FAD_60':['Relação','Nome Respondente'],
                 'CONNERS3P_FULL':['Relação','NomeInformante'],'CONNERS3T_FULL':['Relação','NomeInformante'],
@@ -1970,13 +1970,13 @@ const RC_NC_G = {
                 'ANAMNESE_HP':['NomeRespondente','Relação'],
                 'PAIA':['NomeRespondente'],
                 'PAI':['NomeRespondente'],
-                'IPP_R':['NomeRespondente'],
+                'IPP_R':[],   // fix 27/11/2026: aba sem coluna de nome; basta o código
                 'SDS_Holland':['NomeCriança'],
                 'JTCI_92':['NomeInformante'],
                 'NEOPIR':['NomeInformante'],
                 'CSSRS':[],
                 // ── BSI — respondente único, basta código ──
-                'BSI':['NomeRespondente'],
+                'BSI':[],   // fix 27/11/2026: a aba BSI não tem coluna NomeRespondente (tem NomeInquirido) → nunca correspondia; respondente único, basta o código
                 // EDE-Q — respondente único (o próprio paciente), basta o código
                 'EDEQ':[],
                 // SEQ-C — respondente único (aluno), NomeCriança identifica
@@ -2128,9 +2128,11 @@ function rcMatchResp(row, aba, recip){
   const nCols = RC_NC_G[aba]||[]; const rCols = RC_RC_G[aba]||[];
   if(nCols.length===0 && rCols.length===0) return true;
   const nVals = nCols.map(c=>String(row[c]||'').toLowerCase().trim()).filter(Boolean);
-  if(nVals.length>0) return nVals.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(nVals, recip);
   const rVals = rCols.map(c=>String(row[c]||'').toLowerCase().trim()).filter(Boolean);
-  if(rVals.length>0) return rVals.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(rVals, recip);
+  // fix 27/11/2026: o nome e a relação avaliam-se em conjunto (antes, um nome próprio preenchido
+  // impedia que a coluna «Relação» — ex.: «Mãe» — fosse considerada, e a resposta nunca era associada).
+  const todos = nVals.concat(rVals);
+  if(todos.length>0) return todos.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(todos, recip);
   return rcPapelGenerico(aba, recip);
 }
 // Papéis docentes equivalentes: «Professor(a)», «Diretor(a) de turma», «Educador(a)», «Titular»
@@ -2234,6 +2236,28 @@ function rcReconciliar(patientId, sheetData){
         }
       }
     });
+    // fix 27/11/2026 · 2.ª passagem: se todas as aplicações desta aba/paciente são para o MESMO
+    // destinatário, qualquer linha com o código do paciente (não anterior ao pedido) é a resposta,
+    // mesmo que o nome/relação gravado no Sheet não coincida com o destinatário (nome em branco,
+    // nome próprio em vez de «Mãe», etc.). Com destinatários diferentes (ex.: mãe e pai) NÃO se
+    // aplica, para não atribuir a resposta de um ao outro — fica para confirmação manual.
+    const _dest = {}; idxs.forEach(i => { _dest[String(assignments[i].recipient || '').toLowerCase().trim()] = 1; });
+    if(Object.keys(_dest).length === 1){
+      idxs.forEach(i => {
+        const a = assignments[i];
+        if(a.rowKey) return;
+        const ad = rcDiaAtribuicao(a);
+        const cand = rows.find(r => !usadas[r.key] && (!ad || !r.dia || r.dia.getTime() >= ad.getTime()));
+        if(cand){
+          usadas[cand.key] = true;
+          a.rowKey = cand.key;
+          if(a.status !== 'received') a.status = 'received';
+          if(!a.sentAt) a.sentAt = a.assignedAt || agora;
+          a.receivedAt = cand.dia ? rcMeioDia(cand.dia) : (a.receivedAt || agora);
+          changed = true;
+        }
+      });
+    }
   });
   if(changed) store.set('assignments_' + patientId, assignments);
   return changed;
