@@ -682,6 +682,32 @@ const QID_TO_ABA = {
   'q_kfq': 'KFQ',
   // ── EMAR · Escala de Mitos do Amor Romântico (v152) ──
   'q_emar': 'EMAR',
+  // ── CDDQ (v154) ──
+  'q_cddq': 'CDDQ',
+  // ── CAAS (v155) ──
+  'q_caas': 'CAAS',
+  // ── ECDC-RC (v156) ──
+  'q_ecdc_rc': 'ECDC_RC',
+  // ── ASA27_1517 (v157) ──
+  'q_asa27j': 'ASA27_1517',
+  // ── ASI3 (v158) ──
+  'q_asi3': 'ASI3',
+  // ── EADS21 (v159) ──
+  'q_eads21': 'EADS21',
+  // ── ROII (v160) ──
+  'q_roii': 'ROII',
+  // ── CHOCI_RS (v161) ──
+  'q_choci_rs': 'CHOCI_RS',
+  // ── EADS21_1517 (v162) ──
+  'q_eads21j': 'EADS21_1517',
+  // ── NJRE_Q_R (v163) ──
+  'q_njre_qr': 'NJRE_Q_R',
+  // ── OCTCDQ (v164) ──
+  'q_octcdq': 'OCTCDQ',
+  // ── PRAG (v166) ──
+  'q_prag': 'PRAG',
+  // ── ASA27 (v157) ──
+  'q_asa27': 'ASA27',
   // ── ICCN · Inventário Clínico de Conflitos no Namoro (v151) ──
   'q_iccn': 'ICCN',
   // ── FSSIP-PT · Levantamento de Medos (pais) (v149) ──
@@ -1007,6 +1033,45 @@ const SYNC_KEY_TO_ABA = {
   // ── EMAR (v152) ──
   'emar': 'EMAR',
   'EMAR': 'EMAR',
+  // ── CDDQ (v154) ──
+  'cddq': 'CDDQ',
+  'CDDQ': 'CDDQ',
+  // ── CAAS (v155) ──
+  'caas': 'CAAS',
+  'CAAS': 'CAAS',
+  // ── ECDC-RC (v156) ──
+  'ecdc_rc': 'ECDC_RC',
+  'ECDC_RC': 'ECDC_RC',
+  // ── ASA27_1517 (v157) ──
+  'asa27j': 'ASA27_1517',
+  'ASA27_1517': 'ASA27_1517',
+  // ── ASI3 (v158) ──
+  'asi3': 'ASI3',
+  'ASI3': 'ASI3',
+  // ── EADS21 (v159) ──
+  'eads21': 'EADS21',
+  'EADS21': 'EADS21',
+  // ── ROII (v160) ──
+  'roii': 'ROII',
+  'ROII': 'ROII',
+  // ── CHOCI_RS (v161) ──
+  'choci_rs': 'CHOCI_RS',
+  'CHOCI_RS': 'CHOCI_RS',
+  // ── EADS21_1517 (v162) ──
+  'eads21j': 'EADS21_1517',
+  'EADS21_1517': 'EADS21_1517',
+  // ── NJRE_Q_R (v163) ──
+  'njre_qr': 'NJRE_Q_R',
+  'NJRE_Q_R': 'NJRE_Q_R',
+  // ── OCTCDQ (v164) ──
+  'octcdq': 'OCTCDQ',
+  'OCTCDQ': 'OCTCDQ',
+  // ── PRAG (v166) ──
+  'prag': 'PRAG',
+  'PRAG': 'PRAG',
+  // ── ASA27 (v157) ──
+  'asa27': 'ASA27',
+  'ASA27': 'ASA27',
   // ── ICCN (v151) ──
   'iccn': 'ICCN',
   'ICCN': 'ICCN',
@@ -2330,6 +2395,19 @@ function initCatalog() {
     { id:'q_kfq', name:'KFQ-PT — Levantamento de Medos para a Criança (Koala Fear Questionnaire; versão adaptada em português europeu, aplicada pela psicóloga)', dest:['Paciente','Criança avaliada'], link:'https://correiaricardina-ui.github.io/questionarios/KFQ_PT_v1.html', syncKey:'kfq', area:'Ansiedade, Depressão & Internalização', ageRange:'4–6 anos (aplicação individual pela psicóloga, com cartões e escala de três rostos)', objective:'Levantamento dos medos da criança, aplicado individualmente pela psicóloga com cartões ilustrados e uma escala de três rostos: 31 situações cotadas 1 (sem medo), 2 (algum medo) ou 3 (muito medo), com registo de omissões pela clínica (O) e de recusas ou ausência de resposta (R). Total KFQ (31 a 93, só com os 31 itens respondidos), média por item, número de itens com «muito medo», padrão de resposta uniforme, leitura global por bandas descritivas (a partir de 21 itens), oito domínios descritivos (não validados fatorialmente) e alerta de perfil focal. Comparação exploratória do total com as médias de crianças holandesas de 4 a 6 anos (Muris et al., 2003), sem normas portuguesas e sem valor classificatório. Inclui módulo do caso (M1–M5 editáveis e X1–X10 com os medos escritos pelos pais), fora do total e dos domínios, e cruzamento descritivo pais–criança com o FSSIP-PT. A interpretação clínica é da psicóloga.', domains:['Total KFQ (31–93)','Média por item','Itens com «muito medo»','Padrão de resposta uniforme','A. Perigo, violência e morte','B. Imaginário e escuro','C. Animais (selvagens e pequenos)','D. Alturas e movimento','E. Família e separação','F. Saúde e procedimentos','G. Avaliação social','H. Cães e aves','Módulo do caso (M1–M5 e X1–X10)','Cruzamento pais–criança (FSSIP × KFQ)'], ageMin:48, ageMax:83 },
     { id:'q_fssip', name:'FSSIP-PT — Levantamento de Medos para Pais (Fear Survey Schedule for Infants-Preschoolers; versão dos pais em português europeu)', dest:['Mãe','Pai','Enc. Educação','Cuidador'], link:'https://correiaricardina-ui.github.io/questionarios/FSSIP_PT_v1.html', syncKey:'fssip', area:'Ansiedade, Depressão & Internalização', ageRange:'2–6 anos (respondido pelos pais ou cuidadores)', objective:'Levantamento dos medos da criança pequena, respondido pelos pais ou cuidadores: 92 situações cotadas 0 (nenhum), 1 (algum) ou 2 (muito). Fear Score (FS = soma, 0–184), HIFS (número de itens com intensidade «muito»), número e percentagem de medos assinalados, intensidade média nos medos presentes e leitura global por bandas descritivas, com onze domínios descritivos (não validados fatorialmente) e alerta de medo focal. Inclui módulo do caso (cinco situações editáveis), pergunta sobre outros medos e até dez medos escritos pelos pais, fora do FS, do HIFS e dos domínios. Comparação exploratória com amostras de referência dos EUA (Warren et al.) e do Brasil (controlo e clínica), sem normas portuguesas e sem valor classificatório. A interpretação clínica é da psicóloga.', domains:['Fear Score FS (0–184)','HIFS — itens «muito»','Medos assinalados (n e %)','Intensidade média nos medos presentes','A. Sons e fenómenos intensos','B. Água e banho','C. Animais','D. Escuro, noite e imaginário','E. Separação e segurança','F. Lesão, saúde e procedimentos','G. Perigo físico, violência e catástrofe','H. Altura, espaços fechados e transportes','I. Avaliação social e autoridade','J. Desconhecidos e situações sociais','K. Novidade, rotina e sujidade','Módulo do caso e outros medos'], ageMin:24, ageMax:83 },
     { id:'q_emar', name:'EMAR — Escala de Mitos do Amor Romântico (autorrelato, aplicado em sessão; módulo opcional, independente do ICCN)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/EMAR_v1.html', syncKey:'emar', area:'Risco, Autolesão & Psicopatologia Geral', ageRange:'13–19 anos (autorrelato, aplicação em sessão; validada em 18–30 anos, extensão sem evidência)', objective:'Escala de crenças em autorrelato, aplicada em sessão, sobre mitos do amor romântico (Scale of Myths of Romantic Love, Bonilla-Algovia & Rivas-Rivero, 2020; versão portuguesa EMAR, Grané-Morcillo, Costa-Ramalho, Pérez-Testor & Vall, 2025). 11 afirmações na escala de 1 a 5 (discordo totalmente a concordo plenamente), em dois fatores: Amor Idealizado (itens 1–7) e Amor Distorcido (itens 8–11). Descritiva, validada em adultos de 18 a 30 anos, sem normas nem pontos de corte e sem validação em adolescentes: a média de cada fator é lida face ao ponto médio (3) e, a título contextual e não vinculativo, face à amostra publicada. Os itens 9, 10 e 11 com concordância (resposta 4 ou 5) são tópicos de entrevista, não alertas de risco. Módulo opcional, independente do ICCN. Não diagnostica nem avalia comportamentos ou risco; a interpretação clínica é da psicóloga.', domains:['Amor Idealizado (itens 1–7; soma 7–35)','Amor Distorcido (itens 8–11; soma 4–20)','Total (11–55; descritivo)','Concordância por item (resposta 4–5)','Tópicos de entrevista (itens 9, 10 e 11)','Referência publicada por fator e género (contextual)'], ageMin:156, ageMax:239 },
+    { id:'q_cddq', name:'CDDQ — Dificuldades na escolha de carreira (Gati & Osipow; autorrelato)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/CDDQ_v1.html', syncKey:'cddq', area:'Orientação Vocacional & Inteligências', ageRange:'≥ 14 anos (a partir do 9.º ano)', objective:'Descrever as dificuldades na tomada de decisão de carreira. Resultado descritivo, tradução de trabalho não validada; referência portuguesa apenas para o 9.º ano.', domains:['Falta de motivação','Indecisão geral','Crenças disfuncionais','Informação: processo','Informação: próprio','Informação: profissões','Informação: fontes adicionais','Informação duvidosa','Conflitos internos','Conflitos externos'], ageMin:168, ageMax:null },
+    { id:'q_caas', name:'CAAS — Adaptabilidade de carreira (Savickas & Porfeli; 24 itens, autorrelato)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/CAAS_v1.html', syncKey:'caas', area:'Orientação Vocacional & Inteligências', ageRange:'≥ 14 anos (a partir do 9.º ano)', objective:'Descrever os recursos de adaptabilidade de carreira. Leitura relativa entre as quatro escalas, sem pontos de corte nem normas portuguesas para esta forma; tradução de trabalho não validada.', domains:['Preocupação','Controlo','Curiosidade','Confiança'], ageMin:168, ageMax:null },
+    { id:'q_ecdc_rc', name:'ECDC-RC — Confiança na decisão de carreira (25 itens, autorrelato; exploratória)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/ECDC_RC_v1.html', syncKey:'ecdc_rc', area:'Orientação Vocacional & Inteligências', ageRange:'≥ 14 anos (a partir do 9.º ano)', objective:'Descrever a confiança percebida em tarefas de decisão de carreira. Instrumento original, exploratório, sem estudos psicométricos; leitura relativa entre cinco domínios. Não é a CDSE-SF.', domains:['Autoavaliação','Informação','Objetivos','Planeamento','Resolução de problemas'], ageMin:168, ageMax:null },
+    { id:'q_asa27j', name:'ASA-27 — Ansiedade de separação, 15–17 anos (27 itens, autorrelato; exploratória)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/ASA27_1517_v1.html', syncKey:'asa27j', area:'Ansiedade, Depressão & Internalização', ageRange:'15–17 anos', objective:'Descrever a frequência de sintomas de ansiedade de separação dos 15 aos 17 anos. Adaptação etária exploratória, sem validação em adolescentes, normas ou pontos de corte.', domains:['Total (0–81)','Itens a explorar'], ageMin:180, ageMax:215 },
+    { id:'q_asi3', name:'ASI-3 — Índice de Sensibilidade à Ansiedade-3 (18 itens, autorrelato; adultos)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/ASI3_v1.html', syncKey:'asi3', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Avaliar o medo das sensações de ativação (físicas, cognitivas e sociais) no adulto. Rastreio de vulnerabilidade à ansiedade (Índice Global > 22); não é diagnóstico.', domains:['Preocupações físicas','Preocupações cognitivas','Preocupações sociais','Índice Global'], ageMin:216, ageMax:null },
+    { id:'q_eads21', name:'EADS-21 — Escalas de Ansiedade, Depressão e Stress (21 itens, autorrelato; adultos)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/EADS21_v1.html', syncKey:'eads21', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Rastrear sintomas de depressão, ansiedade e stress na última semana no adulto. Classificação descritiva do manual original (não validada em Portugal); não é diagnóstico nem avalia risco suicida.', domains:['Depressão','Ansiedade','Stress'], ageMin:216, ageMax:null },
+    { id:'q_roii', name:'ROII — Inventário de Intrusões Obsessivas, Revisto, Parte 1 (36 itens, autorrelato; adultos)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/ROII_v1.html', syncKey:'roii', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Descrever a frequência de intrusões mentais de tipo obsessivo no adulto. Não mede sofrimento nem gravidade, não rastreia POC e não é diagnóstico.', domains:['Total','Tipo I (autógenas)','Tipo II (reativas)','F1 Agressão contra outras pessoas','F2 Sexo/embaraço','F3 Autoagressão','F4 Agressão na condução','F5 Moralmente repreensíveis','F6 Delitos','F7 Ordem','F8 Contaminação','F9 Dúvidas'], ageMin:216, ageMax:null },
+    { id:'q_choci_rs', name:'ChOCI-R-S — Inventário Obsessivo-Compulsivo para Crianças e Jovens, Revisto (38 itens, autorrelato; 7–17 anos; exploratória)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/ChOCI_R_S_v1.html', syncKey:'choci_rs', area:'Ansiedade, Depressão & Internalização', ageRange:'7–17 anos', objective:'Avaliar sintomas e prejuízo de compulsões e obsessões em jovens com POC confirmada ou suspeita. Tradução exploratória; descritores de amostra clínica, sem pontos de corte; não é diagnóstico.', domains:['Sintomas totais','Sintomas · compulsões','Sintomas · obsessões','Prejuízo total','Prejuízo · compulsões','Prejuízo · obsessões'], ageMin:84, ageMax:215 },
+    { id:'q_eads21j', name:'EADS-21 — Ansiedade, Depressão e Stress, 15–17 anos (21 itens, autorrelato; exploratória)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/EADS21_1517_v1.html', syncKey:'eads21j', area:'Ansiedade, Depressão & Internalização', ageRange:'15–17 anos', objective:'Rastrear sintomas de depressão, ansiedade e stress na última semana dos 15 aos 17 anos. Adaptação exploratória, sem normas nem classificação de gravidade; não é diagnóstico nem avalia risco suicida.', domains:['Depressão','Ansiedade','Stress'], ageMin:180, ageMax:215 },
+    { id:'q_njre_qr', name:'NJRE-Q-R — Experiências «Não Completamente Corretas», Revisto (19 itens, autorrelato; adultos; exploratória)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/NJRE_Q_R_v1.html', syncKey:'njre_qr', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Descrever experiências de que algo não está como deveria (último mês) e a gravidade da mais recente no adulto. Tradução exploratória, sem normas nem pontos de corte; não rastreia POC e não é diagnóstico.', domains:['Experiências referidas','Gravidade'], ageMin:216, ageMax:null },
+    { id:'q_octcdq', name:'OC-TCDQ — Dimensões Nucleares do Traço Obsessivo-Compulsivo (20 itens, autorrelato; adultos; exploratória)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/OC_TCDQ_v1.html', syncKey:'octcdq', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Descrever os traços de incompletude e de evitamento de dano no adulto. Tradução exploratória, sem normas nem pontos de corte; chave dos itens inferida; não mede sintomas e não é diagnóstico.', domains:['Incompletude','Evitamento de dano','Total'], ageMin:216, ageMax:null },
+    { id:'q_prag', name:'PRAG — Bateria informal de Pragmática e Cognição Social (6 blocos; aplicação clínica; 8–18 anos; experimental)', dest:['Aplicador clínico'], link:'https://correiaricardina-ui.github.io/questionarios/PRAG_Bateria_Pragmatica_v2.html', syncKey:'prag', area:'Neurodesenvolvimento', ageRange:'8–18 anos', objective:'Observar a pragmática e a cognição social com aplicação, gravação e validação pelo clínico. Instrumento informal, sem normas; não é diagnóstico.', domains:['Linguagem figurada','Implicaturas e pedidos indiretos','Teoria da mente avançada','Ajuste de registo','Role-play','Conversação'], ageMin:96, ageMax:227 },
+    { id:'q_asa27', name:'ASA-27 — Ansiedade de separação no adulto (27 itens, autorrelato)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/ASA27_v1.html', syncKey:'asa27', area:'Ansiedade, Depressão & Internalização', ageRange:'18–80 anos', objective:'Descrever a frequência de sintomas de ansiedade de separação no adulto. Adaptação linguística PT-PT (não é a versão validada de 2021); sem normas nem pontos de corte.', domains:['Total (0–81)','Itens a explorar'], ageMin:216, ageMax:971 },
     { id:'q_iccn', name:'ICCN — Inventário Clínico de Conflitos no Namoro (modelo CADRI; autorrelato do adolescente, aplicado em sessão)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/ICCN_v1.html', syncKey:'iccn', area:'Risco, Autolesão & Psicopatologia Geral', ageRange:'13–19 anos (autorrelato, aplicação em sessão)', objective:'Inventário clínico de rastreio, em autorrelato do adolescente e aplicado em sessão, sobre conflitos e comportamentos abusivos no namoro, segundo o modelo CADRI (Wolfe et al., 2001; CADRI-P, Lucas, Pinheiro & Simões, 2017), com itens de redação original. 36 situações em cinco subescalas (violência física, verbal-emocional, relacional e de poder, no ciberespaço e sexual), cada uma respondida em duas direções (eu fiz / o(a) parceiro(a) fez) na escala N/A/F (nunca, às vezes, frequentemente = 0/1/2). Total 0–72 por direção. Inclui 10 estratégias positivas de resolução de conflitos, fora do total. Sem normas nem pontos de corte: o nível de alerta (vermelho, amarelo, sem alertas de item, sem comportamentos) deriva de regras de item e de sinais de validade, e orienta a entrevista e o protocolo de risco, não substitui a avaliação clínica. Comparação indicativa, não normativa, com a Tabela 5 do CADRI-P para violência física, verbal-emocional e sexual. A interpretação clínica é da psicóloga.', domains:['Violência física (0–14)','Violência verbal-emocional (0–18)','Violência relacional e de poder (0–16)','Violência no ciberespaço (0–14)','Violência sexual (0–10)','Total por direção (0–72)','Estratégias positivas (0–20, fora do total)','Nível de alerta por direção'], ageMin:156, ageMax:239 },
     // ── PHQ-15 · Questionário de Sintomas Somáticos (v140) — 3 versões; ageMin/ageMax em MESES ──
     { id:'q_phq15_p', name:'PHQ-15 — Questionário de Sintomas Somáticos (Parental · Pais/Cuidadores)', dest:['Mãe','Pai','Enc. Educação'], link:'https://correiaricardina-ui.github.io/questionarios/PHQ15_Pais_v1.html', syncKey:'phq15_p', area:'Ansiedade, Depressão & Internalização', ageRange:'6–17 anos', objective:'Rastreio e caracterização de sintomas somáticos (PHQ-15; Kroenke, Spitzer & Williams, 2002): 15 sintomas físicos (14 na versão masculina/pediátrica conforme aplicável) avaliados nos últimos 7 dias em três níveis (0 = nada, 1 = pouco, 2 = muito incomodado). Pontuação bruta 0–30 (proporcional 0–30 quando há itens em falta, válida com no máximo 25% de itens em falta); níveis 0–4 mínima, 5–9 baixa, 10–14 média, 15–30 elevada. É RASTREIO e NÃO diagnóstico. Em adultos, ≥ 3 itens «muito incomodado(a)» é indicador associado a perturbação somatoforme (sensibilidade 78%, especificidade 71%); em idade pediátrica é meramente descritivo e a sua validade não foi verificada. Agrupamentos de sintomas (dor, gastrointestinal, cardiorrespiratório/autonómico, fadiga e sono, ginecológico/sexual) são descritivos. Paleta azul; o vermelho aparece apenas na sinalização binária do indicador de 3 ou mais itens no adulto.', domains:['Pontuação bruta (0–30)','Proporcional (0–30)','Nível de gravidade','Itens «muito incomodado(a)»','Indicador ≥ 3 itens','Agrupamentos de sintomas'], ageMin:72, ageMax:215 },
@@ -3791,6 +3869,19 @@ function initCatalog() {
       'q_chede': { link:'https://correiaricardina-ui.github.io/questionarios/ChEDE_v1.html', syncKey:'chede' },
       'q_kfq': { link:'https://correiaricardina-ui.github.io/questionarios/KFQ_PT_v1.html', syncKey:'kfq' },
       'q_emar': { link:'https://correiaricardina-ui.github.io/questionarios/EMAR_v1.html', syncKey:'emar' },
+      'q_cddq': { link:'https://correiaricardina-ui.github.io/questionarios/CDDQ_v1.html', syncKey:'cddq' },
+      'q_caas': { link:'https://correiaricardina-ui.github.io/questionarios/CAAS_v1.html', syncKey:'caas' },
+      'q_ecdc_rc': { link:'https://correiaricardina-ui.github.io/questionarios/ECDC_RC_v1.html', syncKey:'ecdc_rc' },
+      'q_asa27j': { link:'https://correiaricardina-ui.github.io/questionarios/ASA27_1517_v1.html', syncKey:'asa27j' },
+      'q_asi3': { link:'https://correiaricardina-ui.github.io/questionarios/ASI3_v1.html', syncKey:'asi3' },
+      'q_eads21': { link:'https://correiaricardina-ui.github.io/questionarios/EADS21_v1.html', syncKey:'eads21' },
+      'q_roii': { link:'https://correiaricardina-ui.github.io/questionarios/ROII_v1.html', syncKey:'roii' },
+      'q_choci_rs': { link:'https://correiaricardina-ui.github.io/questionarios/ChOCI_R_S_v1.html', syncKey:'choci_rs' },
+      'q_eads21j': { link:'https://correiaricardina-ui.github.io/questionarios/EADS21_1517_v1.html', syncKey:'eads21j' },
+      'q_njre_qr': { link:'https://correiaricardina-ui.github.io/questionarios/NJRE_Q_R_v1.html', syncKey:'njre_qr' },
+      'q_octcdq': { link:'https://correiaricardina-ui.github.io/questionarios/OC_TCDQ_v1.html', syncKey:'octcdq' },
+      'q_prag': { link:'https://correiaricardina-ui.github.io/questionarios/PRAG_Bateria_Pragmatica_v2.html', syncKey:'prag' },
+      'q_asa27': { link:'https://correiaricardina-ui.github.io/questionarios/ASA27_v1.html', syncKey:'asa27' },
       'q_iccn': { link:'https://correiaricardina-ui.github.io/questionarios/ICCN_v1.html', syncKey:'iccn' },
       'q_fssip': { link:'https://correiaricardina-ui.github.io/questionarios/FSSIP_PT_v1.html', syncKey:'fssip' },
       // ── PHQ-15 (v140) ──
@@ -4243,6 +4334,142 @@ function initCatalog() {
         store.set('q_kfq', _kfqDefault);
         store.set('q_' + 'q_kfq', _kfqDefault);
         catalog.push('q_kfq');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ECDC-RC · Confiança na decisão de carreira (v156) ──
+    if(!catalog.includes('q_ecdc_rc')) {
+      const _ecdcDefault = defaults.find(d => d.id === 'q_ecdc_rc');
+      if(_ecdcDefault) {
+        store.set('q_ecdc_rc', _ecdcDefault);
+        store.set('q_' + 'q_ecdc_rc', _ecdcDefault);
+        catalog.push('q_ecdc_rc');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ASA27 (v157) ──
+    if(!catalog.includes('q_asa27')) {
+      const _d_asa27 = defaults.find(d => d.id === 'q_asa27');
+      if(_d_asa27) {
+        store.set('q_asa27', _d_asa27);
+        store.set('q_' + 'q_asa27', _d_asa27);
+        catalog.push('q_asa27');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ASA27_1517 (v157) ──
+    if(!catalog.includes('q_asa27j')) {
+      const _d_asa27j = defaults.find(d => d.id === 'q_asa27j');
+      if(_d_asa27j) {
+        store.set('q_asa27j', _d_asa27j);
+        store.set('q_' + 'q_asa27j', _d_asa27j);
+        catalog.push('q_asa27j');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ASI3 (v158) ──
+    if(!catalog.includes('q_asi3')) {
+      const _d_asi3 = defaults.find(d => d.id === 'q_asi3');
+      if(_d_asi3) {
+        store.set('q_asi3', _d_asi3);
+        store.set('q_' + 'q_asi3', _d_asi3);
+        catalog.push('q_asi3');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EADS21 (v159) ──
+    if(!catalog.includes('q_eads21')) {
+      const _d_eads21 = defaults.find(d => d.id === 'q_eads21');
+      if(_d_eads21) {
+        store.set('q_eads21', _d_eads21);
+        store.set('q_' + 'q_eads21', _d_eads21);
+        catalog.push('q_eads21');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ROII (v160) ──
+    if(!catalog.includes('q_roii')) {
+      const _d_roii = defaults.find(d => d.id === 'q_roii');
+      if(_d_roii) {
+        store.set('q_roii', _d_roii);
+        store.set('q_' + 'q_roii', _d_roii);
+        catalog.push('q_roii');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── ROII v2 (v165): atualiza os domínios gravados, só se ainda forem os da v1 ──
+    ['q_roii','q_q_roii'].forEach(function(k){
+      const _e = store.get(k);
+      const _d = defaults.find(d => d.id === 'q_roii');
+      if(_e && _d && Array.isArray(_e.domains) && _e.domains.join('|') === ['Total','Tipo I (autógenas)','Tipo II (reativas)','Dúvidas','Contaminação','Ordem'].join('|')) { _e.domains = _d.domains.slice(); store.set(k, _e); }
+    });
+    // ── CHOCI_RS (v161) ──
+    if(!catalog.includes('q_choci_rs')) {
+      const _d_choci_rs = defaults.find(d => d.id === 'q_choci_rs');
+      if(_d_choci_rs) {
+        store.set('q_choci_rs', _d_choci_rs);
+        store.set('q_' + 'q_choci_rs', _d_choci_rs);
+        catalog.push('q_choci_rs');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EADS21_1517 (v162) ──
+    if(!catalog.includes('q_eads21j')) {
+      const _d_eads21j = defaults.find(d => d.id === 'q_eads21j');
+      if(_d_eads21j) {
+        store.set('q_eads21j', _d_eads21j);
+        store.set('q_' + 'q_eads21j', _d_eads21j);
+        catalog.push('q_eads21j');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── NJRE_Q_R (v163) ──
+    if(!catalog.includes('q_njre_qr')) {
+      const _d_njre_qr = defaults.find(d => d.id === 'q_njre_qr');
+      if(_d_njre_qr) {
+        store.set('q_njre_qr', _d_njre_qr);
+        store.set('q_' + 'q_njre_qr', _d_njre_qr);
+        catalog.push('q_njre_qr');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── OCTCDQ (v164) ──
+    if(!catalog.includes('q_octcdq')) {
+      const _d_octcdq = defaults.find(d => d.id === 'q_octcdq');
+      if(_d_octcdq) {
+        store.set('q_octcdq', _d_octcdq);
+        store.set('q_' + 'q_octcdq', _d_octcdq);
+        catalog.push('q_octcdq');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── PRAG (v166) ──
+    if(!catalog.includes('q_prag')) {
+      const _d_prag = defaults.find(d => d.id === 'q_prag');
+      if(_d_prag) {
+        store.set('q_prag', _d_prag);
+        store.set('q_' + 'q_prag', _d_prag);
+        catalog.push('q_prag');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── CAAS · Adaptabilidade de carreira (v155) ──
+    if(!catalog.includes('q_caas')) {
+      const _caasDefault = defaults.find(d => d.id === 'q_caas');
+      if(_caasDefault) {
+        store.set('q_caas', _caasDefault);
+        store.set('q_' + 'q_caas', _caasDefault);
+        catalog.push('q_caas');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── CDDQ · Dificuldades na escolha de carreira (v154) ──
+    if(!catalog.includes('q_cddq')) {
+      const _cddqDefault = defaults.find(d => d.id === 'q_cddq');
+      if(_cddqDefault) {
+        store.set('q_cddq', _cddqDefault);
+        store.set('q_' + 'q_cddq', _cddqDefault);
+        catalog.push('q_cddq');
         store.set('catalog', catalog);
       }
     }
@@ -7409,6 +7636,113 @@ function formatScoreSummary(scores, syncKey) {
       if(_vbL != null && String(_vbL).toUpperCase() === 'SIM') _vbPartes.push('<span style="font-size:0.75rem;color:#C0392B;font-weight:700;">dif. aprendizagem: positivo</span>');
     }
     if(_vbPartes.length) return _vbPartes.join(' &middot; ');
+  }
+  // ── ASA27 (v157) ─ descritivo em azul; vermelho só no alerta de perfil focal ──
+  if(syncKey === 'asa27') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    if(_g('Total') != null) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ASA-27 total ' + _g('Total') + '/81' + (_g('Media_Item') != null ? ' &middot; m&eacute;dia ' + _g('Media_Item') : '') + (_g('N_Itens_2_3') != null ? ' &middot; itens &ge;2: ' + _g('N_Itens_2_3') : '') + '</span>' + (_g('Perfil_Focal') === 'Sim' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">perfil focal</span>' : '');
+    }
+  }
+  // ── PRAG (v166) ─ descritivo em azul ──
+  if(syncKey === 'prag') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['Blocos_Aplicados','Comp_Perc','Uso_Perc'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">PRAG blocos ' + _v('Blocos_Aplicados') + '/6 &middot; compreens&atilde;o ' + _v('Comp_Perc') + '% &middot; uso ' + _v('Uso_Perc') + '%' + (_g('Estado') === 'provisório' ? ' &middot; provis&oacute;rio' : '') + '</span>';
+    }
+  }
+  // ── OCTCDQ (v164) ─ descritivo em azul ──
+  if(syncKey === 'octcdq') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['M_INC','M_EVI'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">OC-TCDQ incompletude ' + _v('M_INC') + ' &middot; evitamento de dano ' + _v('M_EVI') + ' (m&eacute;dia 1-5)</span>';
+    }
+  }
+  // ── NJRE_Q_R (v163) ─ descritivo em azul ──
+  if(syncKey === 'njre_qr') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['N_Experiencias','Estado_Grav'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">NJRE-Q-R experi&ecirc;ncias ' + _v('N_Experiencias') + '/10' + (_g('M_Grav') != null ? ' &middot; gravidade m&eacute;dia ' + _g('M_Grav') + '/7' : '') + '</span>';
+    }
+  }
+  // ── EADS21_1517 (v162) ─ descritivo em azul; vermelho só no alerta dos itens 10/21 ──
+  if(syncKey === 'eads21j') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['X2_DEP','X2_ANS','X2_STR','Alerta_10_21'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EADS-21 15-17 (&times;2) depress&atilde;o ' + _v('X2_DEP') + ' &middot; ansiedade ' + _v('X2_ANS') + ' &middot; stress ' + _v('X2_STR') + '</span>' + (_g('Alerta_10_21') === 'SIM' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">itens 10/21 &ge; 2</span>' : '');
+    }
+  }
+  // ── CHOCI_RS (v161) ─ descritivo em azul, sem semáforo ──
+  if(syncKey === 'choci_rs') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['Soma_ST','Soma_PT','Soma_SC','Soma_SO'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ChOCI-R-S sintomas ' + _v('Soma_ST') + '/40' + (_g('Desc_ST') ? ' (' + _g('Desc_ST') + ')' : '') + ' &middot; preju&iacute;zo ' + _v('Soma_PT') + '/48' + (_g('Desc_PT') ? ' (' + _g('Desc_PT') + ')' : '') + '</span>';
+    }
+  }
+  // ── ROII (v160) ─ descritivo em azul, sem semáforo ──
+  if(syncKey === 'roii') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['Soma_TOT','Soma_T1','Soma_T2','N_Freq4'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ROII total ' + _v('Soma_TOT') + '/216 &middot; tipo I ' + _v('Soma_T1') + '/162 &middot; tipo II ' + _v('Soma_T2') + '/54 &middot; semanais ou mais ' + _v('N_Freq4') + '</span>';
+    }
+  }
+  // ── EADS21 (v159) ─ descritivo em azul; vermelho só no alerta dos itens 10/21 ──
+  if(syncKey === 'eads21') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['X2_DEP','X2_ANS','X2_STR','Alerta_10_21'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EADS-21 (&times;2) depress&atilde;o ' + _v('X2_DEP') + ' &middot; ansiedade ' + _v('X2_ANS') + ' &middot; stress ' + _v('X2_STR') + '</span>' + (_g('Alerta_10_21') === 'SIM' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">itens 10/21 &ge; 2</span>' : '');
+    }
+  }
+  // ── ASI3 (v158) ─ descritivo em azul; vermelho só acima do corte de rastreio ──
+  if(syncKey === 'asi3') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? v : '–'; };
+    if(['Soma_FIS','Soma_COG','Soma_SOC','Global'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ASI-3 f&iacute;sicas ' + _v('Soma_FIS') + ' &middot; cognitivas ' + _v('Soma_COG') + ' &middot; sociais ' + _v('Soma_SOC') + ' &middot; global ' + _v('Global') + '/72</span>' + (_g('Corte_22') === 'ACIMA' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">acima do corte</span>' : '');
+    }
+  }
+  // ── ASA27_1517 (v157) ─ descritivo em azul; vermelho só no alerta de perfil focal ──
+  if(syncKey === 'asa27j') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    if(_g('Total') != null) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ASA-27 total ' + _g('Total') + '/81' + (_g('Media_Item') != null ? ' &middot; m&eacute;dia ' + _g('Media_Item') : '') + (_g('N_Itens_2_3') != null ? ' &middot; itens &ge;2: ' + _g('N_Itens_2_3') : '') + '</span>' + (_g('Perfil_Focal') === 'Sim' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">perfil focal</span>' : '');
+    }
+  }
+  // ── ECDC-RC · Confiança na decisão de carreira (v156) ─────────────────────
+  // Instrumento exploratório, sem pontos de corte: tudo em azul.
+  if(syncKey === 'ecdc_rc') {
+    const _ecG = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _ecV = function(k){ const v = _ecG(k); return v != null ? v : '–'; };
+    if(['M_AUT','M_INF','M_OBJ','M_PLA','M_RES'].some(function(k){ return _ecG(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ECDC-RC autoaval. ' + _ecV('M_AUT') + ' &middot; inform. ' + _ecV('M_INF') + ' &middot; objetivos ' + _ecV('M_OBJ') + ' &middot; planeam. ' + _ecV('M_PLA') + ' &middot; resol. ' + _ecV('M_RES') + (_ecG('Media_Total') != null ? ' &middot; m&eacute;dia ' + _ecG('Media_Total') : '') + '</span>';
+    }
+  }
+  // ── CAAS · Adaptabilidade de carreira (v155) ──────────────────────────────
+  // Sem pontos de corte: tudo em azul.
+  if(syncKey === 'caas') {
+    const _caG = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _caV = function(k){ const v = _caG(k); return v != null ? v : '–'; };
+    if(_caG('M_PRE') != null || _caG('M_CTR') != null || _caG('M_CUR') != null || _caG('M_CNF') != null) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">CAAS preocup. ' + _caV('M_PRE') + ' &middot; controlo ' + _caV('M_CTR') + ' &middot; curios. ' + _caV('M_CUR') + ' &middot; confian&ccedil;a ' + _caV('M_CNF') + (_caG('Total') != null ? ' &middot; total ' + _caG('Total') + '/120' : '') + '</span>';
+    }
+  }
+  // ── CDDQ · Dificuldades na escolha de carreira (v154) ─────────────────────
+  // Médias descritivas (1–9): tudo em azul; vermelho só no sinalizador de validade.
+  if(syncKey === 'cddq') {
+    const _cdG = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _cdT = _cdG('Total'), _cdP = _cdG('Prontidao'), _cdI = _cdG('Falta_Info'), _cdC = _cdG('Info_Inconsistente'), _cdV = _cdG('Validade'), _cdS = _cdG('Salientes');
+    const _cdOut = [];
+    if(_cdT != null) _cdOut.push('<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">CDDQ total ' + _cdT + ' &middot; prontid&atilde;o ' + (_cdP != null ? _cdP : '–') + ' &middot; informa&ccedil;&atilde;o ' + (_cdI != null ? _cdI : '–') + ' &middot; inconsist. ' + (_cdC != null ? _cdC : '–') + '</span>');
+    if(_cdS != null) _cdOut.push('<span style="font-size:0.75rem;color:var(--blue-mid);font-weight:600;">salientes: ' + String(_cdS).split('|').join(',') + '</span>');
+    if(_cdV != null && String(_cdV) !== 'Credível') _cdOut.push('<span style="font-size:0.75rem;color:#C0392B;font-weight:700;">validade: ' + String(_cdV).toLowerCase() + '</span>');
+    if(_cdOut.length) return _cdOut.join(' &middot; ');
   }
   // ── EMAR · Escala de Mitos do Amor Romântico (v152) ────────────────────────
   // Guardas `!= null` (nunca `||`). Escala descritiva: tudo em azul, sem semáforo;

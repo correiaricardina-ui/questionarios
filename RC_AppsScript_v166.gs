@@ -3,6 +3,106 @@
 // Ricardina Correia · Psicologia Pediátrica · Cédula 8233
 // Versão 72.0 — maio 2026
 //
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v166.0 — PRAG, Bateria de Pragmática e Cognição Social (aplicação clínica).
+//   Recebe apenas cotações por bloco (sem áudio, transcrições ou notas).
+//   · HEADERS['PRAG'] — 36 colunas. ABA — aliases 'PRAG', 'prag', 'PRAG_v1'.
+//   · DEDUPE_KEYS de QUATRO elementos: reenviar a mesma sessão atualiza a linha.
+// ⚠ A aba é criada automaticamente no primeiro envio. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v165.0 — ROII v2: nove fatores (F1-F9).
+//   · HEADERS['ROII'] — 55 colunas (26 novas no fim). Aba já existente: o cabeçalho
+//     é completado na primeira submissão; os registos anteriores ficam intactos.
+// ═════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v164.0 — OC-TCDQ (autorrelato, adultos), tradução exploratória.
+//   20 itens 1-5; incompletude (pares), evitamento de dano (ímpares) e total.
+//   · HEADERS['OCTCDQ'] — 25 colunas; Respostas em JSON {"OCT1":n,...}.
+//   · ABA — aliases 'OCTCDQ', 'octcdq', 'OCTCDQ_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; médias gravadas como TEXTO.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v163.0 — NJRE-Q-R (autorrelato, adultos), tradução exploratória.
+//   19 itens: 10 sim/não; item 11 aberto; item 12 (1-4); itens 13-19 (1-7).
+//   · HEADERS['NJRE_Q_R'] — 20 colunas; Respostas em JSON {"NJRE1":n,...}.
+//   · ABA — aliases 'NJRE_Q_R', 'njre_qr', 'NJRE_Q_R_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; texto livre nunca é lido como fórmula.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v162.0 — EADS-21, 15-17 anos (autorrelato), adaptação exploratória.
+//   21 itens 0-3; depressão, ansiedade e stress; sem classificação de gravidade.
+//   · HEADERS['EADS21_1517'] — 23 colunas; Respostas em JSON {"EADS1":n,...}.
+//   · ABA — aliases 'EADS21_1517', 'eads21j', 'EADS21_1517_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; médias e Itens_Destaque gravados como TEXTO.
+// ⚠ A aba é criada automaticamente na primeira submissão. A aba EADS21 (adultos) fica intacta.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v161.0 — ChOCI-R-S (autorrelato, 7-17 anos), tradução exploratória.
+//   38 itens (32 cotados + 6 respostas abertas); sintomas e prejuízo, compulsões e obsessões.
+//   · HEADERS['CHOCI_RS'] — 30 colunas; Respostas em JSON {"CHOCI1":n,...}.
+//   · ABA — aliases 'CHOCI_RS', 'choci_rs', 'CHOCI_RS_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; texto livre nunca é lido como fórmula.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v160.0 — ROII (Inventário de Intrusões Obsessivas, Revisto), Parte 1, adultos.
+//   36 itens 0-6; total, Tipo I, Tipo II, dúvidas, contaminação e ordem.
+//   · HEADERS['ROII'] — 29 colunas; Respostas em JSON {"ROII1":n,...}.
+//   · ABA — aliases 'ROII', 'roii', 'ROII_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; médias e Itens_Destaque gravados como TEXTO.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v159.0 — EADS-21 (DASS-21, versão portuguesa), adultos.
+//   21 itens 0-3; depressão, ansiedade e stress (soma e soma × 2); sem total.
+//   · HEADERS['EADS21'] — 29 colunas; Respostas em JSON {"EADS1":n,...}.
+//   · ABA — aliases 'EADS21', 'eads21', 'EADS21_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; médias e Itens_Destaque gravados como TEXTO.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v158.0 — ASI-3 (Índice de Sensibilidade à Ansiedade-3), adultos.
+//   18 itens 0-4; três subescalas e Índice Global; corte de rastreio > 22.
+//   · HEADERS['ASI3'] — 26 colunas; Respostas em JSON {"ASI1":n,...}.
+//   · ABA — aliases 'ASI3', 'asi3', 'ASI3_v1'. DEDUPE_KEYS de QUATRO elementos.
+//   · buildRow — ramo próprio; médias e Itens_Destaque gravados como TEXTO.
+// ⚠ A aba é criada automaticamente na primeira submissão. Restantes intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v157.0 — ASA-27 (Ansiedade de Separação), duas versões:
+//   ASA27 (adultos, 18-80) e ASA27_1517 (15-17, exploratória). 27 itens 0-3.
+//   · HEADERS — 18 colunas em cada aba; Respostas em JSON {"ASA1":n,...}.
+//   · ABA — aliases 'ASA27'/'asa27'/'ASA27_v1' e 'ASA27_1517'/'asa27j'/'ASA27_1517_v1'.
+//   · DEDUPE_KEYS — chave de QUATRO elementos.
+//   · buildRow — ramo próprio derivado de HEADERS.
+//   · doPost — Media_Item, Itens_2_3 e Itens_3 gravados como TEXTO, só nestas abas.
+// ⚠ As abas são criadas automaticamente, com cabeçalho, na primeira submissão.
+// ⚠ Todos os outros instrumentos intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v156.0 — ECDC-RC (Escala de Confiança na Decisão de Carreira),
+//   itens originais, 25 itens, autorrelato a partir do 9.º ano. Exploratória.
+//   · HEADERS['ECDC_RC'] — 24 colunas; Respostas em JSON {"ECDC1":n,...}.
+//   · ABA — aliases 'ECDC_RC', 'ecdc_rc', 'ECDC_RC_v1'.
+//   · DEDUPE_KEYS['ECDC_RC'] — chave de QUATRO elementos.
+//   · buildRow['ECDC_RC'] — ramo próprio derivado de HEADERS['ECDC_RC'].
+//   · doPost — médias gravadas como TEXTO, SÓ na aba ECDC_RC.
+// ⚠ A aba ECDC_RC é criada automaticamente, com cabeçalho, na primeira submissão.
+// ⚠ Todos os outros instrumentos intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v155.0 — CAAS (Career Adapt-Abilities Scale; Savickas & Porfeli),
+//   24 itens, autorrelato a partir do 9.º ano. Tradução de trabalho, descritivo.
+//   · HEADERS['CAAS'] — 23 colunas; Respostas em JSON {"CAAS1":n,...}.
+//   · ABA — aliases 'CAAS', 'caas', 'CAAS_v1'.
+//   · DEDUPE_KEYS['CAAS'] — chave de QUATRO elementos.
+//   · buildRow['CAAS'] — ramo próprio derivado de HEADERS['CAAS'].
+//   · doPost — médias gravadas como TEXTO, SÓ na aba CAAS.
+// ⚠ A aba CAAS é criada automaticamente, com cabeçalho, na primeira submissão.
+// ⚠ Todos os outros instrumentos intactos.
+// ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v154.0 — CDDQ (Dificuldades na escolha de carreira; Gati & Osipow),
+//   autorrelato a partir do 9.º ano. Tradução de trabalho, resultado descritivo.
+//   · HEADERS['CDDQ'] — 30 colunas; Respostas em JSON {"CDDQ1":n,...}.
+//   · ABA — aliases 'CDDQ', 'cddq', 'CDDQ_v1'.
+//   · DEDUPE_KEYS['CDDQ'] — chave de QUATRO elementos (Código + Data +
+//     tipo de respondente + nome).
+//   · buildRow['CDDQ'] — ramo próprio derivado de HEADERS['CDDQ'].
+//   · doPost — médias gravadas como TEXTO, SÓ na aba CDDQ.
+// ⚠ A aba CDDQ é criada automaticamente, com cabeçalho, na primeira submissão.
+// ⚠ Todos os outros instrumentos intactos.
 // ════════════════════════════════════════════════════════════════════════
 // ALTERAÇÕES v153.0 — robustez de receção (nenhum instrumento muda de colunas nem de cotação)
 //   · HEADERS — removida a 2.ª definição de HEADERS['EDEQ'] (versão antiga de
@@ -2830,6 +2930,105 @@ var HEADERS = {
     'Restraint', 'EatingConcern', 'WeightConcern', 'ShapeConcern', 'Global', 'Nivel_Global',
     'E1_OBE', 'E2_SBE', 'E3_Vomito', 'E4_Laxantes', 'E5_Exercicio', 'E6_Restricao',
     'Diagnosticos', 'Notas', 'Respostas'
+  ],
+  // ── ASA27 (v157.0) ──
+  ASA27: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Total', 'Media_Item', 'Banda',
+    'N_Itens_2_3', 'N_Itens_3', 'Itens_2_3', 'Itens_3', 'Perfil_Focal', 'Respostas'
+  ],
+  // ── PRAG (v166.0) ──
+  PRAG: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Faixa', 'Blocos_Aplicados', 'B1_Cot', 'B1_Perc',
+    'B1_Aplic', 'B2_Cot', 'B2_Perc', 'B2_Aplic', 'B3_Cot', 'B3_Perc',
+    'B3_Aplic', 'B4_Cot', 'B4_Perc', 'B4_Aplic', 'B5_Cot', 'B5_Perc',
+    'B5_Aplic', 'B6_Cot', 'B6_Perc', 'B6_Aplic', 'Comp_Perc', 'Uso_Perc',
+    'Ganho', 'R', 'L', 'Por_Validar', 'Estado', 'Versao'
+  ],
+  // ── OCTCDQ (v164.0) ──
+  OCTCDQ: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_INC', 'Soma_EVI', 'Soma_TOT',
+    'M_INC', 'M_EVI', 'M_TOT', 'Class_INC', 'Class_EVI', 'Class_TOT',
+    'Pos_INC', 'Pos_EVI', 'Pos_TOT', 'N_Destaque', 'N_Resposta_5', 'Itens_Destaque',
+    'Respostas'
+  ],
+  // ── NJRE_Q_R (v163.0) ──
+  NJRE_Q_R: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'N_Experiencias', 'Itens_Referidos', 'Soma_Grav',
+    'M_Grav', 'Descritor_Grav', 'Dimensao_Max', 'Valor_Dim_Max', 'Estado_Grav', 'Ultima_Ocorrencia',
+    'Experiencia_Recente', 'Respostas'
+  ],
+  // ── EADS21_1517 (v162.0) ──
+  EADS21_1517: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_DEP', 'Soma_ANS', 'Soma_STR',
+    'X2_DEP', 'X2_ANS', 'X2_STR', 'M_DEP', 'M_ANS', 'M_STR',
+    'Alerta_10_21', 'N_Destaque', 'N_Resposta_3', 'Itens_Destaque', 'Respostas'
+  ],
+  // ── CHOCI_RS (v161.0) ──
+  CHOCI_RS: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_ST', 'Soma_SC', 'Soma_SO',
+    'Soma_PT', 'Soma_PC', 'Soma_PO', 'Desc_ST', 'Desc_SC', 'Desc_SO',
+    'Desc_PT', 'Desc_PC', 'Desc_PO', 'Destaque_Sintomas', 'Destaque_Prejuizo', 'Habito_1',
+    'Habito_2', 'Habito_3', 'Pensamento_1', 'Pensamento_2', 'Pensamento_3', 'Respostas'
+  ],
+  // ── ROII (v160.0) ──
+  ROII: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_TOT', 'Soma_T1', 'Soma_T2',
+    'Soma_DUV', 'Soma_CONT', 'Soma_ORD', 'M_TOT', 'M_T1', 'M_T2',
+    'M_DUV', 'M_CONT', 'M_ORD', 'Pos_DUV', 'Pos_CONT', 'Pos_ORD',
+    'N_Experimentadas', 'N_Freq4', 'N_Freq5', 'Itens_Destaque', 'Respostas',
+    // v165.0 — nove fatores (acrescentados no fim; as 29 colunas anteriores não mudam)
+    'Soma_F1', 'Soma_F2', 'Soma_F3', 'Soma_F4', 'Soma_F5', 'Soma_F6', 'Soma_F7', 'Soma_F8', 'Soma_F9', 'M_F1', 'M_F2', 'M_F3', 'M_F4', 'M_F5', 'M_F6', 'M_F7', 'M_F8', 'M_F9', 'Pos_F1', 'Pos_F2', 'Pos_F4', 'Pos_F5', 'Pos_F6', 'Pos_F7', 'Pos_F8', 'Pos_F9'
+  ],
+  // ── EADS21 (v159.0) ──
+  EADS21: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_DEP', 'Soma_ANS', 'Soma_STR',
+    'X2_DEP', 'X2_ANS', 'X2_STR', 'M_DEP', 'M_ANS', 'M_STR',
+    'Class_DEP', 'Class_ANS', 'Class_STR', 'Pos_DEP', 'Pos_ANS', 'Pos_STR',
+    'Alerta_10_21', 'N_Destaque', 'N_Resposta_3', 'Itens_Destaque', 'Respostas'
+  ],
+  // ── ASI3 (v158.0) ──
+  ASI3: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Soma_FIS', 'Soma_COG', 'Soma_SOC',
+    'Global', 'M_FIS', 'M_COG', 'M_SOC', 'M_Global', 'Banda_Global',
+    'Pos_FIS', 'Pos_COG', 'Pos_SOC', 'Corte_22', 'N_Destaque', 'N_Resposta_4',
+    'Itens_Destaque', 'Respostas'
+  ],
+  // ── ASA27_1517 (v157.0) ──
+  ASA27_1517: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Sexo', 'Informante',
+    'NomeInformante', 'Momento', 'Aplicabilidade', 'Total', 'Media_Item', 'Banda',
+    'N_Itens_2_3', 'N_Itens_3', 'Itens_2_3', 'Itens_3', 'Perfil_Focal', 'Respostas'
+  ],
+  // ── ECDC-RC · Confiança na decisão de carreira (v156.0) ─────────────────
+  ECDC_RC: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Nivel', 'Informante',
+    'NomeInformante', 'Momento', 'Padrao_Uniforme', 'Aplicabilidade', 'Soma_AUT', 'Soma_INF',
+    'Soma_OBJ', 'Soma_PLA', 'Soma_RES', 'M_AUT', 'M_INF', 'M_OBJ',
+    'M_PLA', 'M_RES', 'Media_Total', 'Mais_Alto', 'Mais_Baixo', 'Respostas'
+  ],
+  // ── CAAS · Adaptabilidade de carreira (v155.0) ──────────────────────────
+  CAAS: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Nivel', 'Informante',
+    'NomeInformante', 'Momento', 'Padrao_Uniforme', 'Aplicabilidade', 'Soma_PRE', 'Soma_CTR',
+    'Soma_CUR', 'Soma_CNF', 'M_PRE', 'M_CTR', 'M_CUR', 'M_CNF',
+    'Total', 'Media_Total', 'Mais_Alto', 'Mais_Baixo', 'Respostas'
+  ],
+  // ── CDDQ · Dificuldades na escolha de carreira (v154.0) ──────────────────
+  CDDQ: [
+    'Data', 'Código', 'NomeCriança', 'Idade', 'Nivel', 'Informante',
+    'NomeInformante', 'Momento', 'Validade', 'Padrao_Uniforme', 'Aplicabilidade', 'M_MOT',
+    'M_IND', 'M_CRE', 'M_IPR', 'M_IPP', 'M_IPF', 'M_IFA',
+    'M_IDU', 'M_CIN', 'M_CEX', 'Prontidao', 'Falta_Info', 'Info_Inconsistente',
+    'Total', 'Salientes', 'Moderadas', 'Item7', 'Item12', 'Respostas'
   ],
   // ── EMAR · Escala de Mitos do Amor Romântico (v152.0) ───────────────────
   // ⚠ Formatar como TEXTO SIMPLES: Media_AI, Media_AD, Media_Total (vírgula decimal; ver garantirColunaTexto_ em doPost).
@@ -5745,6 +5944,58 @@ var ABA = {
   'EMAR':        'EMAR',
   'emar':        'EMAR',
   'EMAR_v1':     'EMAR',
+  // ── CDDQ (v154.0) ──
+  'CDDQ':        'CDDQ',
+  'cddq':        'CDDQ',
+  'CDDQ_v1':     'CDDQ',
+  // ── CAAS (v155.0) ──
+  'CAAS':        'CAAS',
+  'caas':        'CAAS',
+  'CAAS_v1':     'CAAS',
+  // ── ECDC-RC (v156.0) ──
+  'ECDC_RC':     'ECDC_RC',
+  'ecdc_rc':     'ECDC_RC',
+  'ECDC_RC_v1':  'ECDC_RC',
+  // ── ASA27_1517 (v157.0) ──
+  'ASA27_1517': 'ASA27_1517',
+  'asa27j': 'ASA27_1517',
+  'ASA27_1517_v1': 'ASA27_1517',
+  // ── ASI3 (v158.0) ──
+  'ASI3': 'ASI3',
+  'asi3': 'ASI3',
+  'ASI3_v1': 'ASI3',
+  // ── EADS21 (v159.0) ──
+  'EADS21': 'EADS21',
+  'eads21': 'EADS21',
+  'EADS21_v1': 'EADS21',
+  // ── ROII (v160.0) ──
+  'ROII': 'ROII',
+  'roii': 'ROII',
+  'ROII_v1': 'ROII',
+  // ── CHOCI_RS (v161.0) ──
+  'CHOCI_RS': 'CHOCI_RS',
+  'choci_rs': 'CHOCI_RS',
+  'CHOCI_RS_v1': 'CHOCI_RS',
+  // ── EADS21_1517 (v162.0) ──
+  'EADS21_1517': 'EADS21_1517',
+  'eads21j': 'EADS21_1517',
+  'EADS21_1517_v1': 'EADS21_1517',
+  // ── NJRE_Q_R (v163.0) ──
+  'NJRE_Q_R': 'NJRE_Q_R',
+  'njre_qr': 'NJRE_Q_R',
+  'NJRE_Q_R_v1': 'NJRE_Q_R',
+  // ── OCTCDQ (v164.0) ──
+  'OCTCDQ': 'OCTCDQ',
+  'octcdq': 'OCTCDQ',
+  'OCTCDQ_v1': 'OCTCDQ',
+  // ── PRAG (v166.0) ──
+  'PRAG': 'PRAG',
+  'prag': 'PRAG',
+  'PRAG_v1': 'PRAG',
+  // ── ASA27 (v157.0) ──
+  'ASA27': 'ASA27',
+  'asa27': 'ASA27',
+  'ASA27_v1': 'ASA27',
   // ── ICCN · Inventário Clínico de Conflitos no Namoro (v151.0) ────────────
   'ICCN':        'ICCN',
   'iccn':        'ICCN',
@@ -6959,6 +7210,32 @@ var DEDUPE_KEYS = {
   // EMAR (v152.0) — dedupe de 4 elementos (Secção 33): código + data + informante
   // ('Paciente') + nome do respondente (aliases 'Informante' / 'NomeInformante').
   'EMAR':              ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // CDDQ (v154.0) — dedupe de 4 elementos
+  'CDDQ':              ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // CAAS (v155.0) — dedupe de 4 elementos
+  'CAAS':              ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // ECDC-RC (v156.0) — dedupe de 4 elementos
+  'ECDC_RC':           ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // ASA27_1517 (v157.0) — dedupe de 4 elementos
+  'ASA27_1517': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // ASI3 (v158.0) — dedupe de 4 elementos
+  'ASI3': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // EADS21 (v159.0) — dedupe de 4 elementos
+  'EADS21': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // ROII (v160.0) — dedupe de 4 elementos
+  'ROII': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // CHOCI_RS (v161.0) — dedupe de 4 elementos
+  'CHOCI_RS': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // EADS21_1517 (v162.0) — dedupe de 4 elementos
+  'EADS21_1517': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // NJRE_Q_R (v163.0) — dedupe de 4 elementos
+  'NJRE_Q_R': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // OCTCDQ (v164.0) — dedupe de 4 elementos
+  'OCTCDQ': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // PRAG (v166.0) — dedupe de 4 elementos
+  'PRAG': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
+  // ASA27 (v157.0) — dedupe de 4 elementos
+  'ASA27': ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
   // ICCN (v151.0) — dedupe de 4 elementos (Secção 33): código + data + informante
   // ('Paciente') + nome do respondente (aliases 'Informante' / 'NomeInformante').
   'ICCN':              ['Código', 'Data', 'PreenchidoPor', 'NomePreenche'],
@@ -7439,6 +7716,24 @@ function garantirColunaTexto_(sh, nomeColuna) {
   sh.getRange(1, idx + 1, sh.getMaxRows(), 1).setNumberFormat('@');
 }
 
+// v165.0 · acrescenta ao cabeçalho as colunas novas de uma aba já existente.
+// Só actua se o cabeçalho actual for o início exacto de `headers`; nunca reordena
+// nem substitui colunas.
+function completarCabecalho_(sh, headers) {
+  if (!sh || !headers) return;
+  var n = sh.getLastColumn();
+  if (n < 1 || n >= headers.length) return;
+  var actual = sh.getRange(1, 1, 1, n).getValues()[0];
+  for (var i = 0; i < n; i++) { if (String(actual[i]).trim() !== headers[i]) return; }
+  var max = sh.getMaxColumns();
+  if (max < headers.length) sh.insertColumnsAfter(max, headers.length - max);
+  sh.getRange(1, n + 1, 1, headers.length - n)
+    .setValues([headers.slice(n)])
+    .setBackground('#3B5A7A')
+    .setFontColor('white')
+    .setFontWeight('bold');
+}
+
 // Confirmação de entrega para o respondente (contorna o silêncio do no-cors).
 // Devolve APENAS booleanos — nunca dados clínicos. Um GET normal devolveria ao
 // browser do respondente as submissões dos outros informadores do mesmo caso.
@@ -7565,6 +7860,19 @@ function doPost(e) {
     if (abaNome === 'AESED') { garantirColunaTexto_(sh, 'F4'); garantirColunaTexto_(sh, 'Total'); }
     if (abaNome === 'CHEDE') { ['Peso', 'Altura', 'Restraint', 'EatingConcern', 'WeightConcern', 'ShapeConcern', 'Global'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
     if (abaNome === 'EMAR') { ['Media_AI', 'Media_AD', 'Media_Total'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'CDDQ') { ['M_MOT', 'M_IND', 'M_CRE', 'M_IPR', 'M_IPP', 'M_IPF', 'M_IFA', 'M_IDU', 'M_CIN', 'M_CEX', 'Prontidao', 'Falta_Info', 'Info_Inconsistente', 'Total'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'CAAS') { ['M_PRE', 'M_CTR', 'M_CUR', 'M_CNF', 'Media_Total'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'ECDC_RC') { ['M_AUT', 'M_INF', 'M_OBJ', 'M_PLA', 'M_RES', 'Media_Total'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'ASA27_1517') { ['Media_Item', 'Itens_2_3', 'Itens_3'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'ASI3') { ['M_FIS', 'M_COG', 'M_SOC', 'M_Global', 'Itens_Destaque'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'EADS21') { ['M_DEP', 'M_ANS', 'M_STR', 'Itens_Destaque'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'ROII') { completarCabecalho_(sh, HEADERS[abaNome]); ['M_TOT', 'M_T1', 'M_T2', 'M_DUV', 'M_CONT', 'M_ORD', 'Itens_Destaque', 'M_F1', 'M_F2', 'M_F3', 'M_F4', 'M_F5', 'M_F6', 'M_F7', 'M_F8', 'M_F9'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'CHOCI_RS') { ['Destaque_Sintomas', 'Destaque_Prejuizo', 'Habito_1', 'Habito_2', 'Habito_3', 'Pensamento_1', 'Pensamento_2', 'Pensamento_3'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'EADS21_1517') { ['M_DEP', 'M_ANS', 'M_STR', 'Itens_Destaque'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'NJRE_Q_R') { ['Itens_Referidos', 'M_Grav', 'Experiencia_Recente'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'OCTCDQ') { ['M_INC', 'M_EVI', 'M_TOT', 'Itens_Destaque'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'PRAG') { ['B1_Cot', 'B1_Aplic', 'B2_Cot', 'B2_Aplic', 'B3_Cot', 'B3_Aplic', 'B4_Cot', 'B4_Aplic', 'B5_Cot', 'B5_Aplic', 'B6_Cot', 'B6_Aplic'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
+    if (abaNome === 'ASA27') { ['Media_Item', 'Itens_2_3', 'Itens_3'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
     if (abaNome === 'ICCN') { ['Perc_P', 'Perc_V', 'Dif_pp'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
     if (abaNome === 'KFQ') { ['Media_Item', 'Media_Rec', 'Dif_DP_E4', 'Dif_DP_E5', 'Dif_DP_E6', 'A_Media', 'B_Media', 'C_Media', 'D_Media', 'E_Media', 'F_Media', 'G_Media', 'H_Media', 'Mod_Media', 'Cruz_DifMedia'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
     if (abaNome === 'FSSIP') { ['Pct_Medos', 'Media_Item', 'Intens_Media', 'A_Media', 'B_Media', 'C_Media', 'D_Media', 'E_Media', 'F_Media', 'G_Media', 'H_Media', 'I_Media', 'J_Media', 'K_Media', 'Mod_Media'].forEach(function (c) { garantirColunaTexto_(sh, c); }); }
@@ -8096,6 +8404,227 @@ function buildRow(abaNome, d) {
       _chJ(d.notas, d.Notas),
       _chJ(d.respostas, d.Respostas || d.answers)
     ];
+  }
+
+  // ── PRAG (v166.0) ───────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (36). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'PRAG') {
+    var _prV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _prV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _prV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _prV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _prV(d[c]);
+    });
+  }
+  // ── OC-TCDQ (v164.0) ───────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (25). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'OCTCDQ') {
+    var _ocV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _ocV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _ocV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _ocV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _ocV(d[c]);
+    });
+  }
+  // ── NJRE-Q-R (v163.0) ───────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (20). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'NJRE_Q_R') {
+    var _njV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _njV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _njV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _njV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      // Texto livre: o apóstrofo inicial impede a leitura como fórmula.
+      if (['Experiencia_Recente'].indexOf(c) >= 0) { var _t = String(_njV(d[c])); return /^[=+\-@]/.test(_t) ? "'" + _t : _t; }
+      return _njV(d[c]);
+    });
+  }
+  // ── EADS-21 15-17 (v162.0) ──────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (23). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'EADS21_1517') {
+    var _ejV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _ejV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _ejV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _ejV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _ejV(d[c]);
+    });
+  }
+
+  // ── ChOCI-R-S (v161.0) ───────────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (30). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'CHOCI_RS') {
+    var _chV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    var _chTexto = ['Habito_1', 'Habito_2', 'Habito_3', 'Pensamento_1', 'Pensamento_2', 'Pensamento_3'];
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _chV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _chV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _chV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      // Texto escrito pelo jovem: o apóstrofo inicial impede a leitura como fórmula.
+      if (_chTexto.indexOf(c) >= 0) { var _t = String(_chV(d[c])); return /^[=+\-@]/.test(_t) ? "'" + _t : _t; }
+      return _chV(d[c]);
+    });
+  }
+
+  // ── ROII (v160.0) ───────────────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (29). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'ROII') {
+    var _roV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _roV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _roV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _roV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _roV(d[c]);
+    });
+  }
+
+  // ── EADS-21 (v159.0) ───────────────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (29). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'EADS21') {
+    var _edV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _edV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _edV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _edV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _edV(d[c]);
+    });
+  }
+
+  // ── ASI-3 (v158.0) ───────────────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (26). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): 0 é válido.
+  if (abaNome === 'ASI3') {
+    var _aiV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _aiV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _aiV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _aiV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _aiV(d[c]);
+    });
+  }
+
+  // ── ASA-27, adultos e 15-17 (v157.0) ───────────────────────────────────────
+  // Ordem das colunas = HEADERS[abaNome] (18). ⚠ Guarda != null OBRIGATÓRIA (nunca ||): total 0 é válido.
+  if (abaNome === 'ASA27' || abaNome === 'ASA27_1517') {
+    var _asV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS[abaNome].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _asV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _asV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _asV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _asV(d[c]);
+    });
+  }
+
+  // ── ECDC-RC · Confiança na decisão de carreira (v156.0) ────────────────────
+  // Ordem das colunas = HEADERS['ECDC_RC'] (24), derivada por construção.
+  // ⚠ Guarda != null OBRIGATÓRIA (nunca ||).
+  if (abaNome === 'ECDC_RC') {
+    var _ecV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS['ECDC_RC'].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _ecV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _ecV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _ecV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _ecV(d[c]);
+    });
+  }
+
+  // ── CAAS · Adaptabilidade de carreira (v155.0) ─────────────────────────────
+  // Ordem das colunas = HEADERS['CAAS'] (23), derivada por construção.
+  // ⚠ Guarda != null OBRIGATÓRIA (nunca ||).
+  if (abaNome === 'CAAS') {
+    var _caV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS['CAAS'].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _caV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _caV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _caV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _caV(d[c]);
+    });
+  }
+
+  // ── CDDQ · Dificuldades na escolha de carreira (v154.0) ─────────────────────
+  // Ordem das colunas = HEADERS['CDDQ'] (30), derivada por construção.
+  // ⚠ Guarda != null OBRIGATÓRIA (nunca ||).
+  if (abaNome === 'CDDQ') {
+    var _cdV = function (a) { return (a !== undefined && a !== null) ? a : ''; };
+    return HEADERS['CDDQ'].map(function (c) {
+      if (c === 'Data') return hoje;
+      if (c === 'Código') return cod;
+      if (c === 'NomeCriança') return _cdV(d.nomeCrianca !== undefined && d.nomeCrianca !== null ? d.nomeCrianca : (d['NomeCriança'] !== undefined ? d['NomeCriança'] : nome));
+      if (c === 'Informante') return _cdV(d.informante !== undefined && d.informante !== null ? d.informante : d.Informante);
+      if (c === 'NomeInformante') return _cdV(d.nome_informante !== undefined && d.nome_informante !== null ? d.nome_informante : d.NomeInformante);
+      if (c === 'Respostas') {
+        var _o = (d.respostas !== undefined && d.respostas !== null) ? d.respostas : d.Respostas;
+        return (typeof _o === 'string') ? _o : ((_o !== undefined && _o !== null) ? JSON.stringify(_o) : '');
+      }
+      return _cdV(d[c]);
+    });
   }
 
   // ── EMAR · Escala de Mitos do Amor Romântico (v152.0) ───────────────────────
