@@ -4,6 +4,14 @@
 // Versão 72.0 — maio 2026
 //
 // ═══════════════════════════════════════════════════════════════════════════
+// ALTERAÇÕES v167.0 — CORREÇÃO da receção de payloads planos com campo 'data' em texto.
+//   · doPost — 'sheet'+'data' só é lido como envelope quando 'data' é objeto. Antes, o
+//     RCADS_25CG (payload plano: sheet, data=data ISO, patientCode, …) gravava só a data
+//     e registava SEM_CODIGO. Mais nenhum instrumento muda de comportamento.
+//   · recuperarSemCodigo() — função manual (executar no editor): relê 'Registo_Erros',
+//     reconstrói as linhas SEM_CODIGO a partir do payload guardado e grava-as na aba certa.
+// ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════════════
 // ALTERAÇÕES v166.0 — PRAG, Bateria de Pragmática e Cognição Social (aplicação clínica).
 //   Recebe apenas cotações por bloco (sem áudio, transcrições ou notas).
 //   · HEADERS['PRAG'] — 36 colunas. ABA — aliases 'PRAG', 'prag', 'PRAG_v1'.
@@ -7810,6 +7818,54 @@ function registarOcorrencia_(tipo, codigo, motivo, raw) {
 }
 
 
+// ── v167.0 · recuperação de respostas SEM_CODIGO ─────────────────────────
+// Executar UMA vez no editor do Apps Script (menu Executar → recuperarSemCodigo).
+// Para cada linha de 'Registo_Erros' com 'SEM_CODIGO' (e ainda não recuperada):
+//  1) lê o payload completo guardado na coluna E;
+//  2) reconstrói a linha com o buildRow atual e grava-a na aba do instrumento
+//     (com a mesma deduplicação que o doPost);
+//  3) elimina, nessa aba, a linha vazia criada pelo erro (só com Data);
+//  4) marca a ocorrência como RECUPERADO (nunca recupera duas vezes).
+function recuperarSemCodigo() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var reg = ss.getSheetByName('Registo_Erros');
+  if (!reg) { Logger.log('Sem Registo_Erros.'); return; }
+  var vals = reg.getRange(1, 1, reg.getLastRow(), 5).getValues();
+  var feitos = 0, falhas = 0;
+  for (var r = 1; r < vals.length; r++) {
+    var motivo = String(vals[r][3] || '');
+    if (motivo.indexOf('SEM_CODIGO') !== 0 || motivo.indexOf('RECUPERADO') >= 0) continue;
+    try {
+      var payload = JSON.parse(String(vals[r][4]));
+      var d = (payload.sheet && payload.data && typeof payload.data === 'object') ? payload.data : payload;
+      var tipo = payload.sheet || payload.instrumento || payload.tipo || String(vals[r][1]);
+      var res = resolverAba_(tipo);
+      if (!res.aba) throw new Error('tipo desconhecido: ' + tipo);
+      var sh = getOrCreateSheet(res.aba);
+      var row = buildRow(res.aba, d);
+      var hdrs = HEADERS[res.aba] || [];
+      var iCod = -1;
+      for (var h = 0; h < hdrs.length; h++) { if (/^c[oó]digo/i.test(String(hdrs[h]))) { iCod = h; break; } }
+      if (iCod >= 0 && !String(row[iCod] || '').trim()) throw new Error('payload sem código');
+      // elimina a linha vazia criada pelo erro (só com Data, sem Código)
+      if (iCod >= 0 && sh.getLastRow() > 1) {
+        var dados = sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(iCod + 1, 2)).getValues();
+        for (var k = dados.length - 1; k >= 0; k--) {
+          if (!String(dados[k][iCod] || '').trim() && String(dados[k][0] || '').trim()) { sh.deleteRow(k + 2); break; }
+        }
+      }
+      if (DEDUPE_KEYS[res.aba]) upsertRow(sh, row, DEDUPE_KEYS[res.aba]); else sh.appendRow(row);
+      reg.getRange(r + 1, 4).setValue('RECUPERADO — ' + motivo);
+      feitos++;
+    } catch (e) {
+      falhas++;
+      Logger.log('Linha ' + (r + 1) + ' não recuperada: ' + e);
+    }
+  }
+  Logger.log('Recuperadas: ' + feitos + ' · Falhas: ' + falhas);
+}
+
+
 function doPost(e) {
   var raw = '', tipoLog = '', lock = null;
   try {
@@ -7817,7 +7873,10 @@ function doPost(e) {
     var payload = JSON.parse(raw);
 
     var tipo, d;
-    if (payload.sheet && payload.data) {
+    // v167.0 · só é envelope {sheet, data:{...}} se 'data' for um OBJETO. Nos formulários
+    // de payload plano (ex.: RCADS_25CG) 'data' é a data ISO da submissão (texto); tratá-lo
+    // como envelope fazia d = "2026-12-17T…" e todas as colunas ficavam vazias (SEM_CODIGO).
+    if (payload.sheet && payload.data && typeof payload.data === 'object') {
       tipo = payload.sheet;
       d    = payload.data;
     } else {

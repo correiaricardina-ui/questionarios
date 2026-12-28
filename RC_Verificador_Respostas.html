@@ -1,0 +1,1743 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>RC · Verificador de respostas</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#2C3E50}h1{color:#3B5A7A;font-size:1.3rem}
+input,button{font-size:1rem;padding:9px 12px;border-radius:8px;border:1px solid #3B5A7A}button{background:#3B5A7A;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:.85rem}td,th{border:1px solid #D6E4F0;padding:6px 8px;text-align:left}th{background:#EBF2F8}
+.box{background:#EBF2F8;border-radius:10px;padding:12px 14px;margin:12px 0}</style>
+<h1>Ricardina Correia · Psicologia Pediátrica — Verificador de respostas</h1>
+<p>Só lê: não altera o painel nem a folha.</p>
+<input id="c" placeholder="Código do paciente"> <button id="b">Verificar</button> &nbsp; <button id="t">Verificar TODOS os pacientes</button>
+<div id="o"></div>
+<script>
+const URL_SHEET='https://script.google.com/macros/s/AKfycbxX2_Ry7VRH6jr7eGBMmtmyZFXZc69blwdO5bqJK0j69HRSexpXXPuEfDC5OHQRMLLL/exec';
+const mem={};
+const store={get(k){if(k in mem)return JSON.parse(mem[k]);try{return JSON.parse(localStorage.getItem('cns_'+k))}catch(e){return null}},set(k,v){mem[k]=JSON.stringify(v)},del(){}};
+const QID_TO_ABA = {
+  // ── SDQ-Por · 5 versões ──
+  'q_sdq_p24': 'SDQ_P24',
+  'q_sdq_p417': 'SDQ_P417',
+  'q_sdq_t24': 'SDQ_T24',
+  'q_sdq_t417': 'SDQ_T417',
+  'q_sdq_a': 'SDQ_A',
+  // ── Escala de Vanderbilt · Pais e Professores (PHDA, 6–12 anos) ──
+  'q_vanderbilt_p': 'Vanderbilt_Pais',
+  'q_vanderbilt_t': 'Vanderbilt_Prof',
+  // ── EAFE-CA · Funcionamento Executivo em Crianças e Adolescentes (v138) ──
+  // Três formas, três abas: a comparação entre informantes exige linhas
+  // independentes, as faixas etárias diferem e só a forma de Professores
+  // preenche os campos de contexto escolar.
+  // ⚠ NÃO confundir com 'q_eafe' (EAFE — Entrevista de Análise Funcional do
+  //   Estudo), instrumento DISTINTO que continua a apontar para a aba 'EAFE'.
+  // ── MDQ-A · Mood Disorder Questionnaire para Adolescentes (v139) ──
+  // ── EIR-14 · Escala de Irritabilidade (v141) ──
+  'q_eir14':      'EIR14',
+  'q_aesed':      'AESED',
+  'q_edeq': 'EDEQ',
+  'q_edeq_pv': 'EDEQ_PV',
+  'q_beci': 'BECI',
+  'q_edsis': 'EDSIS',
+  'q_cpq': 'CPQ',
+  'q_chede': 'CHEDE',
+  // ── KFQ-PT · Levantamento de Medos (criança) (v150) ──
+  'q_kfq': 'KFQ',
+  // ── EMAR · Escala de Mitos do Amor Romântico (v152) ──
+  'q_emar': 'EMAR',
+  // ── CDDQ (v154) ──
+  'q_cddq': 'CDDQ',
+  // ── CAAS (v155) ──
+  'q_caas': 'CAAS',
+  // ── ECDC-RC (v156) ──
+  'q_ecdc_rc': 'ECDC_RC',
+  // ── ASA27_1517 (v157) ──
+  'q_asa27j': 'ASA27_1517',
+  // ── ASI3 (v158) ──
+  'q_asi3': 'ASI3',
+  // ── EADS21 (v159) ──
+  'q_eads21': 'EADS21',
+  // ── ROII (v160) ──
+  'q_roii': 'ROII',
+  // ── CHOCI_RS (v161) ──
+  'q_choci_rs': 'CHOCI_RS',
+  // ── EADS21_1517 (v162) ──
+  'q_eads21j': 'EADS21_1517',
+  // ── NJRE_Q_R (v163) ──
+  'q_njre_qr': 'NJRE_Q_R',
+  // ── OCTCDQ (v164) ──
+  'q_octcdq': 'OCTCDQ',
+  // ── PRAG (v166) ──
+  'q_prag': 'PRAG',
+  // ── ASA27 (v157) ──
+  'q_asa27': 'ASA27',
+  // ── ICCN · Inventário Clínico de Conflitos no Namoro (v151) ──
+  'q_iccn': 'ICCN',
+  // ── FSSIP-PT · Levantamento de Medos (pais) (v149) ──
+  'q_fssip': 'FSSIP',
+  // ── PHQ-15 · Questionário de Sintomas Somáticos (v140) ──
+  'q_phq15_p':   'PHQ15_P',
+  'q_phq15_j':   'PHQ15_J',
+  'q_phq15_a':   'PHQ15_A',
+  'q_mdqa_p':     'MDQA_P',
+  'q_mdqa_a':     'MDQA_A',
+  'q_eafeca_p':   'EAFECA_P',
+  'q_eafeca_a':   'EAFECA_A',
+  'q_eafeca_t':   'EAFECA_T',
+  // ── EAIR · Escala de Avaliação da Ira e da sua Regulação (v136) ──
+  // Quatro formas isomórficas, quatro abas: a concordância entre informantes
+  // exige linhas independentes por informante, e as faixas etárias das três
+  // formas de autorrelato são distintas.
+  'q_eair_i':     'EAIR_I',
+  'q_eair_ja':    'EAIR_JA',
+  'q_eair_a':     'EAIR_A',
+  'q_eair_h':     'EAIR_H',
+  // ── QAF-CA · Ataques de Fúria, Forma P · heterorrelato (v135) ──
+  // As duas formas (P heterorrelato e A autorrelato) terão abas separadas:
+  // o índice de discrepância entre informantes exige linhas independentes.
+  'q_qafca_p':    'QAFCA_P',
+  // ── EBIP-7 · Escala Breve de Irritabilidade Pediátrica (v134) — duas abas ──
+  // As grelhas de faixa descritiva do cuidador e do autorrelato são distintas e
+  // não intermutáveis, e o índice de discrepância exige linhas separadas.
+  'q_ebip7_c':    'EBIP7_C',
+  'q_ebip7_j':    'EBIP7_J',
+  // ── LOI-CV · Inventário Obsessivo de Leyton, versão crianças (v133) ──
+  'q_loi_cv':     'LOI_CV',
+  // ── COIS-R · Impacto Funcional da POC na Criança (v132) — duas abas ──
+  // As estruturas fatoriais das duas versões são distintas e não
+  // intermutáveis, pelo que cada versão tem aba própria.
+  'q_cois_rc':    'COIS_RC',
+  'q_cois_rp':    'COIS_RP',
+  // ── CGI · Impressão Clínica Global, heteroavaliação pelo clínico (v131) ──
+  'q_cgi':        'CGI',
+  // ── QPTMV · Tiques Motores e Vocais, heterorrelato parental (v130) ──
+  'q_qptmv':      'QPTMV',
+  // ── EQVA-41 · Qualidade de Vida do Adolescente (v128) ──
+  'q_eqva41':     'EQVA41',
+  // ── QUP-T · Urgência Premonitória ao Tique (v127) — três abas ──
+  'q_qupt_j':     'QUPT_J',
+  'q_qupt_i':     'QUPT_I',
+  'q_qupt_p':     'QUPT_P',
+  // ── USP-SPS-PT-EU · Fenómenos Sensoriais (v126) ──
+  'q_usp_sps':    'USP_SPS',
+  // ── AASP · Perfil Sensorial Adolescente e Adulto (v122) ──
+  'q_aasp':       'AASP',
+  // ── Família EIF · Escalas de Interferência Funcional (v121) ──
+  // Uma aba por instrumento: as duas formas de cada escala (autorrelato e
+  // heterorrelato) partilham a mesma aba e distinguem-se pela coluna 'Forma'.
+  'q_eifp':       'EIFP',
+  'q_eifa':       'EIFA',
+  'q_eifj':       'EIFJ',
+  // ── CAARS · Conners' Adult ADHD Rating Scales (v120) ──
+  // Duas ligações (auto-relato e heterorrelato) para DUAS abas: cada forma é um
+  // ficheiro próprio para que o respondente não tenha de escolher nada ao abrir o link.
+  'q_caars_sl':   'CAARS_SL',
+  'q_caars_ol':   'CAARS_OL',
+  // ── EII-PT · Escala de Intolerância à Incerteza (v119) ──
+  // Quatro ligações (2 versões × 2 formas) para DUAS abas: cada forma é um ficheiro
+  // próprio para que o respondente não tenha de escolher nada ao abrir o link.
+  'q_eii27_a':    'EII27',
+  'q_eii27_j':    'EII27',
+  'q_eii12_a':    'EII12',
+  'q_eii12_j':    'EII12',
+  // ── PSWQ · Penn State Worry Questionnaire (v115) ──
+  'q_pswq':       'PSWQ',
+  // ── Escalas de Beck · BAI e BDI-II (v114) ──
+  'q_bai':        'BAI',
+  'q_bdi2':       'BDI2',
+  // ── SIAS · SPS · Escalas de Ansiedade Social (v113) ──
+  'q_sias_sps':   'SIAS_SPS',
+  // ── GCSA · Grelha de Caracterização da Seletividade Alimentar (v111) ──
+  'q_gcsa':        'GCSA',
+  'q_gcsa_diario': 'GCSA_Diario',
+  // ── CAPS · Escala de Perfecionismo de Crianças e Adolescentes (v109) ──
+  'q_caps22':     'CAPS22',
+  'q_caps_pr':    'CAPS_PR',
+  // ── QCF-P · Questionário de Comportamento Fraterno, versão parental (v108) ──
+  'q_qcfp':       'QCFP',
+  // ── QRF-C · Questionário de Relação Fraterna, versão criança (v107) ──
+  'q_qrfc':       'QRFC',
+  // ── CBQ-SF · Children's Behavior Questionnaire, Forma Breve (v106) ──
+  'q_cbqsf':      'CBQ_SF',
+  // ── QCVE-P · Comportamento Verbal em Contexto Escolar — Professor (v105) ──
+  'q_qcvep_prof': 'QCVEP_PROF',
+  // ── SMQ · Questionário de Mutismo Seletivo (v104) ──
+  'q_smq_pais':   'SMQ_Pais',
+  'q_smq_prof':   'SMQ_Prof',
+  'q_gad7':       'GAD7',
+  // ── PDRA-9 · Perfil Diferencial da Restrição Alimentar (v110) ──
+  'q_pdra9_c':    'PDRA9_C',
+  'q_pdra9_p':    'PDRA9_P',
+  'q_ais8':       'AIS_8',
+  // ── ESS · Escala de Sonolência de Epworth (v117) ──
+  'q_ess':        'ESS_Epworth',
+  // ── STOP-BANG · Rastreio de risco de SAOS (v118) ──
+  'q_stopbang':   'STOPBANG',
+  'q_sgrs':       'SGRS',
+  'q_aceq_adol':  'ACE_Q_ADOLESCENTE',
+  'q_aceq_cuid':  'ACE_Q_CUIDADOR',
+  'q_gai':        'GAI',
+  'q_cshq_pt_pais':'CSHQ_PT_Pais',
+  'q_ssr_pt':     'SSR_PT',
+  'q_tsoc_ygtss': 'TSOC_YGTSS',
+  // ── YGTSS e CY-BOCS · instrumentos autónomos (v129) ──
+  // O painel de síntese (q_tsoc_sintese) NÃO tem aba: é só de leitura e não submete.
+  'q_ygtss':      'YGTSS',
+  'q_cybocs':     'CYBOCS',
+  'q_tas20':      'TAS20',
+  'q_aseba_cbcl': 'CBCL_618',
+  'q_aseba_trf':  'TRF_618',
+  'q_aseba_ysr':  'YSR_1118',
+  'q_cbcl_15':    'CBCL_15',
+  'q_snapiv':     'SNAP_IV',
+  'q_swan':       'SWAN',
+  'q_lds':        'LDS',
+  'q_ctrf_15':    'CTRF_15',
+  'q_cbcl_15_v5': 'CBCL_15',
+  'q_srs2_pais':  'SRS2_IE_Pais',
+  'q_srs2_prof':  'SRS2_IE_Prof',
+  'q_brief_prof': 'BRIEF_Professores',
+  'q_brief_pais': 'BRIEF_Pais',
+  'q_brief_pe_pais': 'BRIEF_PreEscolar_Pais',
+  'q_brief_pe_prof': 'BRIEF_PreEscolar_Professores',
+  'q_brief_auto':    'BRIEF_Autoavaliacao',
+  // ── BRIEF-A · versão adulta (v116) — só pontuações brutas ──
+  'q_brief_a_auto':  'BRIEF_A_AUTO',
+  'q_brief_a_inf':   'BRIEF_A_INF',
+  'q_spas_pais': 'SPAS_Pais',
+  'q_spas_prof': 'SPAS_Prof',
+  'q_qedp': 'QEDP',
+  'q_abas3_pais':  'ABAS3_PAIS',
+  'q_abas3_prof':  'ABAS3_PROF',
+  'q_abas3_adult': 'ABAS3_ADULT',
+  'q_abas3_05':   'ABAS3_05',
+  'q_abas3_05p':  'ABAS3_05P',
+  'cns_q_q_custom_1773331516231': 'CTRF_15',
+  'cns_q_q_custom_1774358529341': 'ABAS3_05P',
+  'cns_q_q_custom_1774358922349': 'SRS2_IE_Prof',
+  'cns_q_q_custom_1773321135290': 'LDS',
+  'cns_q_q_custom_1774358416679': 'ABAS3_05',
+  'cns_q_q_custom_1773333230615': 'SWAN',
+  'cns_q_q_custom_1774358768853': 'SRS2_IE_Pais',
+  'q_custom_17744371527307': 'CTRF_15',
+  'q_custom_177443725011​7': 'SRS2_IE_Pais',
+  'q_diva5':              'DIVA5',
+  'q_eafe':               'EAFE',
+  // ── Checklist Obs. Comportamental Medicação PHDA ─────────────
+  'q_obs_phda_casa':      'OBS_PHDA_Casa',
+  'q_obs_phda_escola':    'OBS_PHDA_Escola',
+  // ── v7.9 ──────────────────────────────────────────────
+  'q_eat26':              'EAT26',
+  // ── Conners 3 v11.0 — 4 versões ──────────────────────────
+  'q_conners3p_full':     'CONNERS3P_FULL',
+  'q_conners3t_full':     'CONNERS3T_FULL',
+  'q_conners3ps':         'CONNERS3PS',
+  'q_conners3ts':         'CONNERS3TS',
+  // ── FAD v12.0 ─────────────────────────────────────────────
+  'q_fad_gf':             'FAD_GF',
+  'q_fad_60':             'FAD_60',
+  // ── Anamnese Complementar ─────────────────────────────────
+  'q_anamnese':           'Anamnese_Complementar',
+  'q_pai_a':               'PAIA',
+  'q_pai_adult':           'PAI',
+  // ── Kidcope — Crianças + Adolescentes (Spirito, Stark & Williams, 1988) ──
+  'q_kidcope_cr':          'KIDCOPE_CR',
+  'q_kidcope_ad':          'KIDCOPE_AD',
+  'q_anamnese_hp':         'ANAMNESE_HP',
+  // ── ISC-24 — Inventário de Somatização para Crianças (Ferreira et al., 2014) ──
+  'q_isc24':               'ISC24',
+  // ── EMP-H&F — Perfecionismo Multidimensional (Hewitt & Flett, 1991) ──
+  'q_emp_hf':              'EMP_HF',
+  // ── EMP-F — Perfecionismo Multidimensional (Frost et al., 1990) ──
+  'q_emp_f':               'EMP_F',
+  // ── OCI-CV-R — Inventário Obsessivo-Compulsivo Revisto para Crianças (Abramovitch et al., 2022) ──
+  'q_ocicvr':              'OCI_CV_R',
+  // ── OCI-R — Inventário Obsessivo-Compulsivo Revisto (Foa et al., 2002 · versão PT Cardoso, 2015) ──
+  'q_ocir':                'OCI_R',
+  // ── COMPA — Escala de Avaliação da Comunicação na Parentalidade (Portugal & Alberto, 2014) ──
+  'q_compap':              'COMPA_P',
+  'q_compa_a_pai':         'COMPA_A_Pai',
+  'q_compa_a_mae':         'COMPA_A_Mae',
+  'q_compa_c_pai':         'COMPA_C_Pai',
+  'q_compa_c_mae':         'COMPA_C_Mae',
+  // ── CDI-2:SR — Inventário de Depressão em Crianças (Kovacs & MHS Staff, 2011) ──
+  'q_cdi2sr':              'CDI2_SR',
+  // ── STAIC C-2 — Inventário de Ansiedade Estado-Traço para Crianças (Spielberger 1973 / D&G 1999) ──
+  'q_staicc2':             'STAIC_C2',
+  // ── CMAS-R — Questionário de Ansiedade Manifesta (Reynolds & Richmond 1978 / D&G 1999) ──
+  'q_cmasr':               'CMAS_R',
+  // ── FSSC-R — Inventário de Medos para Crianças (Ollendick 1978/1983 / D&G 1999) ──
+  'q_fsscr':               'FSSC_R',
+  // ── QACSE-R / QACSE-C — Competências Socioemocionais (Coelho & Sousa, 2016/2020) ──
+  'q_qacse_r':             'QACSE_R',
+  'q_qacse_c':             'QACSE_C',
+  // ── Sociograma · Mapa Social (Moreno 1934; Coie & Dodge 1988; Bronfenbrenner 1979) ──
+  'q_sociograma':          'SOCIOGRAMA',
+  // ── MDQ — Mood Disorder Questionnaire (Hirschfeld et al., 2000) ────
+  'q_mdq':                 'MDQ',
+  // ── ChEAT — Children's Eating Attitude Test (Maloney et al., 1988) ──
+  'q_cheat':               'ChEAT',
+  // ── AQ-Child — Quociente de Espectro do Autismo, Versão Criança (Auyeung et al., 2008) ──
+  'q_aq_child':            'AQ_Child',
+  // ── ISS-I / ESI — Stress Infantil v1.0 ──────────────────
+  'q_iss_esi':             'ISS_ESI',
+  // ── C-SSRS-P · Risco Suicidário Pediátrica (Ricardina Correia, 2026) ──
+  'q_c_ssrs_p':            'C_SSRS_P',
+  // ── C-SSRS-A · Risco Suicidário Adolescente (Ricardina Correia, 2026) ──
+  'q_c_ssrs_a':            'C_SSRS_A',
+  // ── C-SSRS-DC · Risco Suicidário Défice Cognitivo (Ricardina Correia, 2026) ──
+  'q_c_ssrs_dc':           'C_SSRS_DC',
+  // ── M-CHAT-R/F · Despiste Precoce de Autismo (© 2009 Robins/Fein/Barton · trad. Carla Cintrão Almeida) ──
+  'q_m_chat_r_f':          'M_CHAT_R_F',
+  // ── Família CARS2 · v70.0 — Adaptações inspiradas (Via B) na CARS-2 (Schopler et al., 2010, WPS) ──
+  // CARS2-HP · Funcionamento Elevado (Ricardina Correia, 2026) ──
+  'q_cars2_hp':            'CARS2_HP',
+  // CARS2-QPC · Questionário Parental (Ricardina Correia, 2026) ──
+  'q_cars2_qpc':           'CARS2_QPC',
+  // CARS2-ST · Versão Standard (Ricardina Correia, 2026) ──
+  'q_cars2_st':            'CARS2_ST',
+  // ── MCP · Mapeamento de Configuração Parental (Ricardina Correia, 2026) ──
+  'q_mcp_breve':           'MCP_Breve',
+  'q_mcp_completo':        'MCP_Completo',
+  // ── UCLA-PTSD Adaptado · Rastreio PSPT Pediátrica (Ricardina Correia, 2026) ──
+  'q_ucla_ptsd_adaptado':  'UCLA_PTSD_Adaptado',
+  // ── ISAS · Inventário de Afirmações sobre Autolesão (Klonsky & Glenn, 2009) ──
+  'q_isas':                'ISAS',
+  // ── FAMÍLIA FASA · Acomodação Familiar a Sintomas de Ansiedade (Lebowitz et al.) ──
+  'q_fasa_parental':         'FASA_Parental',
+  'q_fasa_cr_infancia':      'FASA_CR_Infancia',
+  'q_fasa_cr_adolescencia':  'FASA_CR_Adolescencia',
+  // ── FAMÍLIA FAS · Acomodação Familiar em TOC pediátrico (Calvocoressi/Flessner) ──
+  'q_fas_parental':          'FAS_Parental',
+  'q_fas_cr_infancia':       'FAS_CR_Infancia',
+  'q_fas_cr_adolescencia':   'FAS_CR_Adolescencia',
+  // ── RSES · Auto-Estima de Rosenberg (autorrelato adolescentes) — v28 ──
+  'q_rses':                  'RSES',
+  // ── RBS-R · Comportamentos Repetitivos (heteroavaliação) — v29 ──
+  'q_rbsr':                  'RBS_R',
+  // ── PSI-4 adap · Stress Parental (adaptação inspirada, Abidin) — v30 ──
+  'q_psi4adap':              'PSI4_adap',
+  // ── FACES-IV adap · Coesão e Flexibilidade Familiar (adaptação inspirada, Olson) — v31 ──
+  'q_facesivadap':           'FACES_IV_adap',
+  // ── CABS · Escala de Comportamento Assertivo para Crianças (Michelson & Wood, 1982) — v32 ──
+  'q_cabs_auto':             'CABS_Auto',
+  'q_cabs_hetero':           'CABS_Hetero',
+  // ── SPPA · Como é que eu sou? + Importância (Harter, bateria única) — v33 ──
+  'q_sppa':                  'SPPA',
+  // ── SPPC · Como é que eu sou + Importância (crianças) e Escala do Professor — v34 ──
+  'q_sppc':                  'SPPC',
+  'q_sppc_professor':        'SPPC_Professor',
+  // ── SPPLD · Como Eu Sou + Importância (DAE, Renick & Harter) — v35 ──
+  'q_sppld':                 'SPPLD',
+  // ── SPPCS · Perfil de Autoperceção para Estudantes Universitários (Neemann & Harter) — v36 ──
+  'q_sppcs':                 'SPPCS',
+  // ── EPCAS-PE · Escala Pictórica de Competência Percebida e Aceitação Social (Harter & Pike) — v37 ──
+  'q_epcas_pe':              'EPCAS_PE',
+  // ── Diário de Episódios · Monitorização inter-sessões (Ricardina Correia, 2026) ──
+  'q_diario_episodios':      'DIARIO_EPISODIOS',
+  // ── Anamnese Parental Complementar · Anamnese (Ricardina Correia, 2026) ──
+  'q_anamnese_parental_complementar': 'ANAMNESE_PARENTAL_COMPLEMENTAR',
+  // ── MABC-2 Lista de Verificação · Movement ABC-2 Checklist — v80 ──
+  'q_mabc2_checklist': 'MABC2_Checklist',
+  // ── A-DES · Experiências Dissociativas em Adolescentes (Putnam et al., 1997) ──
+  'q_ades':            'A_DES',
+  // ── Entrevista adaptada CAARMS (Ricardina Correia, 2026) ──
+  'q_caarms_adap':     'CAARMS_ADAP',
+  // ── Prova «O Cuidar e a Integridade do Corpo» (Ricardina Correia, 2026) ──
+  'q_cuidar_corpo':    'CUIDAR_CORPO',
+  // ── CSAS / CSAS-P · Ansiedade de Separação (Méndez et al., 2014/2022) ──
+  'q_csas':            'CSAS',
+  'q_csas_p':          'CSAS_P',
+  // ── BESAA · Escala de Estima Corporal (Mendelson et al., 2001) ──
+  'q_besaa':           'BESAA',
+  // ── RDP-RC · Registo Diário Prospetivo (v123) ──
+  'q_rdp_rc':          'RDP_RC'
+};
+const SYNC_KEY_TO_ABA = {
+  // ── SDQ-Por · 5 versões ──
+  'sdq_p24': 'SDQ_P24',
+  'SDQ_P24': 'SDQ_P24',
+  'sdq_p417': 'SDQ_P417',
+  'SDQ_P417': 'SDQ_P417',
+  'sdq_t24': 'SDQ_T24',
+  'SDQ_T24': 'SDQ_T24',
+  'sdq_t417': 'SDQ_T417',
+  'SDQ_T417': 'SDQ_T417',
+  'sdq_a': 'SDQ_A',
+  'SDQ_A': 'SDQ_A',
+  // ── Escala de Vanderbilt · Pais e Professores ──
+  'vanderbilt_p':  'Vanderbilt_Pais',
+  'Vanderbilt_Pais': 'Vanderbilt_Pais',
+  'vanderbilt_t':  'Vanderbilt_Prof',
+  'Vanderbilt_Prof': 'Vanderbilt_Prof',
+  // ── MDQ-A · Mood Disorder Questionnaire para Adolescentes (v139) ──
+  // ── EIR-14 (v141) ──
+  'eir14':         'EIR14',
+  'EIR14':         'EIR14',
+  'aesed':         'AESED',
+  'AESED':         'AESED',
+  'edeq': 'EDEQ',
+  'EDEQ': 'EDEQ',
+  'edeq_pv': 'EDEQ_PV',
+  'EDEQ_PV': 'EDEQ_PV',
+  'beci': 'BECI',
+  'BECI': 'BECI',
+  'edsis': 'EDSIS',
+  'EDSIS': 'EDSIS',
+  'cpq': 'CPQ',
+  'CPQ': 'CPQ',
+  'chede': 'CHEDE',
+  'CHEDE': 'CHEDE',
+  // ── KFQ-PT (v150) ──
+  'kfq': 'KFQ',
+  'KFQ': 'KFQ',
+  // ── EMAR (v152) ──
+  'emar': 'EMAR',
+  'EMAR': 'EMAR',
+  // ── CDDQ (v154) ──
+  'cddq': 'CDDQ',
+  'CDDQ': 'CDDQ',
+  // ── CAAS (v155) ──
+  'caas': 'CAAS',
+  'CAAS': 'CAAS',
+  // ── ECDC-RC (v156) ──
+  'ecdc_rc': 'ECDC_RC',
+  'ECDC_RC': 'ECDC_RC',
+  // ── ASA27_1517 (v157) ──
+  'asa27j': 'ASA27_1517',
+  'ASA27_1517': 'ASA27_1517',
+  // ── ASI3 (v158) ──
+  'asi3': 'ASI3',
+  'ASI3': 'ASI3',
+  // ── EADS21 (v159) ──
+  'eads21': 'EADS21',
+  'EADS21': 'EADS21',
+  // ── ROII (v160) ──
+  'roii': 'ROII',
+  'ROII': 'ROII',
+  // ── CHOCI_RS (v161) ──
+  'choci_rs': 'CHOCI_RS',
+  'CHOCI_RS': 'CHOCI_RS',
+  // ── EADS21_1517 (v162) ──
+  'eads21j': 'EADS21_1517',
+  'EADS21_1517': 'EADS21_1517',
+  // ── NJRE_Q_R (v163) ──
+  'njre_qr': 'NJRE_Q_R',
+  'NJRE_Q_R': 'NJRE_Q_R',
+  // ── OCTCDQ (v164) ──
+  'octcdq': 'OCTCDQ',
+  'OCTCDQ': 'OCTCDQ',
+  // ── PRAG (v166) ──
+  'prag': 'PRAG',
+  'PRAG': 'PRAG',
+  // ── ASA27 (v157) ──
+  'asa27': 'ASA27',
+  'ASA27': 'ASA27',
+  // ── ICCN (v151) ──
+  'iccn': 'ICCN',
+  'ICCN': 'ICCN',
+  // ── FSSIP-PT (v149) ──
+  'fssip': 'FSSIP',
+  'FSSIP': 'FSSIP',
+  // ── PHQ-15 · Questionário de Sintomas Somáticos (v140) ──
+  'phq15_p':      'PHQ15_P',
+  'PHQ15_P':      'PHQ15_P',
+  'phq15_j':      'PHQ15_J',
+  'PHQ15_J':      'PHQ15_J',
+  'phq15_a':      'PHQ15_A',
+  'PHQ15_A':      'PHQ15_A',
+  'mdqa_p':        'MDQA_P',
+  'MDQA_P':        'MDQA_P',
+  'mdqa_a':        'MDQA_A',
+  'MDQA_A':        'MDQA_A',
+  // ── EAFE-CA · Funcionamento Executivo em Crianças e Adolescentes (v138) ──
+  'eafeca_p':      'EAFECA_P',
+  'EAFECA_P':      'EAFECA_P',
+  'eafeca_a':      'EAFECA_A',
+  'EAFECA_A':      'EAFECA_A',
+  'eafeca_t':      'EAFECA_T',
+  'EAFECA_T':      'EAFECA_T',
+  // ── EAIR · Escala de Avaliação da Ira e da sua Regulação (v136) ──
+  'eair_i':        'EAIR_I',
+  'EAIR_I':        'EAIR_I',
+  'EAIR-I':        'EAIR_I',
+  'eair_ja':       'EAIR_JA',
+  'EAIR_JA':       'EAIR_JA',
+  'EAIR-JA':       'EAIR_JA',
+  'eair_a':        'EAIR_A',
+  'EAIR_A':        'EAIR_A',
+  'EAIR-A':        'EAIR_A',
+  'eair_h':        'EAIR_H',
+  'EAIR_H':        'EAIR_H',
+  'EAIR-H':        'EAIR_H',
+  // ── QAF-CA · Ataques de Fúria, Forma P · heterorrelato (v135) ──
+  'qafca_p':       'QAFCA_P',
+  'QAFCA_P':       'QAFCA_P',
+  'QAF-CA_P':      'QAFCA_P',
+  // ── EBIP-7 · Escala Breve de Irritabilidade Pediátrica (v134) ──
+  'ebip7_c':       'EBIP7_C',
+  'EBIP7_C':       'EBIP7_C',
+  'EBIP-7_C':      'EBIP7_C',
+  'ebip7_j':       'EBIP7_J',
+  'EBIP7_J':       'EBIP7_J',
+  'EBIP-7_J':      'EBIP7_J',
+  // ── LOI-CV · Inventário Obsessivo de Leyton, versão crianças (v133) ──
+  'loi_cv':        'LOI_CV',
+  'LOI_CV':        'LOI_CV',
+  'LOI-CV':        'LOI_CV',
+  // ── COIS-R · Impacto Funcional da POC na Criança (v132) ──
+  'cois_rc':       'COIS_RC',
+  'COIS_RC':       'COIS_RC',
+  'COIS-RC':       'COIS_RC',
+  'cois_rp':       'COIS_RP',
+  'COIS_RP':       'COIS_RP',
+  'COIS-RP':       'COIS_RP',
+  // ── CGI · Impressão Clínica Global, heteroavaliação pelo clínico (v131) ──
+  'cgi':           'CGI',
+  'CGI':           'CGI',
+  // ── QPTMV · Tiques Motores e Vocais, heterorrelato parental (v130) ──
+  'qptmv':         'QPTMV',
+  'QPTMV':         'QPTMV',
+  // ── EQVA-41 · Qualidade de Vida do Adolescente (v128) ──
+  'eqva41':        'EQVA41',
+  'EQVA41':        'EQVA41',
+  'EQVA-41':       'EQVA41',
+  // ── QUP-T · Urgência Premonitória ao Tique (v127) ──
+  'qupt_j':        'QUPT_J',
+  'QUPT_J':        'QUPT_J',
+  'QUP-T/J':       'QUPT_J',
+  'qupt_i':        'QUPT_I',
+  'QUPT_I':        'QUPT_I',
+  'QUP-T/I':       'QUPT_I',
+  'qupt_p':        'QUPT_P',
+  'QUPT_P':        'QUPT_P',
+  'QUP-T/P':       'QUPT_P',
+  // ── USP-SPS-PT-EU · Fenómenos Sensoriais (v126) ──const SYNC_KEY_TO_ABA = {
+  // ── USP-SPS-PT-EU · Fenómenos Sensoriais (v126) ──
+  'usp_sps':       'USP_SPS',
+  'USP_SPS':       'USP_SPS',
+  'USP-SPS':       'USP_SPS',
+  'uspsps':        'USP_SPS',
+  // ── RDP-RC · Registo Diário Prospetivo (v123) ──
+  'rdp_rc':        'RDP_RC',
+  'RDP_RC':        'RDP_RC',
+  'RDP-RC':        'RDP_RC',
+  'rdp':           'RDP_RC',
+  // ── AASP · Perfil Sensorial Adolescente e Adulto (v122) ──
+  'aasp':          'AASP',
+  'AASP':          'AASP',
+  // ── Família EIF · Escalas de Interferência Funcional (v121) ──
+  'eifp':          'EIFP',
+  'EIFP':          'EIFP',
+  'EIFP_C':        'EIFP',
+  'EIFP_P':        'EIFP',
+  'eifa':          'EIFA',
+  'EIFA':          'EIFA',
+  'EIFA_A':        'EIFA',
+  'EIFA_S':        'EIFA',
+  'eifj':          'EIFJ',
+  'EIFJ':          'EIFJ',
+  'EIFJ_J':        'EIFJ',
+  'EIFJ_S':        'EIFJ',
+  // ── CAARS · Conners' Adult ADHD Rating Scales (v120) ──
+  'caars_sl':      'CAARS_SL',
+  'CAARS_SL':      'CAARS_SL',
+  'CAARS-S:L':     'CAARS_SL',
+  'caars_ol':      'CAARS_OL',
+  'CAARS_OL':      'CAARS_OL',
+  'CAARS-O:L':     'CAARS_OL',
+  // ── EII-PT · Escala de Intolerância à Incerteza (v119) ──
+  'eii27_a':       'EII27',
+  'eii27_j':       'EII27',
+  'eii27':         'EII27',
+  'EII27':         'EII27',
+  'EII-27':        'EII27',
+  'eii12_a':       'EII12',
+  'eii12_j':       'EII12',
+  'eii12':         'EII12',
+  'EII12':         'EII12',
+  'EII-12':        'EII12',
+  // ── PSWQ · Penn State Worry Questionnaire (v115) ──
+  'pswq':          'PSWQ',
+  'PSWQ':          'PSWQ',
+  // ── Escalas de Beck · BAI e BDI-II (v114) ──
+  'bai':           'BAI',
+  'BAI':           'BAI',
+  'bdi2':          'BDI2',
+  'BDI2':          'BDI2',
+  'BDI-II':        'BDI2',
+  // ── SIAS · SPS · Escalas de Ansiedade Social (v113) ──
+  'sias_sps':      'SIAS_SPS',
+  'SIAS_SPS':      'SIAS_SPS',
+  'SIAS-SPS':      'SIAS_SPS',
+  // ── GCSA · Grelha de Caracterização da Seletividade Alimentar (v111) ──
+  'gcsa':          'GCSA',
+  'GCSA':          'GCSA',
+  'gcsa_diario':   'GCSA_Diario',
+  'GCSA_Diario':   'GCSA_Diario',
+  // ── CAPS · Escala de Perfecionismo de Crianças e Adolescentes (v109) ──
+  'caps22':   'CAPS22',
+  'CAPS22':   'CAPS22',
+  'caps_pr':  'CAPS_PR',
+  'CAPS_PR':  'CAPS_PR',
+  'CAPS-PR':  'CAPS_PR',
+  // ── QCF-P · Questionário de Comportamento Fraterno, versão parental (v108) ──
+  'qcfp':     'QCFP',
+  // ── QRF-C · Questionário de Relação Fraterna, versão criança (v107) ──
+  'qrfc':     'QRFC',
+  // ── CBQ-SF · Children's Behavior Questionnaire, Forma Breve (v106) ──
+  'cbqsf':    'CBQ_SF',
+  // ── QCVE-P · Comportamento Verbal em Contexto Escolar — Professor (v105) ──
+  'qcvep_prof': 'QCVEP_PROF',
+  // ── SMQ · Questionário de Mutismo Seletivo (v104) ──
+  'smq_pais': 'SMQ_Pais',
+  'smq_prof': 'SMQ_Prof',
+  'gad7':     'GAD7',
+  'pdra9_c':  'PDRA9_C',
+  'pdra9_p':  'PDRA9_P',
+  'ais8':     'AIS_8',
+  // ── ESS · Escala de Sonolência de Epworth (v117) ──
+  'ess':      'ESS_Epworth',
+  'ESS':      'ESS_Epworth',
+  'ESS_Epworth': 'ESS_Epworth',
+  // ── STOP-BANG · Rastreio de risco de SAOS (v118) ──
+  'stopbang': 'STOPBANG',
+  'STOPBANG': 'STOPBANG',
+  'STOP-BANG': 'STOPBANG',
+  'STOP_BANG': 'STOPBANG',
+  'sgrs':     'SGRS',
+  'aceq_adol':'ACE_Q_ADOLESCENTE',
+  'aceq_cuid':'ACE_Q_CUIDADOR',
+  'gai':      'GAI',
+  'cshq_pt_pais':'CSHQ_PT_Pais',
+  'ssr_pt':   'SSR_PT',
+  'tsoc_ygtss':'TSOC_YGTSS',
+  'ygtss':    'YGTSS',
+  'cybocs':   'CYBOCS',
+  'cbcl15':   'CBCL_15',
+  'ctrf15':   'CTRF_15',
+  'snapiv':   'SNAP_IV',
+  'lds':      'LDS',
+  'srs2_pais':'SRS2_IE_Pais',
+  'srs2_prof':'SRS2_IE_Prof',
+  'raadsr':'RAADSR',
+  'abas3_05': 'ABAS3_05',
+  'abas3_05p':'ABAS3_05P',
+  'cbcl':     'CBCL_618',
+  'trf':      'TRF_618',
+  'ysr':      'YSR_1118',
+  'tas20':    'TAS20',
+  'swan':     'SWAN',
+  'brief_professores': 'BRIEF_Professores',
+  'brief_pais':       'BRIEF_Pais',
+  'scared_r_crianca': 'SCARED_R_CRIANCA',
+  'scared_r_pais':    'SCARED_R_PAIS',
+  'qc_mae':            'QC_Coparentalidade',
+  'qc_pai':            'QC_Coparentalidade',
+  'erc_prof':          'ERC_Professores',
+  'map_parental':      'MAP_Parental',
+  'map_pi':            'MAP_Parental_PI',
+  'map_1214':          'MAP_Parental_1214',
+  'map_1518':          'MAP_Parental_1518',
+  'erc_pais':          'ERC_Pais',
+  // ── DERS — Dificuldades de Regulação Emocional (Gratz & Roemer, 2004; PT: Pinto Gouveia & Veloso, 2007; Coutinho et al., 2010) ──
+  'ders':              'DERS',
+  'DERS':              'DERS',
+  'brief_pe_pais': 'BRIEF_PreEscolar_Pais',
+  'brief_pe_prof': 'BRIEF_PreEscolar_Professores',
+  'brief_auto':    'BRIEF_Autoavaliacao',
+  // ── BRIEF-A · versão adulta (v116) ──
+  'brief_a_auto':  'BRIEF_A_AUTO',
+  'brief_a_inf':   'BRIEF_A_INF',
+  'spas_pais': 'SPAS_Pais',
+  'spas_prof': 'SPAS_Prof',
+  'qedp': 'QEDP',
+  'abas3_pais':  'ABAS3_PAIS',
+  'abas3_prof':  'ABAS3_PROF',
+  'abas3_adult': 'ABAS3_ADULT',
+  'diva5':              'DIVA5',
+  'eafe':               'EAFE',
+  'ece_fea':            'ECE_FEA',
+  // ── RCADS v7.8 ───────────────────────────────────────────
+  'rcads_25cg':         'RCADS_25CG',
+  'rcads_25y':          'RCADS_25Y',
+  'rcads_47cg':         'RCADS_47CG',
+  'rcads_47y':          'RCADS_47Y',
+  // ── EAT-26 v7.9 ─────────────────────────────────────────
+  'eat26':              'EAT26',
+  // ── Conners 3 v11.0 — 4 versões ────────────────────────
+  'conners3p_full':     'CONNERS3P_FULL',   // Pais Versão Completa
+  'conners3t_full':     'CONNERS3T_FULL',   // Professores Versão Completa
+  'conners3ps':         'CONNERS3PS',       // Pais Versão Curta
+  'conners3ts':         'CONNERS3TS',        // Professores Versão Curta
+  // ── FAD v12.0 ─────────────────────────────────────────────
+  'fad_gf':              'FAD_GF',
+  'fad_60':              'FAD_60',
+  // ── Anamnese Complementar ─────────────────────────────────
+  'anamnese_complementar': 'Anamnese_Complementar',
+  'paia':        'PAIA',
+  'pai':         'PAI',
+  // ── MBI-SS v1.0 ─────────────────────────────────────────────────
+  'mbiss':         'MBI_SS',
+  // ── Perfil Sensorial 2 v1.0 ──────────────────────────────────────────
+  'ps2pais':       'PS2_Cuidador',
+  'ps2escola':     'PS2_Professor',
+  // ── IPP-R v1.0 ───────────────────────────────────────────
+  'ippr':            'IPP_R',
+  // IMC-C — v22.0
+  'imc_c':           'IMC_C',
+  'IMC_C':           'IMC_C',
+  'IMC-C':           'IMC_C',
+  // IVP de Super — v23.0
+  'ivp_super':       'IVP_Super',
+  'IVP_Super':       'IVP_Super',
+  'IVP-Super':       'IVP_Super',
+  // SDS — Self-Directed Search — v24.0
+  'sds_holland':     'SDS_Holland',
+  'SDS_Holland':     'SDS_Holland',
+  'SDS-Holland':     'SDS_Holland',
+  // ── BAS-3 — Bateria de Socialização (Auto-avaliação) v1.0 ──────────
+  'bas3':            'BAS3',
+  'BAS3':            'BAS3',
+  'BAS-3':           'BAS3',
+  // ── JTCI — v25.0 ─────────────────────────────────────────
+  'jtci92':          'JTCI_92',
+  'JTCI_92':         'JTCI_92',
+  'JTCI-92':         'JTCI_92',
+  'jtci':            'JTCI_92',
+  'JTCI':            'JTCI_92',
+  // ── NEO PI-R — v26.0 ─────────────────────────────────────
+  'neopir':          'NEOPIR',
+  'NEOPIR':          'NEOPIR',
+  'NEO_PIR':         'NEOPIR',
+  'NEO-PI-R':        'NEOPIR',
+  // ── C-SSRS — v28.0 ───────────────────────────────────────
+  'cssrs':           'CSSRS',
+  'CSSRS':           'CSSRS',
+  'C-SSRS':          'CSSRS',
+  'cssrs_criancas':  'CSSRS',
+  'cssrs_adolescentes': 'CSSRS',
+  // ── BSI — v29.0 ────────────────────────────────────────────
+  'bsi':   'BSI',
+  'BSI':   'BSI',
+  // ── EDE-Q 6.0 ───────────────────────────────────────────────
+  'edeq':  'EDEQ',
+  'EDEQ':  'EDEQ',
+  // ── SEQ-C — v1.0 ────────────────────────────────────────────────────
+  'seqc':              'SEQ_C',
+  'SEQ_C':             'SEQ_C',
+  // ── Collins Silhuetas — v1.0 ────────────────────────────────────────
+  'collins':           'Collins_Silhuetas',
+  'Collins_Silhuetas': 'Collins_Silhuetas',
+  // ── Checklist Obs. Comportamental Medicação PHDA ─────────────────
+  'obs_phda_casa':     'OBS_PHDA_Casa',
+  'obs_phda_escola':   'OBS_PHDA_Escola',
+  // ── PPGR-J — Pressão Percebida em Guarda-Redes Jovens v1.0 ─────────
+  'ppgrj':             'PPGRJ',
+  'PPGRJ':             'PPGRJ',
+  'PPGR-J':            'PPGRJ',
+  // ── CCBQ — Children's Coping Behaviors Questionnaire v1.0 ─────────
+  'ccbq':              'CCBQ',
+  'CCBQ':              'CCBQ',
+  // ── Kidcope — Crianças 7–12 e Adolescentes 13–18 (Spirito et al., 1988) ──
+  'kidcope_cr':        'KIDCOPE_CR',
+  'KIDCOPE_CR':        'KIDCOPE_CR',
+  'kidcope_ad':        'KIDCOPE_AD',
+  'KIDCOPE_AD':        'KIDCOPE_AD',
+  // ── Anamnese — História Prévia (Ricardina Correia, 2026) ──────────
+  'anamnese_hp':       'ANAMNESE_HP',
+  'ANAMNESE_HP':       'ANAMNESE_HP',
+  // ── ISC-24 — Inventário de Somatização para Crianças (Ferreira et al., 2014) ──
+  'isc24':             'ISC24',
+  'ISC24':             'ISC24',
+  'ISC-24':            'ISC24',
+  // ── QEA — Questionário de Esquemas para Adolescentes (Santos, Rijo & Pinto-Gouveia, 2009) ──
+  'qea':               'QEA',
+  'QEA':               'QEA',
+  // ── EMP-H&F — Perfecionismo Multidimensional (Hewitt & Flett, 1991) ─────
+  'emp_hf':            'EMP_HF',
+  'EMP_HF':            'EMP_HF',
+  'EMP-HF':            'EMP_HF',
+  'EMP-H&F':           'EMP_HF',
+  // ── EMP-F — Perfecionismo Multidimensional (Frost et al., 1990) ─────────
+  'emp_f':             'EMP_F',
+  'EMP_F':             'EMP_F',
+  'EMP-F':             'EMP_F',
+  // ── OCI-CV-R — Inventário Obsessivo-Compulsivo Revisto para Crianças (Abramovitch et al., 2022) ─
+  'ocicvr':            'OCI_CV_R',
+  'OCI_CV_R':          'OCI_CV_R',
+  'OCI-CV-R':          'OCI_CV_R',
+  // ── OCI-R — Inventário Obsessivo-Compulsivo Revisto (Foa et al., 2002 · versão PT Cardoso, 2015) ─
+  'ocir':              'OCI_R',
+  'OCI_R':             'OCI_R',
+  'OCI-R':             'OCI_R',
+  // ── COMPA — Escala de Avaliação da Comunicação na Parentalidade (Portugal & Alberto, 2014) ──
+  'compap':            'COMPA_P',
+  'COMPA_P':           'COMPA_P',
+  'COMPA-P':           'COMPA_P',
+  'compa_a_pai':       'COMPA_A_Pai',
+  'COMPA_A_Pai':       'COMPA_A_Pai',
+  'compa_a_mae':       'COMPA_A_Mae',
+  'COMPA_A_Mae':       'COMPA_A_Mae',
+  'compa_c_pai':       'COMPA_C_Pai',
+  'COMPA_C_Pai':       'COMPA_C_Pai',
+  'compa_c_mae':       'COMPA_C_Mae',
+  'COMPA_C_Mae':       'COMPA_C_Mae',
+  // ── CDI-2:SR — Inventário de Depressão em Crianças (Kovacs & MHS Staff, 2011) ──
+  'cdi2sr':            'CDI2_SR',
+  'CDI2_SR':           'CDI2_SR',
+  'CDI-2:SR':          'CDI2_SR',
+  'CDI2:SR':           'CDI2_SR',
+  // ── STAIC C-2 — Inventário de Ansiedade Estado-Traço para Crianças (Spielberger 1973 / D&G 1999) ──
+  'staicc2':           'STAIC_C2',
+  'STAIC_C2':          'STAIC_C2',
+  'STAIC-C2':          'STAIC_C2',
+  'STAIC C-2':         'STAIC_C2',
+  'STAIC':             'STAIC_C2',
+  // ── CMAS-R — Questionário de Ansiedade Manifesta (Reynolds & Richmond 1978 / D&G 1999) ──
+  'cmasr':             'CMAS_R',
+  'CMAS_R':            'CMAS_R',
+  'CMAS-R':            'CMAS_R',
+  'CMAS':              'CMAS_R',
+  'RCMAS':             'CMAS_R',
+  // ── FSSC-R — Inventário de Medos para Crianças (Ollendick 1978/1983 / D&G 1999) ──
+  'fsscr':             'FSSC_R',
+  'FSSC_R':            'FSSC_R',
+  'FSSC-R':            'FSSC_R',
+  'FSSC':              'FSSC_R',
+  'FSSCR':             'FSSC_R',
+  // ── QACSE-R / QACSE-C — Competências Socioemocionais (Coelho & Sousa, 2016/2020) ──
+  'qacse_r':           'QACSE_R',
+  'QACSE_R':           'QACSE_R',
+  'QACSE-R':           'QACSE_R',
+  'qacse_c':           'QACSE_C',
+  'QACSE_C':           'QACSE_C',
+  'QACSE-C':           'QACSE_C',
+  // ── Sociograma · Mapa Social (Moreno 1934; Coie & Dodge 1988; Bronfenbrenner 1979) v1.0 ──
+  'sociograma':        'SOCIOGRAMA',
+  'SOCIOGRAMA':        'SOCIOGRAMA',
+  // ── PALS — Patterns of Adaptive Learning Scales (Midgley et al., 2000) v1.0 ──
+  'palsparent':        'PALS_Parent',
+  'PALS_Parent':       'PALS_Parent',
+  'palsteacher':       'PALS_Teacher',
+  'PALS_Teacher':      'PALS_Teacher',
+  'palsstudentsec':    'PALS_Student_Sec',
+  'PALS_Student_Sec':  'PALS_Student_Sec',
+  'palsstudent23c':    'PALS_Student_23c',
+  'PALS_Student_23c':  'PALS_Student_23c',
+  // ── PALS Versões REDUZIDAS — v55.0 ──
+  'palsparentred':         'PALS_Parent_Red',
+  'PALS_Parent_Red':       'PALS_Parent_Red',
+  'palsteacherred':        'PALS_Teacher_Red',
+  'PALS_Teacher_Red':      'PALS_Teacher_Red',
+  'palsstudentsecred':     'PALS_Student_Sec_Red',
+  'PALS_Student_Sec_Red':  'PALS_Student_Sec_Red',
+  'palsstudent23cred':     'PALS_Student_23c_Red',
+  'PALS_Student_23c_Red':  'PALS_Student_23c_Red',
+  // ── Questionários Ecológicos Revistos — v56.0 ──
+  'qeeescola':             'QEE_Escola',
+  'QEE_Escola':            'QEE_Escola',
+  'qeppais':               'QEP_Pais',
+  'QEP_Pais':              'QEP_Pais',
+  // ── IIM (Inventário de Inteligências Múltiplas — Gardner 1983/1995) ─
+  'iimhetero':             'IIM_Hetero',
+  'IIM_Hetero':            'IIM_Hetero',
+  'iimcriancas':           'IIM_Criancas',
+  'IIM_Criancas':          'IIM_Criancas',
+  'iimadoladultos':        'IIM_AdolAdultos',
+  'IIM_AdolAdultos':       'IIM_AdolAdultos',
+
+  // ── CERQ (Cognitive Emotion Regulation Questionnaire — Garnefski et al.) ──
+  'cerqk':                 'CERQ_K',
+  'CERQ_K':                'CERQ_K',
+  'cerq18':                'CERQ_18',
+  'CERQ_18':               'CERQ_18',
+  'cerq36':                'CERQ_36',
+  'CERQ_36':               'CERQ_36',
+
+  // ── ERICA (Emotion Regulation Index for Children and Adolescents) ──
+  'erica':                 'ERICA',
+  'ERICA':                 'ERICA',
+
+  // ── ERQ-CA (Emotion Regulation Questionnaire for Children and Adolescents) ──
+  'erqca':                 'ERQ_CA',
+  'ERQ_CA':                'ERQ_CA',
+  'ERQ-CA':                'ERQ_CA',
+
+  // ── STAXI-NA (Inventário de Expressão de Raiva Estado-Traço) ──
+  'staxina':               'STAXI_NA',
+  'STAXI_NA':              'STAXI_NA',
+  'STAXI-NA':              'STAXI_NA',
+
+  // ── MDQ (Mood Disorder Questionnaire — rastreio bipolar) ──
+  'mdq':                   'MDQ',
+  'MDQ':                   'MDQ',
+
+  // ── AQ Buss-Perry — Questionário de Agressividade (Cunha & Gonçalves, 2012) ──
+  'aq_bussperry':          'AQ_BussPerry',
+  'AQ_BussPerry':          'AQ_BussPerry',
+  'AQ-BussPerry':          'AQ_BussPerry',
+  'aq':                    'AQ_BussPerry',
+  'AQ':                    'AQ_BussPerry',
+
+  // ── ChEAT — Children's Eating Attitude Test (Maloney et al., 1988) ──
+  'cheat':                 'ChEAT',
+  'ChEAT':                 'ChEAT',
+  'CHEAT':                 'ChEAT',
+
+  // ── AQ-Child — Quociente de Espectro do Autismo, Versão Criança (Auyeung et al., 2008) ──
+  'aqchild':               'AQ_Child',
+  'AQ_Child':              'AQ_Child',
+  'AQ-Child':              'AQ_Child',
+  'aq_child':              'AQ_Child',
+
+  // ── ISS-I / ESI — Stress Infantil (Lucarelli & Lipp, 1998) ──
+  'iss_esi':               'ISS_ESI',
+  'ISS_ESI':               'ISS_ESI',
+  'ISS-I/ESI':             'ISS_ESI',
+  'ISS-I':                 'ISS_ESI',
+  'ISSI':                  'ISS_ESI',
+  'ESI':                   'ISS_ESI',
+
+  // ── C-SSRS-P — Risco Suicidário Pediátrica (Ricardina Correia, 2026) ──
+  'c_ssrs_p':              'C_SSRS_P',
+  'C_SSRS_P':              'C_SSRS_P',
+  'C-SSRS-P':              'C_SSRS_P',
+  'cssrsp':                'C_SSRS_P',
+  'CSSRSP':                'C_SSRS_P',
+
+  // ── C-SSRS-A — Risco Suicidário Adolescente (Ricardina Correia, 2026) ──
+  'c_ssrs_a':              'C_SSRS_A',
+  'C_SSRS_A':              'C_SSRS_A',
+  'C-SSRS-A':              'C_SSRS_A',
+  'cssrsa':                'C_SSRS_A',
+  'CSSRSA':                'C_SSRS_A',
+
+  // ── C-SSRS-DC — Risco Suicidário Défice Cognitivo (Ricardina Correia, 2026) ──
+  'c_ssrs_dc':             'C_SSRS_DC',
+  'C_SSRS_DC':             'C_SSRS_DC',
+  'C-SSRS-DC':             'C_SSRS_DC',
+  'cssrsdc':               'C_SSRS_DC',
+  'CSSRSDC':               'C_SSRS_DC',
+
+  // ── M-CHAT-R/F — Despiste Precoce de Autismo (© 2009 Robins/Fein/Barton · trad. Carla Cintrão Almeida) ──
+  'm_chat_r_f':            'M_CHAT_R_F',
+  'M_CHAT_R_F':            'M_CHAT_R_F',
+  'M-CHAT-R-F':            'M_CHAT_R_F',
+  'M-CHAT-R/F':            'M_CHAT_R_F',
+  'M-CHAT-RF':             'M_CHAT_R_F',
+  'mchat':                 'M_CHAT_R_F',
+  'MCHAT':                 'M_CHAT_R_F',
+  'mchatrf':               'M_CHAT_R_F',
+  'MCHATRF':               'M_CHAT_R_F',
+
+  // ── Família CARS2 (v70.0) — Adaptações inspiradas (Via B) na CARS-2 (Schopler et al., 2010, WPS) ──
+  // CARS2-HP — Funcionamento Elevado (Ricardina Correia, 2026) ──
+  'cars2_hp':              'CARS2_HP',
+  'CARS2_HP':              'CARS2_HP',
+  'CARS2-HP':              'CARS2_HP',
+  'eari_af':               'CARS2_HP',
+  'EARI-AF':               'CARS2_HP',
+  'EARI_AF':               'CARS2_HP',
+  // CARS2-QPC — Questionário Parental (Ricardina Correia, 2026) ──
+  'cars2_qpc':             'CARS2_QPC',
+  'CARS2_QPC':             'CARS2_QPC',
+  'CARS2-QPC':             'CARS2_QPC',
+  'eari_qp':               'CARS2_QPC',
+  'EARI-QP':               'CARS2_QPC',
+  'EARI_QP':               'CARS2_QPC',
+  // CARS2-ST — Versão Standard (Ricardina Correia, 2026) ──
+  'cars2_st':              'CARS2_ST',
+  'CARS2_ST':              'CARS2_ST',
+  'CARS2-ST':              'CARS2_ST',
+  'eari_as':               'CARS2_ST',
+  'EARI-AS':               'CARS2_ST',
+  'EARI_AS':               'CARS2_ST',
+  // ── MCP · Mapeamento de Configuração Parental (Ricardina Correia, 2026) ──
+  // MCP Breve · rastreio rápido da configuração parental e clima educativo
+  'mcp_breve':             'MCP_Breve',
+  'MCP_Breve':             'MCP_Breve',
+  'MCP-Breve':             'MCP_Breve',
+  'mcpbreve':              'MCP_Breve',
+  // MCP Completo · mapeamento aprofundado (incl. relação afetiva e acomodação dos outros)
+  'mcp_completo':          'MCP_Completo',
+  'MCP_Completo':          'MCP_Completo',
+  'MCP-Completo':          'MCP_Completo',
+  'mcpcompleto':           'MCP_Completo',
+  // ── UCLA-PTSD Adaptado · Rastreio PSPT Pediátrica (Ricardina Correia, 2026) ──
+  // Adaptação inspirada (Via B) operacionalizando os critérios A–H do DSM-5-TR · 7–11 anos
+  'ucla_ptsd_adaptado':    'UCLA_PTSD_Adaptado',
+  'UCLA_PTSD_Adaptado':    'UCLA_PTSD_Adaptado',
+  'ucla_ptsd':             'UCLA_PTSD_Adaptado',
+  'ucla':                  'UCLA_PTSD_Adaptado',
+  // ── ISAS · Inventário de Afirmações sobre Autolesão (Klonsky & Glenn, 2009) ──
+  // Auto-resposta · 12–25 anos · 13 funções (6 intrapessoais + 7 interpessoais) + Total/78
+  'isas':                  'ISAS',
+  'ISAS':                  'ISAS',
+
+  // ── FAMÍLIA FASA · Acomodação Familiar a Sintomas de Ansiedade (Lebowitz et al.) ──
+  // FASA Parental — 13 itens
+  'fasa_parental':         'FASA_Parental',
+  'FASA_Parental':         'FASA_Parental',
+  'FASA-Parental':         'FASA_Parental',
+  'FASA_PR':               'FASA_Parental',
+  'FASA-PT-EU':            'FASA_Parental',
+  // FASA CR Infância (7-10) — 16 itens (com Bloco D crenças)
+  'fasa_cr_infancia':      'FASA_CR_Infancia',
+  'FASA_CR_Infancia':      'FASA_CR_Infancia',
+  'FASA-CR-Infancia':      'FASA_CR_Infancia',
+  'FASA_CR_I':             'FASA_CR_Infancia',
+  'FASA-CR-PT-EU/I':       'FASA_CR_Infancia',
+  // FASA CR Adolescência (11-17) — 16 itens (com Bloco D crenças)
+  'fasa_cr_adolescencia':  'FASA_CR_Adolescencia',
+  'FASA_CR_Adolescencia':  'FASA_CR_Adolescencia',
+  'FASA-CR-Adolescencia':  'FASA_CR_Adolescencia',
+  'FASA_CR_A':             'FASA_CR_Adolescencia',
+  'FASA-CR-PT-EU/A':       'FASA_CR_Adolescencia',
+
+  // ── FAMÍLIA FAS · Acomodação Familiar em TOC pediátrico (Calvocoressi/Flessner) ──
+  // FAS Parental — checklist (16 cat.) + 13 itens
+  'fas_parental':          'FAS_Parental',
+  'FAS_Parental':          'FAS_Parental',
+  'FAS-Parental':          'FAS_Parental',
+  'FAS_PR':                'FAS_Parental',
+  'FAS-PR-PT-EU':          'FAS_Parental',
+  // FAS CR Infância (7-10) — checklist + 16 itens (com Bloco D crenças)
+  'fas_cr_infancia':       'FAS_CR_Infancia',
+  'FAS_CR_Infancia':       'FAS_CR_Infancia',
+  'FAS-CR-Infancia':       'FAS_CR_Infancia',
+  'FAS_CR_I':              'FAS_CR_Infancia',
+  'FAS-CR-PT-EU/I':        'FAS_CR_Infancia',
+  // FAS CR Adolescência (11-17) — checklist + 16 itens (com Bloco D crenças)
+  'fas_cr_adolescencia':   'FAS_CR_Adolescencia',
+  'FAS_CR_Adolescencia':   'FAS_CR_Adolescencia',
+  'FAS-CR-Adolescencia':   'FAS_CR_Adolescencia',
+  'FAS_CR_A':              'FAS_CR_Adolescencia',
+  'FAS-CR-PT-EU/A':        'FAS_CR_Adolescencia',
+  // ── RSES · Escala de Auto-Estima de Rosenberg (autorrelato adolescentes) — v28 ──
+  'rses':                  'RSES',
+  'RSES':                  'RSES',
+  // ── RBS-R · Escala de Comportamentos Repetitivos, Revista (heteroavaliação) — v29 ──
+  'rbsr':                  'RBS_R',
+  'RBS_R':                 'RBS_R',
+  'RBS-R':                 'RBS_R',
+  // ── PSI-4 adap · Escala de Avaliação do Stress Parental (adaptação inspirada) — v30 ──
+  'psi4adap':              'PSI4_adap',
+  'PSI4_adap':             'PSI4_adap',
+  'psi4_adap':             'PSI4_adap',
+  'PSI-4_adap':            'PSI4_adap',
+  // ── FACES-IV adap · Coesão e Flexibilidade Familiar (adaptação inspirada) — v31 ──
+  'faces_iv_adap':         'FACES_IV_adap',
+  'FACES_IV_adap':         'FACES_IV_adap',
+  'FACES-IV_adap':         'FACES_IV_adap',
+  'facesivadap':           'FACES_IV_adap',
+  'FACESIV_adap':          'FACES_IV_adap',
+  'FACES4_adap':           'FACES_IV_adap',
+  // ── CABS · Escala de Comportamento Assertivo para Crianças — v32 ──
+  'cabs_auto':             'CABS_Auto',
+  'CABS_Auto':             'CABS_Auto',
+  'cabs_hetero':           'CABS_Hetero',
+  'CABS_Hetero':           'CABS_Hetero',
+  // ── SPPA · Como é que eu sou? + Importância (Harter, bateria única) — v33 ──
+  'sppa':                  'SPPA',
+  'SPPA':                  'SPPA',
+  // ── SPPC (crianças) e Escala do Professor — v34 ──
+  'sppc':                  'SPPC',
+  'SPPC':                  'SPPC',
+  'sppc_professor':        'SPPC_Professor',
+  'SPPC_Professor':        'SPPC_Professor',
+  // ── SPPLD (DAE) — v35 ──
+  'sppld':                 'SPPLD',
+  'SPPLD':                 'SPPLD',
+  'sppcs':                 'SPPCS',
+  'SPPCS':                 'SPPCS',
+  // ── EPCAS-PE (Harter & Pike) — v37 ──
+  'epcas_pe':              'EPCAS_PE',
+  'EPCAS_PE':              'EPCAS_PE',
+  // ── Anamnese Parental Complementar (Ricardina Correia, 2026) ──
+  'anamnese_parental_complementar': 'ANAMNESE_PARENTAL_COMPLEMENTAR',
+  'ANAMNESE_PARENTAL_COMPLEMENTAR': 'ANAMNESE_PARENTAL_COMPLEMENTAR',
+  // ── MABC-2 Lista de Verificação · Movement ABC-2 Checklist — v80 ──
+  'mabc2_checklist':       'MABC2_Checklist',
+  'MABC2_Checklist':       'MABC2_Checklist',
+  'MABC2':                 'MABC2_Checklist',
+  'MABC-2':                'MABC2_Checklist',
+  // ── A-DES · Experiências Dissociativas em Adolescentes ──
+  'ades':                  'A_DES',
+  'A_DES':                 'A_DES',
+  // ── Entrevista adaptada CAARMS ──
+  'caarms_adap':           'CAARMS_ADAP',
+  'CAARMS_ADAP':           'CAARMS_ADAP',
+  // ── Prova «O Cuidar e a Integridade do Corpo» ──
+  'cuidar_corpo':          'CUIDAR_CORPO',
+  'CUIDAR_CORPO':          'CUIDAR_CORPO',
+  // ── CSAS / CSAS-P · Ansiedade de Separação (Méndez et al., 2014/2022) ──
+  'csas':                  'CSAS',
+  'csas_p':                'CSAS_P',
+  // ── BESAA · Escala de Estima Corporal (Mendelson et al., 2001) ──
+  'besaa':                 'BESAA',
+  'BESAA':                 'BESAA',
+  'BESAA_v1':              'BESAA'
+};
+function _rcRowDay(row) {
+  const raw = row && (row['Data'] ?? row['data'] ?? row['Date']);
+  if(raw == null || raw === '') return null;
+  const t = String(raw).trim();
+  let m = t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+  if(m) return new Date(+m[3], +m[2]-1, +m[1]);
+  m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  const d = new Date(t);
+  return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+const RC_NC_G = {
+                // ── SDQ-Por · cinco abas (nome primeiro; tipo como fallback) ──
+                'SDQ_P24':['NomeInformante','Informante'],
+                'SDQ_P417':['NomeInformante','Informante'],
+                'SDQ_T24':['NomeInformante','Informante'],
+                'SDQ_T417':['NomeInformante','Informante'],
+                'SDQ_A':['NomeInformante','Informante'],
+                // ── Escala de Vanderbilt · duas abas (nome primeiro; tipo como fallback) ──
+                'Vanderbilt_Pais':['NomeInformante','Relacao'],
+                'Vanderbilt_Prof':['NomeInformante','Relacao'],
+                // ── EAFE-CA · três abas (nome primeiro; tipo como fallback) ──
+                // Nas formas de heterorrelato mãe e pai, ou dois professores
+                // de disciplinas diferentes, podem responder no mesmo dia para
+                // a mesma criança e a comparação entre informantes é leitura
+                // clínica do instrumento; no autorrelato o tipo é constante e
+                // o NOME é o discriminante efectivo.
+                // ── EIR-14 (v141) ──
+                'EIR14':['NomeInformante','Informante'],
+                'AESED':['NomeInformante','Informante'],
+                'EDEQ':['NomeInformante','Informante'],
+                'EDEQ_PV':['NomeInformante','Informante'],
+                'BECI':['NomeInformante','Informante'],
+                'EDSIS':['NomeInformante','Informante'],
+                'CPQ':['NomeInformante','Informante'],
+                'CHEDE':['NomeInformante','Informante'],
+                'KFQ':['NomeInformante','Informante'],
+                'EMAR':['NomeInformante','Informante'],
+                'ICCN':['NomeInformante','Informante'],
+                'FSSIP':['NomeInformante','Informante'],
+                // ── PHQ-15 · três abas (nome primeiro; tipo como fallback) ──
+                'PHQ15_P':['NomeInformante','Informante','Relacao'],
+                'PHQ15_J':['NomeInformante','Informante'],
+                'PHQ15_A':['NomeInformante','Informante'],
+                // ── MDQ-A · duas abas (nome primeiro; tipo como fallback) ──
+                'MDQA_P':['NomeInformante','Informante','Relacao'],
+                'MDQA_A':['NomeInformante','Informante'],
+                'EAFECA_P':['NomeInformante','Informante','Relacao'],
+                'EAFECA_A':['NomeInformante','Informante'],
+                'EAFECA_T':['NomeInformante','Informante','Disciplina'],
+                // ── EAIR · quatro abas (nome primeiro; tipo como fallback) ──
+                // Na EAIR_H mãe, pai e professor podem responder no mesmo dia
+                // para a mesma criança e a concordância entre informantes é uma
+                // saída clínica do instrumento; nas formas de autorrelato o tipo
+                // é constante e o NOME é o discriminante efectivo.
+                'EAIR_I':['NomeInformante','NomeAvaliado','Informante'],
+                'EAIR_JA':['NomeInformante','NomeAvaliado','Informante'],
+                'EAIR_A':['NomeInformante','NomeAvaliado','Informante'],
+                'EAIR_H':['NomeInformante','Informante','Relacao'],
+                // ── QAF-CA Forma P · heterorrelato (nome primeiro; tipo depois) ──
+                // O protocolo prevê a aplicação a um segundo informante (outro
+                // cuidador ou diretor de turma) e a divergência entre
+                // observadores é informação clínica, pelo que o NOME é o
+                // discriminante primário e a relação o desempate.
+                'QAFCA_P':['NomeInformante','Relação'],
+                // ── COIS-R · duas abas (nome primeiro; tipo como fallback) ──
+                // ── EBIP-7 · duas abas (nome primeiro; tipo como fallback) ──
+                // Na EBIP7_C mãe e pai podem responder no mesmo dia para a mesma
+                // criança e a divergência entre informantes é informação clínica;
+                // na EBIP7_J o tipo é constante ('Jovem (autorrelato)') e o NOME
+                // é o discriminante efectivo.
+                'EBIP7_C':['NomeInformante','Informante'],
+                'EBIP7_J':['NomeInformante','NomeCriança','Informante'],
+                // ── LOI-CV · autorrelato (nome primeiro; tipo como fallback) ──
+                // Sendo autorrelato, o tipo distingue apenas autoadministração
+                // de leitura assistida e repete-se entre aplicações legítimas,
+                // pelo que o NOME é o discriminante primário.
+                'LOI_CV':['NomeInformante','NomeCriança','Informante'],
+                // Na COIS_RP mãe e pai podem responder no mesmo dia para a
+                // mesma criança — a divergência entre progenitores é informação
+                // clínica — pelo que o NOME é o discriminante primário e a
+                // relação o desempate. Na COIS_RC o tipo distingue apenas
+                // autoadministração de leitura assistida e repete-se entre
+                // aplicações legítimas.
+                'COIS_RC':['NomeInformante','NomeCriança','Informante'],
+                'COIS_RP':['NomeInformante','Informante'],
+                // ── CGI · heteroavaliação clínica (nome primeiro; tipo depois) ──
+                // O mesmo caso pode ser cotado no mesmo dia pela psicóloga e pelo
+                // médico assistente — é o contraste entre cotadores que a escala
+                // admite — pelo que o NOME é o discriminante primário e a função
+                // o desempate quando ambos se identificam da mesma maneira.
+                'CGI':['NomeInformante','Informante'],
+                // ── QPTMV · heterorrelato parental (nome primeiro; tipo depois) ──
+                // Mãe e pai podem responder no mesmo dia para a mesma criança —
+                // é a comparação entre cuidadores que o livro admite — pelo que
+                // o NOME é o discriminante primário e a relação o desempate.
+                'QPTMV':['NomeInformante','Informante'],
+                // ── EQVA-41 · autorrelato (nome primeiro; tipo como fallback) ──
+                // Instrumento exclusivamente de autorrelato: o tipo distingue
+                // apenas autoadministração de leitura assistida e repete-se
+                // entre aplicações legítimas, pelo que o discriminante efectivo
+                // é o NOME.
+                'EQVA41':['NomeInformante','NomeJovem','Informante'],
+                // ── QUP-T · três abas (nome primeiro; tipo como fallback) ──
+                // No QUP-T/P mãe e pai podem responder no mesmo dia — é o
+                // contraste entre informadores que o protocolo admite — e no
+                // QUP-T/I o tipo ('Psicóloga', 'Mãe') repete-se entre aplicações
+                // legítimas: o discriminante efectivo é o NOME.
+                'QUPT_J':['NomeInformante','NomeCriança','Relação'],
+                'QUPT_I':['NomeInformante','NomeCriança','Relação'],
+                'QUPT_P':['NomeInformante','NomeCriança','Relação'],
+                // ── YGTSS e CY-BOCS · v129 (nome primeiro; tipo como fallback) ──
+                // No YGTSS mãe e pai podem responder no mesmo dia — é o contraste entre
+                // informadores que o protocolo admite. No CY-BOCS o tipo é sempre 'Clínico',
+                // pelo que o discriminante efectivo é o NOME.
+                'YGTSS':['NomeInformante','NomeCriança','Informante'],
+                'CYBOCS':['NomeInformante','NomeCriança','Informante'],
+                // ── USP-SPS · aplicação mediada (nome primeiro; tipo como fallback) ──
+                // O tipo de informante repete-se entre sessões legítimas
+                // ('Próprio + mãe' e equivalentes), pelo que o discriminante
+                // efectivo é o NOME de quem aplicou e registou.
+                'USP_SPS':['NomeInformante','NomeCriança','Informante'],
+                // ── RDP-RC · Registo Diário Prospetivo (autorrelato; nome primeiro) ──
+                // Registo DIÁRIO: uma linha por dia e por utente, todas do MESMO
+                // respondente. O discriminante efectivo entre linhas legítimas é a
+                // DATA, não o nome, mas a entrada é indispensável para o instrumento
+                // chegar a passar a «Preenchido ✓».
+                'RDP_RC':['NomeUtente','NomeInformante'],
+                // ── AASP · autorrelato (nome primeiro; tipo como fallback) ──
+                // O tipo é quase sempre 'O próprio' e repete-se entre linhas
+                // legítimas, pelo que o discriminante efectivo é o NOME.
+                'AASP':['NomeInformante','NomeUtente','Informante'],
+                // ── Família EIF · as duas formas partilham a aba (nome primeiro) ──
+                // O tipo de respondente repete-se entre linhas legítimas (dois
+                // cuidadores no mesmo dia), pelo que o discriminante efectivo é o NOME.
+                'EIFP':['NomeInformante','NomeCriança','Informante'],
+                'EIFA':['NomeInformante','NomeUtente','Informante'],
+                'EIFJ':['NomeInformante','NomeUtente','Informante'],
+                // ── CAARS · S:L e O:L (nome primeiro; tipo como fallback) ──
+                // Na forma O:L o campo de tipo guarda a RELAÇÃO com a pessoa avaliada e
+                // pode repetir-se em duas linhas legítimas (dois familiares a descrever
+                // a mesma pessoa no mesmo dia), pelo que o discriminante efectivo é o
+                // NOME e vem primeiro. Na S:L o tipo é sempre 'Auto-relato'.
+                'CAARS_SL':['NomeInformante','NomeAvaliado','Informante'],
+                'CAARS_OL':['NomeInformante','Informante'],
+                // ── EII-PT · autorrelato, Formas A e J na mesma aba (nome primeiro) ──
+                // Um progenitor (Forma A) e o jovem (Forma J) podem submeter no mesmo
+                // dia sob o MESMO código: o discriminante efectivo é o NOME e vem
+                // primeiro; 'NomeUtente' cobre os protocolos em que o respondente se
+                // identifica apenas no campo do avaliado.
+                'EII27':['NomeInformante','NomeUtente','Informante'],
+                'EII12':['NomeInformante','NomeUtente','Informante'],
+                // ── PSWQ · autorrelato (nome primeiro; tipo como fallback) ──
+                // O tipo de respondente pode repetir-se em duas linhas legítimas
+                // (jovem e mãe podem ambos registar-se como 'Próprio/a'), pelo que
+                // o discriminante efectivo é o NOME e vem primeiro.
+                'PSWQ':['NomeInformante','Informante'],
+                // ── STOP-BANG · ficha de cotação clínica (nome primeiro; tipo como fallback) ──
+                // O mesmo utente pode ser reavaliado no mesmo dia por profissionais
+                // diferentes: o discriminante efectivo é o NOME e vem primeiro.
+                'STOPBANG':['NomeInformante','Informante'],
+                // ── BAI e BDI-II · autorrelato (nome primeiro; tipo como fallback) ──
+                // O tipo de respondente pode ser o mesmo em duas linhas legítimas
+                // (jovem e mãe podem ambos registar-se como 'Outro'), pelo que o
+                // discriminante efectivo é o NOME e vem primeiro.
+                'BAI':['NomeInformante','Informante'],
+                'BDI2':['NomeInformante','Informante'],
+                // ── SIAS · SPS · Ansiedade Social (autorrelato; nome primeiro) ──
+                // O tipo de respondente é sempre o próprio, com ou sem apoio de um
+                // adulto: o discriminante efectivo é o nome, por isso vem primeiro.
+                'SIAS_SPS':['NomeInformante','NomeAvaliado','Informante'],
+                // ── DIVA-5 · entrevista com três informadores (v112.0) ──
+                // A coluna do NOME do respondente chama-se 'Respondente' (não
+                // 'NomeInformante'): sem esta entrada o instrumento nunca passa
+                // a «Preenchido ✓». O nome vem primeiro porque o próprio, o
+                // parceiro e os pais submetem com o MESMO código, muitas vezes
+                // no mesmo dia — só o nome os distingue.
+                'DIVA5':['Respondente','Relação'],
+                // ── GCSA · Seletividade Alimentar (nome primeiro; tipo como fallback) ──
+                // Cada progenitor preenche um protocolo independente: sem o nome como
+                // primeiro discriminante, a segunda submissão do casal não seria reconhecida.
+                'GCSA':['NomeInformante','Informante'],
+                'GCSA_Diario':['NomeInformante','Informante'],
+                // ── CAPS-22 · autorrelato (respondente = a própria criança; nome primeiro) ──
+                'CAPS22':['NomeInformante','NomeCriança','NomeCrianca','Informante'],
+                // ── CAPS-PR · heterorrelato parental (nome primeiro; tipo como fallback) ──
+                'CAPS_PR':['NomeInformante','Informante'],
+                // ── PDRA-9/C · autorrelato (respondente = a própria criança; nome primeiro) ──
+                // Sem esta entrada o questionário nunca passa a «Preenchido ✓» (Secção 8/v24).
+                'PDRA9_C':['NomeInformante','NomeCriança','NomeCrianca','Informante'],
+                // ── PDRA-9/P · heterorrelato parental (nome primeiro; tipo como fallback) ──
+                // Mãe e pai podem preencher no mesmo dia para a mesma criança: o nome é o
+                // discriminante que preserva as duas linhas e o índice de divergência.
+                'PDRA9_P':['NomeInformante','Informante'],
+                // ── QCF-P · Comportamento Fraterno, parental (nome primeiro; tipo como fallback) ──
+                'QCFP':['NomeInformante','Informante'],
+                // ── QRF-C · Relação Fraterna (autorrelato: respondente = a própria criança) ──
+                'QRFC':['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── CBQ-SF · Temperamento (nome primeiro; tipo como fallback) ──
+                'CBQ_SF':['NomeInformante','Informante'],
+                // ── QCVE-P · Comportamento Verbal Escolar (nome primeiro; tipo como fallback) ──
+                'QCVEP_PROF':['NomeInformante','Informante'],
+                // ── SMQ · Mutismo Seletivo (nome primeiro; tipo/relação como fallback) ──
+                'SMQ_Pais':['NomeInformante','Relação','Informante'],
+                'SMQ_Prof':['NomeInformante','Relação','Informante'],
+                // ── GAD-7 · Escala de Ansiedade Generalizada (nome primeiro; tipo como fallback) ──
+                'GAD7':['NomeInformante','Informante'],
+                // ── AIS-8 · Escala de Insónia de Atenas (nome primeiro; tipo como fallback) ──
+                'AIS_8':['NomeInformante','Informante'],
+                // ── ESS · Escala de Sonolência de Epworth (autorrelato; nome primeiro, tipo como fallback) ──
+                'ESS_Epworth':['NomeInformante','Informante'],
+                // ── ACE-Q · Experiências Adversas (nome primeiro; tipo/relação como fallback) ──
+                'ACE_Q_ADOLESCENTE':['NomeInformante','Informante'],
+                'ACE_Q_CUIDADOR':['NomeInformante','Relação','Informante'],
+                // ── Diário de Episódios · Monitorização (nome primeiro, tipo como fallback) ──
+                'DIARIO_EPISODIOS':['NomeInformante','Informante'],
+                // ── Anamnese Parental Complementar · Anamnese (nome primeiro, tipo como fallback) ──
+                'ANAMNESE_PARENTAL_COMPLEMENTAR':['NomeInformante','Informante'],
+                // ── SNAP-IV · vários respondentes possíveis (Informante distingue Pais/Professores) ──
+                'SNAP_IV':['NomeInformante','Informante'],
+                'SWAN':['Informante'],'SRS2_IE_Pais':['Respondente'],'SRS2_IE_Prof':['Respondente'],
+                'TRF_618':['NomePreenche','PreenchidoPor'],'CBCL_618':['NomePreenche','PreenchidoPor'],'CBCL_15':['NomeInformante','Informante'],
+                'CTRF_15':['Informante'],'BRIEF_Pais':['NomeRespondente'],'BRIEF_Professores':['Professor'],
+                'SCARED_R_CRIANCA':['NomeInformante'],'SCARED_R_PAIS':['NomeInformante'],
+                'SPAS_Pais':['NomeInformante'],'SPAS_Prof':['NomeInformante'],
+                'ABAS3_PAIS':['NomeCrianca','NomeInformante'],'ABAS3_PROF':['NomeCrianca','NomeInformante'],'ABAS3_ADULT':[],'ABAS3_05':['Informante'],'ABAS3_05P':['Informante'],
+                'QEDP':['Informante','NomeInformante'],'QC_Coparentalidade':['NomeRespondente','Respondente'],
+                'FAD_GF':['Relação','Nome Respondente'],'FAD_60':['Relação','Nome Respondente'],
+                'CONNERS3P_FULL':['Relação','NomeInformante'],'CONNERS3T_FULL':['Relação','NomeInformante'],
+                'CONNERS3PS':['Relação','NomeInformante'],'CONNERS3TS':['Relação','NomeInformante'],
+                'ERC_Pais':['NomeInformante','Relação'],'ERC_Professores':['NomeInformante','Relação'],
+                // ── DERS — auto-relato (≥14 anos): respondente é o próprio paciente ─
+                'DERS':['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── BAS-3 — auto-avaliação (respondente é o próprio paciente) ─
+                'BAS3':['NomeCriança','NomeRespondente','NomeInformante'],
+                // ── FACES-IV adap — autorrelato familiar (dedupe por respondente + relação) ─
+                'FACES_IV_adap':['NomeRespondente','Relação'],
+                // ── CABS Auto/Hetero — Comportamento Assertivo (nome primeiro, tipo como fallback) ─
+                'CABS_Auto':['NomeInformante','Informante'],
+                'CABS_Hetero':['NomeInformante','Informante'],
+                // ── SPPA — bateria única (autorrelato do jovem) ─
+                'SPPA':['NomeInformante','NomeJovem'],
+                // ── SPPC (autorrelato da criança) e Escala do Professor ──
+                'SPPC':['NomeInformante','NomeCriança'],
+                'SPPC_Professor':['NomeInformante','Informante'],
+                // ── SPPLD (autorrelato do aluno) ──
+                'SPPLD':['NomeInformante','NomeAluno'],
+                // ── SPPCS (autorrelato do estudante universitario) ──
+                'SPPCS':['NomeInformante','NomeEstudante'],
+                // ── EPCAS-PE (administração pelo examinador) ──
+                'EPCAS_PE':['NomeInformante','Informante'],
+                // ── MABC-2 Lista de Verificação (heteroavaliação: professor/educador/pais) ──
+                'MABC2_Checklist':['NomeInformante','Relação','Informante'],
+                'PS2_Cuidador':['NomeInformante','Relacao'],'PS2_Professor':['NomeInformante'],
+                'MAP_Parental':['NomeProgenitor','Relação'],'MAP_PI':['NomeProgenitor','Relação'],
+                'MAP_Parental_PI':['NomeProgenitor','Relação'],
+                'MAP_1214':['NomeProgenitor','Relação'],'MAP_Parental_1214':['NomeProgenitor','Relação'],
+                'MAP_1518':['NomeProgenitor','Relação'],'MAP_Parental_1518':['NomeProgenitor','Relação'],
+                'QEDP':['Informante','NomeInformante'],
+                'Anamnese_Complementar':['NomeRespondente'],
+                'ANAMNESE_HP':['NomeRespondente','Relação'],
+                'PAIA':['NomeRespondente'],
+                'PAI':['NomeRespondente'],
+                'IPP_R':[],   // fix 27/11/2026: aba sem coluna de nome; basta o código
+                'SDS_Holland':['NomeCriança'],
+                'JTCI_92':['NomeInformante'],
+                'NEOPIR':['NomeInformante'],
+                'CSSRS':[],
+                // ── BSI — respondente único, basta código ──
+                'BSI':[],   // fix 27/11/2026: a aba BSI não tem coluna NomeRespondente (tem NomeInquirido) → nunca correspondia; respondente único, basta o código
+                // EDE-Q — respondente único (o próprio paciente), basta o código
+                'EDEQ':[],
+                // SEQ-C — respondente único (aluno), NomeCriança identifica
+                'SEQ_C':['NomeCriança'],
+                // Collins Silhuetas — respondente único, basta o código
+                'Collins_Silhuetas':[],
+                // ── Checklist Obs. Comportamental Medicação PHDA ──────────
+                'OBS_PHDA_Casa':   ['NomeInformante'],
+                'OBS_PHDA_Escola': ['NomeInformante'],
+                // ── PPGR-J — Pressão Percebida em Guarda-Redes Jovens ─────
+                'PPGRJ':           ['NomeRespondente','NomeCriança','NomeCrianca'],
+                // ── CCBQ — respondente é o próprio paciente (auto-resposta) ─
+                'CCBQ':            ['NomeRespondente','NomeCriança','NomeCrianca'],
+                // ── Kidcope — auto-resposta (criança/adolescente) ─────────
+                'KIDCOPE_CR':      ['NomeInformante','NomeCriança','NomeCrianca'],
+                'KIDCOPE_AD':      ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── ISC-24 — múltiplos respondentes possíveis (próprio, pais, EE) ──
+                'ISC24':           ['NomeRespondente','Relação','NomeCriança','NomeCrianca'],
+                // ── QEA — auto-relato (adolescente) ───────────────────────
+                'QEA':             ['NomeInformante','NomeCrianca','NomeCriança'],
+                // ── EMP-H&F — auto-relato (adolescentes / adultos) ────────
+                'EMP_HF':          ['NomeRespondente','NomeCriança','NomeCrianca','NomeInformante'],
+                // ── EMP-F (Frost) — auto-relato (adolescentes / adultos) ──
+                'EMP_F':           ['NomeRespondente','NomeCriança','NomeCrianca','NomeInformante'],
+                // ── OCI-CV-R — auto-relato (criança/adolescente 7-17) ───────
+                'OCI_CV_R':        ['NomeInformante','NomeCriança','NomeCrianca','NomeRespondente'],
+                // ── OCI-R — auto-relato (adulto ≥18) ────────────────────────
+                'OCI_R':           ['NomePaciente','NomeRespondente','NomeInformante'],
+                // ── COMPA — Escala de Avaliação da Comunicação na Parentalidade (Portugal & Alberto, 2014) ──
+                'COMPA_P':         ['NomeInformante','Relacao'],
+                'COMPA_A_Pai':     ['NomeInformante','NomeCrianca'],
+                'COMPA_A_Mae':     ['NomeInformante','NomeCrianca'],
+                'COMPA_C_Pai':     ['NomeInformante','NomeCrianca'],
+                'COMPA_C_Mae':     ['NomeInformante','NomeCrianca'],
+                // ── CDI-2:SR — auto-relato (criança/adolescente 7–17) ─────
+                'CDI2_SR':         ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── STAIC C-2 — auto-relato (criança/adolescente 8–17) ─────
+                'STAIC_C2':        ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── CMAS-R — auto-relato (criança/adolescente 8–17) ─────
+                'CMAS_R':          ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── FSSC-R — auto-relato (criança/adolescente 8–17) ─────
+                'FSSC_R':          ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── Sociograma · Mapa Social — múltiplos respondentes (próprio/pais/professor) ──
+                'SOCIOGRAMA':      ['NomeInformante','NomeCriança','NomeCrianca','TipoRespondente'],
+                // ── PALS — Patterns of Adaptive Learning Scales (Midgley et al., 2000) ──
+                // Parent — informante adulto (mãe/pai/EE/familiar) sobre a criança
+                'PALS_Parent':       ['NomeInformante','Relacao','NomeCriança','NomeCrianca'],
+                // Teacher — informante docente sobre o/a aluno/a
+                'PALS_Teacher':      ['NomeInformante','Relacao','NomeCriança','NomeCrianca'],
+                // Student Sec — auto-relato adolescente (Secundário)
+                'PALS_Student_Sec':  ['NomeInformante','NomeCriança','NomeCrianca'],
+                // Student 2.º/3.º ciclo — auto-relato pré-adolescente
+                'PALS_Student_23c':  ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── PALS Versões REDUZIDAS — v55.0 ──
+                'PALS_Parent_Red':       ['NomeInformante','Relacao','NomeCriança','NomeCrianca'],
+                'PALS_Teacher_Red':      ['NomeInformante','Relacao','NomeCriança','NomeCrianca'],
+                'PALS_Student_Sec_Red':  ['NomeInformante','NomeCriança','NomeCrianca'],
+                'PALS_Student_23c_Red':  ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── Questionários Ecológicos Revistos — v56.0 ──
+                'QEE_Escola':            ['NomeInformante','funcao','NomeCriança','NomeCrianca'],
+                'QEP_Pais':              ['NomeInformante','parentesco','NomeCriança','NomeCrianca'],
+                // ── IIM — v57.0 ──
+                // Hetero: multi-informador (pais/professores); Crianças/Adultos: auto-relato
+                'IIM_Hetero':            ['NomeInformante','relacao','NomeCriança','NomeCrianca'],
+                'IIM_Criancas':          ['NomeInformante','NomeCriança','NomeCrianca'],
+                'IIM_AdolAdultos':       ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── CERQ — v58.0 — todos auto-relato (Garnefski et al.) ──
+                'CERQ_K':                ['NomeInformante','NomeCriança','NomeCrianca'],
+                'CERQ_18':               ['NomeInformante','NomeCriança','NomeCrianca'],
+                'CERQ_36':               ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── ERICA — v59.0 — auto-relato 9-16 anos ──
+                'ERICA':                 ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── ERQ-CA — v60.0 — auto-relato 10-18 anos ──
+                'ERQ_CA':                ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── STAXI-NA — v61.0 — auto-relato 9-18 anos ──
+                'STAXI_NA':              ['NomeInformante','NomeCriança','NomeCrianca'],
+                // ── AQ Buss-Perry — auto-relato adulto (≥16 anos) ──
+                'AQ_BussPerry':          ['NomeAvaliado','NomeInformante'],
+                // ── ChEAT — auto-relato criança 8-13 anos ──
+                'ChEAT':                 ['NomeInformante','NomeCriança','NomeCrianca','Informante'],
+                // ── ISS-I / ESI — auto-relato criança 6-14 anos ──
+                'ISS_ESI':               ['NomeInformante','NomeCriança','NomeCrianca','Informante'],
+                // ── C-SSRS-P · Risco Suicidário Pediátrica — Auto+Hetero (Tipo distingue) ──
+                'C_SSRS_P':              ['NomeInformante','Tipo'],
+                // ── C-SSRS-A · Risco Suicidário Adolescente — Só Auto ──
+                'C_SSRS_A':              ['NomeInformante'],
+                // ── C-SSRS-DC · Risco Suicidário Défice Cognitivo — Auto+Hetero (Tipo distingue) ──
+                'C_SSRS_DC':             ['NomeInformante','Tipo'],
+                // ── M-CHAT-R/F · Despiste Precoce de Autismo — sem campo Tipo (parente único informa) ──
+                'M_CHAT_R_F':            ['NomeInformante'],
+                // ── Família CARS2 (v70.0) ──
+                // CARS2-HP — cotação clínica por psicólogo (clinician-rated) ──
+                'CARS2_HP':              ['Psicologo'],
+                // CARS2-QPC — parent/cuidador-completed (pai+mãe podem submeter em separado) ──
+                'CARS2_QPC':             ['NomeInformante','Relacao'],
+                // CARS2-ST — cotação clínica por psicólogo (clinician-rated) ──
+                'CARS2_ST':              ['Psicologo'],
+                // ── MCP · Mapeamento de Configuração Parental (Ricardina Correia, 2026) ──
+                // Múltiplos respondentes (pai + mãe + outros adultos coabitantes podem submeter em separado)
+                // — dedupe por NomeInformante; Relacao serve como fallback
+                'MCP_Breve':             ['NomeInformante','Relacao','Relação'],
+                'MCP_Completo':          ['NomeInformante','Relacao','Relação'],
+                // ── UCLA-PTSD Adaptado · Rastreio PSPT Pediátrica (Ricardina Correia, 2026) ──
+                // Clinician-rated — cotação pelo psicólogo (NomeInformante = avaliador)
+                'UCLA_PTSD_Adaptado':    ['NomeInformante','Avaliador'],
+                // ── ISAS · Inventário de Afirmações sobre Autolesão (Klonsky & Glenn, 2009) ──
+                // Auto-resposta — adolescente/jovem adulto preenche o próprio (NomeInformante = paciente; Informante = "Auto-resposta")
+                'ISAS':                  ['NomeInformante','Informante'],
+                // ── FAMÍLIA FASA (Ansiedade · Lebowitz) ──
+                // FASA Parental — preenchido por pais (Relação distingue Mãe/Pai/etc.)
+                'FASA_Parental':         ['NomeInformante','Relação','Relacao'],
+                // FASA CR Infância — autorrelato (Acompanhamento distingue: sozinho/com ajuda Mãe/Pai/etc.)
+                'FASA_CR_Infancia':      ['NomeInformante','Acompanhamento'],
+                // FASA CR Adolescência — autorrelato (Contexto: sozinho/em consulta/com adulto)
+                'FASA_CR_Adolescencia':  ['NomeInformante','Contexto'],
+                // ── FAMÍLIA FAS (TOC pediátrico · Calvocoressi/Flessner) ──
+                // FAS Parental — preenchido por pais (Relação distingue Mãe/Pai/etc.)
+                'FAS_Parental':          ['NomeInformante','Relação','Relacao'],
+                // FAS CR Infância — autorrelato TOC (Acompanhamento)
+                'FAS_CR_Infancia':       ['NomeInformante','Acompanhamento'],
+                // FAS CR Adolescência — autorrelato TOC (Contexto)
+                'FAS_CR_Adolescencia':   ['NomeInformante','Contexto'],
+                // RSES — Auto-Estima de Rosenberg (autorrelato adolescentes) v28
+                'RSES':                  ['NomeRespondente'],
+                // RBS-R — Comportamentos Repetitivos (vários respondentes: Informante distingue Mãe/Pai/Professor/Clínico) v29
+                'RBS_R':                 ['NomeInformante','Informante'],
+                // PSI-4 adap — Stress Parental (vários respondentes: Informante distingue Mãe/Pai/Cuidador) v30
+                'PSI4_adap':             ['NomeInformante','Informante'],
+                // Entrevista adaptada CAARMS — aplicada pela psicóloga (NomeInformante = avaliador(a))
+                'CAARMS_ADAP':           ['NomeInformante','Informante'],
+                // Prova «O Cuidar e a Integridade do Corpo» — aplicada pela psicóloga (NomeInformante = avaliador(a))
+                'CUIDAR_CORPO':          ['NomeInformante','Informante'],
+                // CSAS / CSAS-P · Ansiedade de Separação (nome primeiro; tipo/relação como fallback)
+                'CSAS':                  ['NomeInformante','Informante'],
+                'CSAS_P':                ['NomeInformante','Relação','Informante'],
+                // SGRS · Sohn Grayson (multi-informante: pais, professor, clínico; nome primeiro, Relação como fallback)
+                'SGRS':                  ['NomeInformante','Relação']
+              };
+
+const RC_RC_G = {
+                'SWAN':['Relação'],'BRIEF_Pais':['Relação'],'SCARED_R_PAIS':['Relação'],
+                'SPAS_Pais':['Relação'],'SPAS_Prof':['Relação'],'QC_Coparentalidade':['Respondente'],
+                'CSAS_P':['Relação']
+              };
+function rcSm(a,b){ if(!a||!b) return false;
+  return a.includes(b)||b.includes(a)||
+    a.split(/[\s\/\(\)]+/).some(w=>w.length>3&&b.includes(w))||
+    b.split(/[\s\/\(\)]+/).some(w=>w.length>3&&a.includes(w)); }
+// v-fix 28/12/2026 · o painel atribui «Mãe»/«Pai», mas algumas abas (ex.: SRS-2 Pais) só guardam o NOME de
+// quem respondeu. Aprende-se, nas respostas JÁ associadas a cada destinatário (ex.: CBCL «Mãe» + NomePreenche),
+// o nome de cada progenitor/informante, e usa-se depois para associar as restantes respostas por nome.
+let _rcNomes = {};
+const _rcColsNome = ['NomePreenche','NomeInformante','NomeRespondente','Nome Respondente','Respondente','NomeProgenitor'];
+function rcNorm(s){ return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+function rcEhPapel(v){ return /^(mae|pai|professor|professora|educador|educadora|diretor|diretora|enc\.?|paciente|proprio|jovem|crianca|outro)/.test(v); }
+function rcNomeIgual(a, b){
+  a = rcNorm(a); b = rcNorm(b);
+  if(!a || !b || a.length < 4 || b.length < 4 || rcEhPapel(a) || rcEhPapel(b)) return false;
+  if(a === b || a.includes(b) || b.includes(a)) return true;
+  const pa = a.split(' ')[0], pb = b.split(' ')[0];
+  return pa.length > 2 && pa === pb;
+}
+function rcAprenderNomes(assignments, sheetData, code){
+  const mapa = {};
+  (assignments || []).forEach(a => {
+    if(!a || !a.rowKey) return;
+    const aba = rcAbaDe(a); if(!aba || !sheetData || !sheetData[aba]) return;
+    const lin = rcLinhasDoPaciente(sheetData, aba, code).find(r => r.key === a.rowKey); if(!lin) return;
+    const recip = rcNorm(a.recipient);
+    const add = v => { v = String(v||'').trim(); if(v && !rcEhPapel(rcNorm(v))) (mapa[recip] = mapa[recip] || []).push(v); };
+    _rcColsNome.forEach(c => add(lin.r[c]));
+    const m = String(a.recipientLabel || '').split(' — ');
+    if(m.length > 1) add(m.slice(1).join(' — '));
+  });
+  return mapa;
+}
+function rcNomeAprendido(vals, recip){
+  const conhecidos = _rcNomes[rcNorm(recip)] || [];
+  return (vals || []).some(v => conhecidos.some(n => rcNomeIgual(v, n)));
+}
+function rcMatchResp(row, aba, recip){
+  const nCols = RC_NC_G[aba]||[]; const rCols = RC_RC_G[aba]||[];
+  if(nCols.length===0 && rCols.length===0) return true;
+  const nVals = nCols.map(c=>String(row[c]||'').toLowerCase().trim()).filter(Boolean);
+  const rVals = rCols.map(c=>String(row[c]||'').toLowerCase().trim()).filter(Boolean);
+  // fix 27/11/2026: o nome e a relação avaliam-se em conjunto (antes, um nome próprio preenchido
+  // impedia que a coluna «Relação» — ex.: «Mãe» — fosse considerada, e a resposta nunca era associada).
+  const todos = nVals.concat(rVals);
+  if(todos.length>0) return todos.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(todos, recip) || rcNomeAprendido(todos, recip);
+  return rcPapelGenerico(aba, recip);
+}
+// Papéis docentes equivalentes: «Professor(a)», «Diretor(a) de turma», «Educador(a)», «Titular»
+function rcFamiliaDocente(vals, recip){
+  const re = /(professor|educador|docente|diretor|titular)/i;
+  return re.test(String(recip||'')) && (vals||[]).some(v => re.test(String(v||'')));
+}
+// v-fix 18/11/2026: abas de professores/escola gravam o NOME da docente, mas a atribuição é um papel
+// genérico («Professor(a)», «Diretor(a) de Turma»). Nesse caso basta o código do paciente.
+function rcPapelGenerico(aba, recip){
+  if(!/(PROF|ESCOLA|EDUCADOR)/i.test(String(aba||''))) return false;
+  return /^(professor|professora|professor\(a\)|educador|educadora|educador\(a\)|diretor|diretora|diretor\(a\)|dt\b)/i.test(String(recip||'').trim());
+}
+function rcAbaDe(a){
+  let aba = QID_TO_ABA[a.qid];
+  if(!aba){ const q = store.get('q_' + a.qid); if(q && q.syncKey) aba = SYNC_KEY_TO_ABA[q.syncKey]; }
+  return aba || null;
+}
+function rcCodLinha(row){
+  return String(row['Código'] || row['Codigo'] || row['codigo'] || row['Código Paciente'] || row['patientCode'] || '').trim().toUpperCase();
+}
+function rcChaveLinha(row){
+  return ['Data','Código','Informante','NomeInformante','NomeCriança','NomeRespondente','Respondente','Relação','Relacao','PreenchidoPor'].map(c => String(row[c] == null ? '' : row[c]).trim()).join('|');
+}
+function rcFmtDia(d){ return d ? d.toLocaleDateString('pt-PT') : ''; }
+function rcDiaAtribuicao(a){
+  if(!a || !a.assignedAt) return null;
+  const d = new Date(a.assignedAt);
+  return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function rcGrupoChave(a){ return a.qid + '|' + String(a.recipientLabel || a.recipient || '').toLowerCase().trim(); }
+function rcOrdemGrupo(assignments, a){
+  // posição cronológica (0 = primeira aplicação) do pedido `a` no seu grupo
+  const g = rcGrupoChave(a);
+  const lista = assignments.map((x, i) => ({x, i})).filter(o => rcGrupoChave(o.x) === g)
+    .sort((m, n) => (new Date(m.x.assignedAt || 0).getTime() - new Date(n.x.assignedAt || 0).getTime()) || (m.i - n.i));
+  return lista.findIndex(o => o.x === a);
+}
+function rcEhReaplicacao(assignments, a){ return rcOrdemGrupo(assignments, a) > 0; }
+function rcLinhasDoPaciente(sheetData, aba, code){
+  const rows = ((sheetData && sheetData[aba]) || []).filter(r => rcCodLinha(r) === code)
+    .map(r => ({r, key: rcChaveLinha(r), dia: _rcRowDay(r)}));
+  rows.sort((m, n) => (m.dia ? m.dia.getTime() : Infinity) - (n.dia ? n.dia.getTime() : Infinity));
+  return rows;
+}
+function rcMeioDia(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0).toISOString(); }
+// Reconcilia as atribuições de um paciente com o Sheet. Devolve true se algo mudou.
+function rcReconciliar(patientId, sheetData, _segunda){
+  const patient = store.get('patient_' + patientId);
+  if(!patient || !patient.code || !sheetData) return false;
+  const code = String(patient.code).trim().toUpperCase();
+  if(code.length < 4) return false;
+  const assignments = store.get('assignments_' + patientId) || [];
+  _rcNomes = rcAprenderNomes(assignments, sheetData, code);
+  let changed = false;
+  const agora = new Date().toISOString();
+  const porAba = {};
+  assignments.forEach((a, idx) => { const aba = rcAbaDe(a); if(aba && sheetData[aba]) (porAba[aba] = porAba[aba] || []).push(idx); });
+  Object.keys(porAba).forEach(aba => {
+    const rows = rcLinhasDoPaciente(sheetData, aba, code);
+    const usadas = {};
+    const idxs = porAba[aba].slice().sort((i, j) => (new Date(assignments[i].assignedAt || 0).getTime() - new Date(assignments[j].assignedAt || 0).getTime()) || (i - j));
+    idxs.forEach(i => { if(assignments[i].rowKey) usadas[assignments[i].rowKey] = true; });
+    idxs.forEach(i => {
+      const a = assignments[i];
+      const recip = String(a.recipient || '').toLowerCase().trim();
+      if(a.rowKey){
+        const lin = rows.find(r => r.key === a.rowKey);
+        if(lin && lin.dia && a.status === 'received'){
+          const iso = rcMeioDia(lin.dia);
+          if(a.receivedAt !== iso){ a.receivedAt = iso; changed = true; }
+        }
+        return;
+      }
+      const ad = rcDiaAtribuicao(a);
+      const cand = rows.find(r => !usadas[r.key] && rcMatchResp(r.r, aba, recip) && (!ad || !r.dia || r.dia.getTime() >= ad.getTime()));
+      if(cand){
+        usadas[cand.key] = true;
+        a.rowKey = cand.key;
+        if(a.status !== 'received') a.status = 'received';
+        if(!a.sentAt) a.sentAt = a.assignedAt || agora;
+        a.receivedAt = cand.dia ? rcMeioDia(cand.dia) : (a.receivedAt || agora);
+        changed = true;
+        return;
+      }
+      if(a.status === 'received' && !a.manual){
+        // Estado «Preenchido» sem resposta que o sustente (legado)
+        const primeira = rcOrdemGrupo(assignments, a) === 0;
+        const artefacto = a.assignedAt && a.receivedAt === a.assignedAt;   // criada já «recebida» ao atribuir
+        if(!primeira || artefacto || a.reaplicacao){
+          a.status = 'pending';
+          delete a.receivedAt; delete a.sentAt;
+          changed = true;
+        } else {
+          // primeira aplicação com resposta anterior ao pedido: usa a data dessa resposta
+          const antes = rows.find(r => !usadas[r.key] && rcMatchResp(r.r, aba, recip));
+          if(antes){
+            usadas[antes.key] = true; a.rowKey = antes.key;
+            if(antes.dia) a.receivedAt = rcMeioDia(antes.dia);
+            changed = true;
+          }
+        }
+      }
+    });
+    // fix 27/11/2026 · 2.ª passagem: se todas as aplicações desta aba/paciente são para o MESMO
+    // destinatário, qualquer linha com o código do paciente (não anterior ao pedido) é a resposta,
+    // mesmo que o nome/relação gravado no Sheet não coincida com o destinatário (nome em branco,
+    // nome próprio em vez de «Mãe», etc.). Com destinatários diferentes (ex.: mãe e pai) NÃO se
+    // aplica, para não atribuir a resposta de um ao outro — fica para confirmação manual.
+    const _dest = {}; idxs.forEach(i => { _dest[String(assignments[i].recipient || '').toLowerCase().trim()] = 1; });
+    if(Object.keys(_dest).length === 1){
+      idxs.forEach(i => {
+        const a = assignments[i];
+        if(a.rowKey) return;
+        const ad = rcDiaAtribuicao(a);
+        const cand = rows.find(r => !usadas[r.key] && (!ad || !r.dia || r.dia.getTime() >= ad.getTime()));
+        if(cand){
+          usadas[cand.key] = true;
+          a.rowKey = cand.key;
+          if(a.status !== 'received') a.status = 'received';
+          if(!a.sentAt) a.sentAt = a.assignedAt || agora;
+          a.receivedAt = cand.dia ? rcMeioDia(cand.dia) : (a.receivedAt || agora);
+          changed = true;
+        }
+      });
+    }
+  });
+  if(changed) store.set('assignments_' + patientId, assignments);
+  if(changed && !_segunda) rcReconciliar(patientId, sheetData, true);   // 2.ª volta: os nomes aprendidos agora podem associar mais respostas
+  return changed;
+}
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tab=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>';
+async function ler(o){
+  const t0=Date.now(); o.innerHTML='<div class="box">A ler a folha… pode demorar alguns minutos.</div>';
+  const relogio=setInterval(()=>{o.innerHTML='<div class="box">A ler a folha… '+Math.round((Date.now()-t0)/1000)+' s</div>'},1000);
+  let data;
+  try{ const res=await fetch(URL_SHEET+'?instrumento=todos&t='+Date.now()); const txt=await res.text();
+    try{data=JSON.parse(txt)}catch(e){throw new Error('A resposta não é válida (HTTP '+res.status+'): '+txt.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,300))}
+    if(data.status==='error')throw new Error(data.message);
+  }catch(e){clearInterval(relogio);o.innerHTML='<div class="box"><b>FALHA NA LEITURA</b> ('+Math.round((Date.now()-t0)/1000)+' s)<br>'+esc(e.message)+'</div>';return null}
+  clearInterval(relogio);
+  return {data,s:Math.round((Date.now()-t0)/1000)};
+}
+async function verificarTodos(){
+  const o=$('o'), res=await ler(o); if(!res)return; const data=res.data;
+  Object.keys(mem).forEach(k=>delete mem[k]);
+  const porCod={}; Object.keys(data).forEach(aba=>(data[aba]||[]).forEach(r=>{const c=rcCodLinha(r); if(c)(porCod[c]=porCod[c]||[]).push({aba,r,d:_rcRowDay(r)})}));
+  const quem=r=>r.PreenchidoPor||r['Relação']||r.Relacao||r.Informante||r.Respondente||r.NomeInformante||'';
+  const fd=d=>d?d.toLocaleDateString('pt-PT'):'';
+  const ids=store.get('patients')||[], marcar=[], confirmar=[], codigos={}, soltas={}; let pend=0, sem=0, nPts=0;
+  const limite=Date.now()-30*864e5;
+  ids.forEach(id=>{const p=store.get('patient_'+id); if(!p)return; nPts++;
+    const code=String(p.code||'').trim().toUpperCase(); codigos[code]=1;
+    const antes=(store.get('assignments_'+id)||[]).map(a=>a.status);
+    rcReconciliar(id,data);
+    const depois=store.get('assignments_'+id)||[];
+    depois.forEach((a,i)=>{ if(antes[i]==='received')return; pend++;
+      const aba=rcAbaDe(a), q=store.get('q_'+a.qid), nome=(q&&(q.name||q.nome||q.title))||a.qid, ad=rcDiaAtribuicao(a);
+      if(a.status==='received'){marcar.push([p.name,code,nome,a.recipient,fd(ad)]);return}
+      const rows=aba&&data[aba]?rcLinhasDoPaciente(data,aba,code):[];
+      const livres=rows.filter(r=>!depois.some(x=>x.rowKey===r.key));
+      if(!livres.length){sem++;return}
+      const u=livres[livres.length-1];
+      confirmar.push([p.name,code,nome,a.recipient,fd(ad),fd(u.dia)+' · '+quem(u.r),(ad&&u.dia&&u.dia<ad)?'Resposta anterior ao pedido':'Quem respondeu não coincide'])});
+    const abas={}; depois.forEach(a=>{const x=rcAbaDe(a); if(x)abas[x]=1});
+    (porCod[code]||[]).forEach(l=>{if(!abas[l.aba]&&l.d&&l.d.getTime()>=limite)soltas[[code,l.aba,fd(l.d),quem(l.r)].join('|')]=[p.name,code,l.aba,fd(l.d),quem(l.r),'Sem pedido deste questionário no painel']});
+  });
+  Object.keys(porCod).forEach(code=>{if(codigos[code])return; porCod[code].forEach(l=>{if(l.d&&l.d.getTime()>=limite)soltas[[code,l.aba,fd(l.d),quem(l.r)].join('|')]=['(não encontrado)',code,l.aba,fd(l.d),quem(l.r),'Código sem paciente no painel']})});
+  const s=Object.values(soltas);
+  let x='<div class="box"><b>Resumo</b> (pode enviar só este quadro)<br>Leitura: '+res.s+' s · Pacientes no painel: '+nPts+' · Separadores lidos: '+Object.keys(data).length+'<br>Pedidos por marcar: '+pend+'<br>1. Resposta encontrada: '+marcar.length+'<br>2. Resposta a confirmar: '+confirmar.length+'<br>3. Sem resposta na folha: '+sem+'<br>4. Respostas recentes sem pedido correspondente: '+s.length+'</div>';
+  if(!nPts)x+='<p><b>Não encontrei pacientes.</b> Abra este ficheiro no mesmo Chrome e na mesma pasta do painel.</p>';
+  if(marcar.length)x+='<h3>1. Resposta encontrada: carregue em «↻ Atualizar» no painel</h3>'+tab(['Paciente','Código','Questionário','Destinatário','Pedido em'],marcar);
+  if(confirmar.length)x+='<h3>2. Resposta a confirmar por si</h3>'+tab(['Paciente','Código','Questionário','Destinatário','Pedido em','Resposta na folha','Motivo'],confirmar);
+  if(s.length)x+='<h3>4. Respostas dos últimos 30 dias sem pedido correspondente</h3>'+tab(['Paciente','Código','Separador','Data','Quem','Motivo'],s);
+  o.innerHTML=x;
+}
+async function verificar(){
+  const code=$('c').value.trim().toUpperCase(), o=$('o'); if(code.length<4){o.textContent='Escreva o código.';return}
+  Object.keys(mem).forEach(k=>delete mem[k]);
+  const res=await ler(o); if(!res)return; const data=res.data, t0=Date.now()-res.s*1000;
+  let h='<div class="box"><b>Leitura concluída</b> em '+Math.round((Date.now()-t0)/1000)+' s.</div><h3>Respostas na folha com este código</h3>';
+  const linhas=[];
+  Object.keys(data).forEach(aba=>(data[aba]||[]).forEach(r=>{if(rcCodLinha(r)===code){const d=_rcRowDay(r);
+    linhas.push([aba,d?d.toLocaleDateString('pt-PT'):'',r.PreenchidoPor||r['Relação']||r.Relacao||r.Informante||r.Respondente||'',r.NomeInformante||r.NomeRespondente||''])}}));
+  h+=linhas.length?tab(['Separador','Data','Quem','Nome de quem respondeu'],linhas):'<p><b>Nenhuma resposta com este código.</b></p>';
+  const pts=(store.get('patients')||[]).filter(id=>{const p=store.get('patient_'+id);return p&&String(p.code).trim().toUpperCase()===code});
+  h+='<h3>Pedidos no painel deste computador</h3>';
+  if(!pts.length)h+='<p>Não encontrei este paciente no painel. Abra este ficheiro no mesmo Chrome e na mesma pasta do painel.</p>';
+  pts.forEach(id=>{ rcReconciliar(id,data); const l=(store.get('assignments_'+id)||[]).map(a=>{
+      const aba=rcAbaDe(a), q=store.get('q_'+a.qid), ad=rcDiaAtribuicao(a), rows=aba&&data[aba]?rcLinhasDoPaciente(data,aba,code):[];
+      let m;
+      if(a.status==='received')m='Deve aparecer como preenchido';
+      else if(!aba)m='O painel não sabe em que separador procurar';
+      else if(!data[aba])m='O separador '+aba+' não foi devolvido pelo Apps Script';
+      else if(!rows.length)m='Sem resposta com este código em '+aba;
+      else if(rows.every(r=>ad&&r.dia&&r.dia<ad))m='A resposta é anterior à data do pedido';
+      else m='Há resposta, mas não coincide quem respondeu (ou já foi usada noutro pedido)';
+      return [(q&&(q.name||q.nome||q.title))||a.qid,a.recipient,ad?ad.toLocaleDateString('pt-PT'):'',m]});
+    h+=tab(['Questionário','Destinatário','Pedido em','Diagnóstico'],l)});
+  o.innerHTML=h;
+}
+$('b').onclick=verificar; $('t').onclick=verificarTodos; $('c').onkeydown=e=>{if(e.key==='Enter')verificar()};
+</script></html>

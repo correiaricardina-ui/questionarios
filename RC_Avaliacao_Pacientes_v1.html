@@ -2192,6 +2192,38 @@ function rcSm(a,b){ if(!a||!b) return false;
   return a.includes(b)||b.includes(a)||
     a.split(/[\s\/\(\)]+/).some(w=>w.length>3&&b.includes(w))||
     b.split(/[\s\/\(\)]+/).some(w=>w.length>3&&a.includes(w)); }
+// v-fix 28/12/2026 · o painel atribui «Mãe»/«Pai», mas algumas abas (ex.: SRS-2 Pais) só guardam o NOME de
+// quem respondeu. Aprende-se, nas respostas JÁ associadas a cada destinatário (ex.: CBCL «Mãe» + NomePreenche),
+// o nome de cada progenitor/informante, e usa-se depois para associar as restantes respostas por nome.
+let _rcNomes = {};
+const _rcColsNome = ['NomePreenche','NomeInformante','NomeRespondente','Nome Respondente','Respondente','NomeProgenitor'];
+function rcNorm(s){ return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+function rcEhPapel(v){ return /^(mae|pai|professor|professora|educador|educadora|diretor|diretora|enc\.?|paciente|proprio|jovem|crianca|outro)/.test(v); }
+function rcNomeIgual(a, b){
+  a = rcNorm(a); b = rcNorm(b);
+  if(!a || !b || a.length < 4 || b.length < 4 || rcEhPapel(a) || rcEhPapel(b)) return false;
+  if(a === b || a.includes(b) || b.includes(a)) return true;
+  const pa = a.split(' ')[0], pb = b.split(' ')[0];
+  return pa.length > 2 && pa === pb;
+}
+function rcAprenderNomes(assignments, sheetData, code){
+  const mapa = {};
+  (assignments || []).forEach(a => {
+    if(!a || !a.rowKey) return;
+    const aba = rcAbaDe(a); if(!aba || !sheetData || !sheetData[aba]) return;
+    const lin = rcLinhasDoPaciente(sheetData, aba, code).find(r => r.key === a.rowKey); if(!lin) return;
+    const recip = rcNorm(a.recipient);
+    const add = v => { v = String(v||'').trim(); if(v && !rcEhPapel(rcNorm(v))) (mapa[recip] = mapa[recip] || []).push(v); };
+    _rcColsNome.forEach(c => add(lin.r[c]));
+    const m = String(a.recipientLabel || '').split(' — ');
+    if(m.length > 1) add(m.slice(1).join(' — '));
+  });
+  return mapa;
+}
+function rcNomeAprendido(vals, recip){
+  const conhecidos = _rcNomes[rcNorm(recip)] || [];
+  return (vals || []).some(v => conhecidos.some(n => rcNomeIgual(v, n)));
+}
 function rcMatchResp(row, aba, recip){
   const nCols = RC_NC_G[aba]||[]; const rCols = RC_RC_G[aba]||[];
   if(nCols.length===0 && rCols.length===0) return true;
@@ -2200,7 +2232,7 @@ function rcMatchResp(row, aba, recip){
   // fix 27/11/2026: o nome e a relação avaliam-se em conjunto (antes, um nome próprio preenchido
   // impedia que a coluna «Relação» — ex.: «Mãe» — fosse considerada, e a resposta nunca era associada).
   const todos = nVals.concat(rVals);
-  if(todos.length>0) return todos.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(todos, recip);
+  if(todos.length>0) return todos.some(v=>rcSm(v,recip)) || rcPapelGenerico(aba, recip) || rcFamiliaDocente(todos, recip) || rcNomeAprendido(todos, recip);
   return rcPapelGenerico(aba, recip);
 }
 // Papéis docentes equivalentes: «Professor(a)», «Diretor(a) de turma», «Educador(a)», «Titular»
@@ -2248,12 +2280,13 @@ function rcLinhasDoPaciente(sheetData, aba, code){
 }
 function rcMeioDia(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0).toISOString(); }
 // Reconcilia as atribuições de um paciente com o Sheet. Devolve true se algo mudou.
-function rcReconciliar(patientId, sheetData){
+function rcReconciliar(patientId, sheetData, _segunda){
   const patient = store.get('patient_' + patientId);
   if(!patient || !patient.code || !sheetData) return false;
   const code = String(patient.code).trim().toUpperCase();
   if(code.length < 4) return false;
   const assignments = store.get('assignments_' + patientId) || [];
+  _rcNomes = rcAprenderNomes(assignments, sheetData, code);
   let changed = false;
   const agora = new Date().toISOString();
   const porAba = {};
@@ -2328,6 +2361,7 @@ function rcReconciliar(patientId, sheetData){
     }
   });
   if(changed) store.set('assignments_' + patientId, assignments);
+  if(changed && !_segunda) rcReconciliar(patientId, sheetData, true);   // 2.ª volta: os nomes aprendidos agora podem associar mais respostas
   return changed;
 }
 // Resposta registada ANTES do pedido, ainda não atribuída a nenhuma aplicação (para confirmação manual)
@@ -2342,6 +2376,7 @@ function rcRespostaAnterior(patientId, idx, sheetData){
   const recip = String(a.recipient || '').toLowerCase().trim();
   const usadas = {};
   assignments.forEach(x => { if(x.rowKey) usadas[x.rowKey] = true; });
+  _rcNomes = rcAprenderNomes(assignments, sheetData, code);
   const rows = rcLinhasDoPaciente(sheetData, aba, code).filter(r => !usadas[r.key] && r.dia && rcMatchResp(r.r, aba, recip));
   return rows.length ? rows[rows.length - 1] : null;
 }
