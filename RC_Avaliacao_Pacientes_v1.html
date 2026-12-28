@@ -549,6 +549,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--gray-bg); color: va
         <div class="detail-name" id="detail-name">—</div>
         <div class="detail-meta" id="detail-meta">—</div>
       </div>
+      <button class="btn btn-sm" id="btn-edit-dob">✎ Corrigir data de nascimento</button>
       <button class="btn btn-danger btn-sm" id="btn-delete-patient">🗑 Apagar</button>
     </div>
 
@@ -8763,6 +8764,34 @@ function createPatient() {
   renderPatients();
 }
 
+// 28/12/2026 · corrigir a data de nascimento (e o código) sem apagar a ficha
+function corrigirNascimento(id) {
+  const p = store.get('patient_' + id);
+  if(!p) return;
+  const txt = prompt('Data de nascimento correta de ' + p.name + ' (dd/mm/aaaa):', formatDob(p.dob));
+  if(txt === null) return;
+  const m = txt.trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  const d = m ? new Date(+m[3], +m[2]-1, +m[1]) : null;
+  if(!d || d.getDate() !== +m[1] || d.getMonth() !== +m[2]-1 || d > new Date() || +m[3] < 1900) { alert('Data inválida. Use o formato dd/mm/aaaa.'); return; }
+  const dob = m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  if(dob === p.dob) return;
+  const antigo = p.code;
+  const novo = generateCode(p.firstName || p.name, p.lastName || '', dob);
+  const dup = rcAcharDuplicado({ code:novo, firstName:p.firstName, lastName:p.lastName, name:p.name, dob }, id);
+  if(dup) { alert('Já existe outra ficha com estes dados: ' + dup.name + ' · ' + dup.code + '. Nada foi alterado.'); return; }
+  if(!confirm('Alterar a data para ' + formatDob(dob) + '?\nCódigo: ' + antigo + ' → ' + novo)) return;
+  p.dob = dob;
+  p.code = novo;
+  p.codigosAnteriores = (p.codigosAnteriores || []).concat(antigo);
+  store.set('patient_' + id, p);
+  const lista = store.get('assignments_' + id) || [];
+  lista.forEach(a => { if(a.rowKey) a.rowKey = a.rowKey.split('|').map(x => x === antigo ? novo : x).join('|'); });
+  store.set('assignments_' + id, lista);
+  openPatient(id);
+  renderPatients(document.getElementById('search-input')?.value || '');
+  alert('Ficha corrigida.\n\n1. Na folha RC_Dados_Clínicos, substitua ' + antigo + ' por ' + novo + ' (Ctrl+H, Todas as folhas), se já houver respostas com o código antigo.\n2. Volte a enviar os links ainda por preencher.\n3. Carregue em «↻ Atualizar».');
+}
+
 function deletePatient(id) {
   const p = store.get('patient_' + id);
   if(!confirm(`Apagar "${p?.name}" e todos os seus dados?\nEsta ação não pode ser desfeita.`)) return;
@@ -9907,6 +9936,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Fechar detalhe paciente
   document.getElementById('close-patient-detail').addEventListener('click', () => closeModal('modal-patient-detail'));
+  document.getElementById('btn-edit-dob').addEventListener('click', () => { if(currentPatientId) corrigirNascimento(currentPatientId); });
   document.getElementById('btn-delete-patient').addEventListener('click', () => { if(currentPatientId) deletePatient(currentPatientId); });
 
   // Copiar código
