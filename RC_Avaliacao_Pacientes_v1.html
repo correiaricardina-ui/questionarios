@@ -2183,10 +2183,12 @@ const RC_NC_G = {
               };
 const RC_RC_G = {
                 'SWAN':['Relação'],'BRIEF_Pais':['Relação'],'SCARED_R_PAIS':['Relação'],
-                'SPAS_Pais':['Relação'],'SPAS_Prof':['Relação'],'QC_Coparentalidade':['Respondente'],
+                'SPAS_Pais':['Relação'],'SPAS_Prof':['Relação'],'QC_Coparentalidade':['Respondente','Versao'], // fix 28/12/2026: «Versao» indica Mãe/Pai
                 'CSAS_P':['Relação']
               };
 function rcSm(a,b){ if(!a||!b) return false;
+  // fix 28/12/2026: ignorar acentos (ex.: a folha grava «Mae» e o destinatário é «Mãe»)
+  const semAc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); a = semAc(a); b = semAc(b);
   return a.includes(b)||b.includes(a)||
     a.split(/[\s\/\(\)]+/).some(w=>w.length>3&&b.includes(w))||
     b.split(/[\s\/\(\)]+/).some(w=>w.length>3&&a.includes(w)); }
