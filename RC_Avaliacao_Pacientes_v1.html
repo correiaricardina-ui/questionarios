@@ -705,6 +705,36 @@ const QID_TO_ABA = {
   'q_njre_qr': 'NJRE_Q_R',
   // ── OCTCDQ (v164) ──
   'q_octcdq': 'OCTCDQ',
+  // ── PAQ (v181) ──
+  'q_paq': 'PAQ',
+  // ── QCA-RC (v180) ──
+  'q_qca_rc': 'QCA_RC',
+  // ── TEIQue-ASF (v179) ──
+  'q_teique_asf': 'TEIQue_ASF',
+  // ── Mood (v178) ──
+  'q_mood': 'Mood_Questionnaire',
+  // ── SCL (v177) ──
+  'q_scl': 'SCL',
+  // ── AQC (v176) ──
+  'q_aqc': 'AQC_Alexitimia',
+  // ── BFI melhor amigo (v175) ──
+  'q_bfi_amigo': 'BFI_Amigo',
+  // ── IRPA (v174) ──
+  'q_irpa': 'IRPA',
+  // ── Coping agressões (v173) ──
+  'q_coping_agr': 'Coping_Agressoes',
+  // ── PEC pais (v172) ──
+  'q_pec_p': 'PEC_Pais',
+  // ── EmQue (v171) ──
+  'q_emque_p': 'EmQue_Pais',
+  'q_emque_e': 'EmQue_Educador',
+  'q_emqueca': 'EmQue_CA',
+  // ── BSGQ (v170) ──
+  'q_bsgq': 'BSGQ',
+  // ── MEQ pais (v169) ──
+  'q_meq_p': 'MEQ_Pais',
+  // ── EAQ30 (v168) ──
+  'q_eaq30': 'EAQ30',
   // ── PRAG (v166) ──
   'q_prag': 'PRAG',
   // ── ASA27 (v157) ──
@@ -1067,6 +1097,52 @@ const SYNC_KEY_TO_ABA = {
   // ── OCTCDQ (v164) ──
   'octcdq': 'OCTCDQ',
   'OCTCDQ': 'OCTCDQ',
+  // ── PAQ (v181) ──
+  'paq': 'PAQ',
+  'PAQ': 'PAQ',
+  // ── QCA-RC (v180) ──
+  'qca_rc': 'QCA_RC',
+  'QCA_RC': 'QCA_RC',
+  // ── TEIQue-ASF (v179) ──
+  'teique_asf': 'TEIQue_ASF',
+  'TEIQue_ASF': 'TEIQue_ASF',
+  // ── Mood (v178) ──
+  'mood': 'Mood_Questionnaire',
+  'Mood_Questionnaire': 'Mood_Questionnaire',
+  // ── SCL (v177) ──
+  'scl': 'SCL',
+  'SCL': 'SCL',
+  // ── AQC (v176) ──
+  'aqc': 'AQC_Alexitimia',
+  'AQC_Alexitimia': 'AQC_Alexitimia',
+  // ── BFI melhor amigo (v175) ──
+  'bfi_amigo': 'BFI_Amigo',
+  'BFI_Amigo': 'BFI_Amigo',
+  // ── IRPA (v174) ──
+  'irpa': 'IRPA',
+  'IRPA': 'IRPA',
+  // ── Coping agressões (v173) ──
+  'coping_agr': 'Coping_Agressoes',
+  'Coping_Agressoes': 'Coping_Agressoes',
+  // ── PEC pais (v172) ──
+  'pec_p': 'PEC_Pais',
+  'PEC_Pais': 'PEC_Pais',
+  // ── EmQue (v171) ──
+  'emque_p': 'EmQue_Pais',
+  'EmQue_Pais': 'EmQue_Pais',
+  'emque_e': 'EmQue_Educador',
+  'EmQue_Educador': 'EmQue_Educador',
+  'emqueca': 'EmQue_CA',
+  'EmQue_CA': 'EmQue_CA',
+  // ── BSGQ (v170) ──
+  'bsgq': 'BSGQ',
+  'BSGQ': 'BSGQ',
+  // ── MEQ pais (v169) ──
+  'meq_p': 'MEQ_Pais',
+  'MEQ_Pais': 'MEQ_Pais',
+  // ── EAQ30 (v168) ──
+  'eaq30': 'EAQ30',
+  'EAQ30': 'EAQ30',
   // ── PRAG (v166) ──
   'prag': 'PRAG',
   'PRAG': 'PRAG',
@@ -2445,6 +2521,22 @@ function initCatalog() {
     { id:'q_njre_qr', name:'NJRE-Q-R — Experiências «Não Completamente Corretas», Revisto (19 itens, autorrelato; adultos; exploratória)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/NJRE_Q_R_v1.html', syncKey:'njre_qr', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Descrever experiências de que algo não está como deveria (último mês) e a gravidade da mais recente no adulto. Tradução exploratória, sem normas nem pontos de corte; não rastreia POC e não é diagnóstico.', domains:['Experiências referidas','Gravidade'], ageMin:216, ageMax:null },
     { id:'q_octcdq', name:'OC-TCDQ — Dimensões Nucleares do Traço Obsessivo-Compulsivo (20 itens, autorrelato; adultos; exploratória)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/OC_TCDQ_v1.html', syncKey:'octcdq', area:'Ansiedade, Depressão & Internalização', ageRange:'≥ 18 anos', objective:'Descrever os traços de incompletude e de evitamento de dano no adulto. Tradução exploratória, sem normas nem pontos de corte; chave dos itens inferida; não mede sintomas e não é diagnóstico.', domains:['Incompletude','Evitamento de dano','Total'], ageMin:216, ageMax:null },
     { id:'q_prag', name:'PRAG — Bateria informal de Pragmática e Cognição Social (6 blocos; aplicação clínica; 8–18 anos; experimental)', dest:['Aplicador clínico'], link:'https://correiaricardina-ui.github.io/questionarios/PRAG_Bateria_Pragmatica_v2.html', syncKey:'prag', area:'Neurodesenvolvimento', ageRange:'8–18 anos', objective:'Observar a pragmática e a cognição social com aplicação, gravação e validação pelo clínico. Instrumento informal, sem normas; não é diagnóstico.', domains:['Linguagem figurada','Implicaturas e pedidos indiretos','Teoria da mente avançada','Ajuste de registo','Role-play','Conversação'], ageMin:96, ageMax:227 },
+    { id:'q_eaq30', name:'EAQ-30 — Questionário de Consciência Emocional «O que eu sinto» (30 itens, autorrelato; 10–16 anos)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/EAQ30_v1.html', syncKey:'eaq30', area:'Regulação Emocional & Coping', ageRange:'10–16 anos', objective:'Descrever a consciência emocional (diferenciar, partilhar, não esconder e analisar emoções, consciência corporal e atenção às emoções dos outros). Sem normas nem pontos de corte; leitura descritiva, não é diagnóstico.', domains:['Diferenciar emoções','Partilha verbal','Não esconder emoções','Consciência corporal','Atender às emoções dos outros','Analisar as próprias emoções'], ageMin:120, ageMax:203 },
+    { id:'q_meq_p', name:'MEQ — Questionário de Emoções Morais, versão para pais (25 itens; 30–78 meses)', dest:['Mãe','Pai','Enc. Educação'], link:'https://correiaricardina-ui.github.io/questionarios/MEQ_Pais_v1.html', syncKey:'meq_p', area:'Regulação Emocional & Coping', ageRange:'30–78 meses', objective:'Descrever manifestações de vergonha, culpa e orgulho na primeira infância, nos últimos dois meses. Referências holandesas só orientativas; sem normas portuguesas nem pontos de corte; não é diagnóstico.', domains:['Vergonha','Culpa','Orgulho'], ageMin:30, ageMax:78 },
+    { id:'q_bsgq', name:'BSGQ — «O que sentirias?», vergonha e culpa (12 histórias, autorrelato; 9–15 anos)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/BSGQ_v1.html', syncKey:'bsgq', area:'Regulação Emocional & Coping', ageRange:'9–15 anos', objective:'Descrever a intensidade de culpa e de vergonha antecipadas em situações imaginadas. Referências do grupo ouvinte de Broekhof et al. só orientativas; tradução sem validação; sem pontos de corte; não é diagnóstico.', domains:['Culpa','Vergonha'], ageMin:108, ageMax:191 },
+    { id:'q_emque_p', name:'EmQue — Questionário de Empatia, versão para pais (20 itens; primeira infância)', dest:['Mãe', 'Pai', 'Enc. Educação'], link:'https://correiaricardina-ui.github.io/questionarios/EmQue_Pais_v1.html', syncKey:'emque_p', area:'Regulação Emocional & Coping', ageRange:'1–6 anos (referências: 41–82 meses)', objective:'Descrever sinais de empatia na criança pequena (contágio emocional, atenção aos sentimentos, ações pró-sociais). Referências orientativas; tradução própria sem validação; sem pontos de corte.', domains:['Contágio emocional', 'Atenção aos sentimentos', 'Ações pró-sociais'], ageMin:12, ageMax:82 },
+    { id:'q_emque_e', name:'EmQue — Questionário de Empatia, versão para educadores (20 itens; primeira infância)', dest:['Educador(a)', 'Professor(a)'], link:'https://correiaricardina-ui.github.io/questionarios/EmQue_Educador_v1.html', syncKey:'emque_e', area:'Regulação Emocional & Coping', ageRange:'1–6 anos', objective:'Descrever sinais de empatia observados pelo educador. Sem referências nem pontos de corte; tradução própria sem validação; não é diagnóstico.', domains:['Contágio emocional', 'Atenção aos sentimentos', 'Ações pró-sociais'], ageMin:12, ageMax:82 },
+    { id:'q_emqueca', name:'EmQue-CA — Questionário de Empatia para Crianças e Jovens (18 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/EmQueCA_v1.html', syncKey:'emqueca', area:'Regulação Emocional & Coping', ageRange:'10–15 anos', objective:'Descrever a empatia afetiva, a empatia cognitiva e a motivação pró-social em autorrelato. Leitura descritiva, sem pontos de corte; não é diagnóstico.', domains:['Empatia afetiva', 'Empatia cognitiva', 'Motivação pró-social'], ageMin:120, ageMax:191 },
+    { id:'q_pec_p', name:'PEC — Falar sobre emoções em família (8 itens; pais)', dest:['Mãe', 'Pai', 'Enc. Educação'], link:'https://correiaricardina-ui.github.io/questionarios/PEC_Pais_v1.html', syncKey:'pec_p', area:'Família & Parentalidade', ageRange:'2–6 anos', objective:'Descrever a comunicação sobre emoções referida pelos pais. Referências holandesas só orientativas; tradução própria sem validação; sem pontos de corte.', domains:['Comunicação emocional'], ageMin:24, ageMax:83 },
+    { id:'q_coping_agr', name:'Coping — «O que farias?», estratégias perante agressões de colegas (34 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/Coping_Agressoes_v1.html', syncKey:'coping_agr', area:'Regulação Emocional & Coping', ageRange:'8–13 anos', objective:'Descrever as estratégias que a criança refere usar perante agressões de colegas e sinalizar se a situação está a acontecer. Sem normas nem pontos de corte; tradução própria sem validação.', domains:['Resolução de problemas', 'Procura de apoio social', 'Externalização', 'Internalização', 'Distração', 'Desvalorização'], ageMin:96, ageMax:167 },
+    { id:'q_irpa', name:'IRPA — «Magoei alguém porque…», agressividade reativa e proativa (36 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/IRPA_v1.html', syncKey:'irpa', area:'Externalização & Comportamento', ageRange:'9–15 anos', objective:'Descrever comportamentos agressivos nas últimas 4 semanas e os seus motivos, distinguindo agressão reativa e proativa. Referências neerlandesas só orientativas; tradução sem validação; sem pontos de corte.', domains:['Agressividade reativa', 'Agressividade proativa'], ageMin:108, ageMax:191 },
+    { id:'q_bfi_amigo', name:'BFI — Best Friend Index, «O meu melhor amigo» (18 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/BFI_Amigo_v1.html', syncKey:'bfi_amigo', area:'Competências Sociais & Assertividade', ageRange:'9–13 anos', objective:'Descrever as características positivas e negativas da relação com o melhor amigo. Referências neerlandesas só orientativas; tradução sem validação; sem pontos de corte.', domains:['Características positivas', 'Características negativas'], ageMin:108, ageMax:167 },
+    { id:'q_aqc', name:'AQC — Questionário de Alexitimia para Crianças (20 itens, autorrelato; exploratório)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/AQC_Alexitimia_v1.html', syncKey:'aqc', area:'Regulação Emocional & Coping', ageRange:'8–17 anos', objective:'Descrever dificuldades autorrelatadas em identificar e descrever sentimentos. Uso individual apenas exploratório e qualitativo: sem normas nem pontos de corte; os autores não o recomendam para rastreio.', domains:['Identificar sentimentos', 'Descrever sentimentos', 'Pensamento orientado para o exterior', 'Total'], ageMin:96, ageMax:215 },
+    { id:'q_scl', name:'SCL — Somatic Complaint List, «O que sentes no teu corpo» (11 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/SCL_v1.html', syncKey:'scl', area:'Ansiedade, Depressão & Internalização', ageRange:'8–16 anos', objective:'Descrever a frequência de queixas somáticas nas últimas 4 semanas. Sem normas nem pontos de corte; não distingue causa orgânica e funcional; tradução própria sem validação.', domains:['Queixas somáticas'], ageMin:96, ageMax:203 },
+    { id:'q_mood', name:'Mood Questionnaire — «Como te tens sentido?» (20 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/Mood_v1.html', syncKey:'mood', area:'Regulação Emocional & Coping', ageRange:'8–16 anos', objective:'Descrever a frequência de medo, alegria, raiva e tristeza nas últimas 4 semanas. Sem normas nem pontos de corte; tradução própria sem validação; não sustenta diagnóstico.', domains:['Medo', 'Alegria', 'Raiva', 'Tristeza'], ageMin:96, ageMax:203 },
+    { id:'q_teique_asf', name:'TEIQue-ASF — Inteligência Emocional Traço, forma breve para adolescentes (30 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/TEIQue_ASF_v1.html', syncKey:'teique_asf', area:'Regulação Emocional & Coping', ageRange:'11–17 anos', objective:'Descrever a inteligência emocional traço autopercebida. Uso comercial proibido; versão portuguesa sem validação; sem normas nem pontos de corte; não sustenta diagnóstico.', domains:['Global', 'Bem-estar', 'Autocontrolo', 'Emocionalidade', 'Sociabilidade'], ageMin:132, ageMax:215 },
+    { id:'q_qca_rc', name:'QCA-RC — «Como lido com o que me acontece», coerência (12 itens, autorrelato; exploratório)', dest:['Paciente', 'Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/QCA_RC_v1.html', syncKey:'qca_rc', area:'Regulação Emocional & Coping', ageRange:'12–17 anos', objective:'Apoiar a entrevista sobre compreensão, gestão e significado. Instrumento próprio, sem estudos psicométricos; não usar para rastreio, diagnóstico, decisão clínica ou medição de mudança.', domains:['Compreensão', 'Gestão', 'Significado', 'Total'], ageMin:144, ageMax:215 },
+    { id:'q_paq', name:'PAQ — Questionário de Alexitimia de Perth (24 itens, autorrelato)', dest:['Paciente', 'Jovem avaliado', 'Próprio'], link:'https://correiaricardina-ui.github.io/questionarios/PAQ_v1.html', syncKey:'paq', area:'Regulação Emocional & Coping', ageRange:'11 ou mais anos', objective:'Descrever dificuldades autorrelatadas na identificação e descrição de emoções agradáveis e desagradáveis e na atenção às emoções. Sem normas portuguesas; referência australiana indicativa; não é diagnóstico.', domains:['N-DIF', 'P-DIF', 'N-DDF', 'P-DDF', 'G-EOT', 'Total'], ageMin:132, ageMax:971 },
     { id:'q_asa27', name:'ASA-27 — Ansiedade de separação no adulto (27 itens, autorrelato)', dest:['Paciente'], link:'https://correiaricardina-ui.github.io/questionarios/ASA27_v1.html', syncKey:'asa27', area:'Ansiedade, Depressão & Internalização', ageRange:'18–80 anos', objective:'Descrever a frequência de sintomas de ansiedade de separação no adulto. Adaptação linguística PT-PT (não é a versão validada de 2021); sem normas nem pontos de corte.', domains:['Total (0–81)','Itens a explorar'], ageMin:216, ageMax:971 },
     { id:'q_iccn', name:'ICCN — Inventário Clínico de Conflitos no Namoro (modelo CADRI; autorrelato do adolescente, aplicado em sessão)', dest:['Paciente','Jovem avaliado'], link:'https://correiaricardina-ui.github.io/questionarios/ICCN_v1.html', syncKey:'iccn', area:'Risco, Autolesão & Psicopatologia Geral', ageRange:'13–19 anos (autorrelato, aplicação em sessão)', objective:'Inventário clínico de rastreio, em autorrelato do adolescente e aplicado em sessão, sobre conflitos e comportamentos abusivos no namoro, segundo o modelo CADRI (Wolfe et al., 2001; CADRI-P, Lucas, Pinheiro & Simões, 2017), com itens de redação original. 36 situações em cinco subescalas (violência física, verbal-emocional, relacional e de poder, no ciberespaço e sexual), cada uma respondida em duas direções (eu fiz / o(a) parceiro(a) fez) na escala N/A/F (nunca, às vezes, frequentemente = 0/1/2). Total 0–72 por direção. Inclui 10 estratégias positivas de resolução de conflitos, fora do total. Sem normas nem pontos de corte: o nível de alerta (vermelho, amarelo, sem alertas de item, sem comportamentos) deriva de regras de item e de sinais de validade, e orienta a entrevista e o protocolo de risco, não substitui a avaliação clínica. Comparação indicativa, não normativa, com a Tabela 5 do CADRI-P para violência física, verbal-emocional e sexual. A interpretação clínica é da psicóloga.', domains:['Violência física (0–14)','Violência verbal-emocional (0–18)','Violência relacional e de poder (0–16)','Violência no ciberespaço (0–14)','Violência sexual (0–10)','Total por direção (0–72)','Estratégias positivas (0–20, fora do total)','Nível de alerta por direção'], ageMin:156, ageMax:239 },
     // ── PHQ-15 · Questionário de Sintomas Somáticos (v140) — 3 versões; ageMin/ageMax em MESES ──
@@ -3919,6 +4011,22 @@ function initCatalog() {
       'q_njre_qr': { link:'https://correiaricardina-ui.github.io/questionarios/NJRE_Q_R_v1.html', syncKey:'njre_qr' },
       'q_octcdq': { link:'https://correiaricardina-ui.github.io/questionarios/OC_TCDQ_v1.html', syncKey:'octcdq' },
       'q_prag': { link:'https://correiaricardina-ui.github.io/questionarios/PRAG_Bateria_Pragmatica_v2.html', syncKey:'prag' },
+      'q_eaq30': { link:'https://correiaricardina-ui.github.io/questionarios/EAQ30_v1.html', syncKey:'eaq30' },
+      'q_meq_p': { link:'https://correiaricardina-ui.github.io/questionarios/MEQ_Pais_v1.html', syncKey:'meq_p' },
+      'q_bsgq': { link:'https://correiaricardina-ui.github.io/questionarios/BSGQ_v1.html', syncKey:'bsgq' },
+      'q_emque_p': { link:'https://correiaricardina-ui.github.io/questionarios/EmQue_Pais_v1.html', syncKey:'emque_p' },
+      'q_emque_e': { link:'https://correiaricardina-ui.github.io/questionarios/EmQue_Educador_v1.html', syncKey:'emque_e' },
+      'q_emqueca': { link:'https://correiaricardina-ui.github.io/questionarios/EmQueCA_v1.html', syncKey:'emqueca' },
+      'q_pec_p': { link:'https://correiaricardina-ui.github.io/questionarios/PEC_Pais_v1.html', syncKey:'pec_p' },
+      'q_coping_agr': { link:'https://correiaricardina-ui.github.io/questionarios/Coping_Agressoes_v1.html', syncKey:'coping_agr' },
+      'q_irpa': { link:'https://correiaricardina-ui.github.io/questionarios/IRPA_v1.html', syncKey:'irpa' },
+      'q_bfi_amigo': { link:'https://correiaricardina-ui.github.io/questionarios/BFI_Amigo_v1.html', syncKey:'bfi_amigo' },
+      'q_aqc': { link:'https://correiaricardina-ui.github.io/questionarios/AQC_Alexitimia_v1.html', syncKey:'aqc' },
+      'q_scl': { link:'https://correiaricardina-ui.github.io/questionarios/SCL_v1.html', syncKey:'scl' },
+      'q_mood': { link:'https://correiaricardina-ui.github.io/questionarios/Mood_v1.html', syncKey:'mood' },
+      'q_teique_asf': { link:'https://correiaricardina-ui.github.io/questionarios/TEIQue_ASF_v1.html', syncKey:'teique_asf' },
+      'q_qca_rc': { link:'https://correiaricardina-ui.github.io/questionarios/QCA_RC_v1.html', syncKey:'qca_rc' },
+      'q_paq': { link:'https://correiaricardina-ui.github.io/questionarios/PAQ_v1.html', syncKey:'paq' },
       'q_asa27': { link:'https://correiaricardina-ui.github.io/questionarios/ASA27_v1.html', syncKey:'asa27' },
       'q_iccn': { link:'https://correiaricardina-ui.github.io/questionarios/ICCN_v1.html', syncKey:'iccn' },
       'q_fssip': { link:'https://correiaricardina-ui.github.io/questionarios/FSSIP_PT_v1.html', syncKey:'fssip' },
@@ -4478,6 +4586,166 @@ function initCatalog() {
         store.set('q_octcdq', _d_octcdq);
         store.set('q_' + 'q_octcdq', _d_octcdq);
         catalog.push('q_octcdq');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── PAQ (v181) ──
+    if(!catalog.includes('q_paq')) {
+      const _d_paq = defaults.find(d => d.id === 'q_paq');
+      if(_d_paq) {
+        store.set('q_paq', _d_paq);
+        store.set('q_' + 'q_paq', _d_paq);
+        catalog.push('q_paq');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── QCA_RC (v180) ──
+    if(!catalog.includes('q_qca_rc')) {
+      const _d_qca_rc = defaults.find(d => d.id === 'q_qca_rc');
+      if(_d_qca_rc) {
+        store.set('q_qca_rc', _d_qca_rc);
+        store.set('q_' + 'q_qca_rc', _d_qca_rc);
+        catalog.push('q_qca_rc');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── TEIQue_ASF (v179) ──
+    if(!catalog.includes('q_teique_asf')) {
+      const _d_teique_asf = defaults.find(d => d.id === 'q_teique_asf');
+      if(_d_teique_asf) {
+        store.set('q_teique_asf', _d_teique_asf);
+        store.set('q_' + 'q_teique_asf', _d_teique_asf);
+        catalog.push('q_teique_asf');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── Mood_Questionnaire (v178) ──
+    if(!catalog.includes('q_mood')) {
+      const _d_mood = defaults.find(d => d.id === 'q_mood');
+      if(_d_mood) {
+        store.set('q_mood', _d_mood);
+        store.set('q_' + 'q_mood', _d_mood);
+        catalog.push('q_mood');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── SCL (v177) ──
+    if(!catalog.includes('q_scl')) {
+      const _d_scl = defaults.find(d => d.id === 'q_scl');
+      if(_d_scl) {
+        store.set('q_scl', _d_scl);
+        store.set('q_' + 'q_scl', _d_scl);
+        catalog.push('q_scl');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── AQC_Alexitimia (v176) ──
+    if(!catalog.includes('q_aqc')) {
+      const _d_aqc = defaults.find(d => d.id === 'q_aqc');
+      if(_d_aqc) {
+        store.set('q_aqc', _d_aqc);
+        store.set('q_' + 'q_aqc', _d_aqc);
+        catalog.push('q_aqc');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── BFI_Amigo (v175) ──
+    if(!catalog.includes('q_bfi_amigo')) {
+      const _d_bfi_amigo = defaults.find(d => d.id === 'q_bfi_amigo');
+      if(_d_bfi_amigo) {
+        store.set('q_bfi_amigo', _d_bfi_amigo);
+        store.set('q_' + 'q_bfi_amigo', _d_bfi_amigo);
+        catalog.push('q_bfi_amigo');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── IRPA (v174) ──
+    if(!catalog.includes('q_irpa')) {
+      const _d_irpa = defaults.find(d => d.id === 'q_irpa');
+      if(_d_irpa) {
+        store.set('q_irpa', _d_irpa);
+        store.set('q_' + 'q_irpa', _d_irpa);
+        catalog.push('q_irpa');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── Coping_Agressoes (v173) ──
+    if(!catalog.includes('q_coping_agr')) {
+      const _d_coping_agr = defaults.find(d => d.id === 'q_coping_agr');
+      if(_d_coping_agr) {
+        store.set('q_coping_agr', _d_coping_agr);
+        store.set('q_' + 'q_coping_agr', _d_coping_agr);
+        catalog.push('q_coping_agr');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── PEC_Pais (v172) ──
+    if(!catalog.includes('q_pec_p')) {
+      const _d_pec_p = defaults.find(d => d.id === 'q_pec_p');
+      if(_d_pec_p) {
+        store.set('q_pec_p', _d_pec_p);
+        store.set('q_' + 'q_pec_p', _d_pec_p);
+        catalog.push('q_pec_p');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EmQue_Pais (v171) ──
+    if(!catalog.includes('q_emque_p')) {
+      const _d_emque_p = defaults.find(d => d.id === 'q_emque_p');
+      if(_d_emque_p) {
+        store.set('q_emque_p', _d_emque_p);
+        store.set('q_' + 'q_emque_p', _d_emque_p);
+        catalog.push('q_emque_p');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EmQue_Educador (v171) ──
+    if(!catalog.includes('q_emque_e')) {
+      const _d_emque_e = defaults.find(d => d.id === 'q_emque_e');
+      if(_d_emque_e) {
+        store.set('q_emque_e', _d_emque_e);
+        store.set('q_' + 'q_emque_e', _d_emque_e);
+        catalog.push('q_emque_e');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EmQue_CA (v171) ──
+    if(!catalog.includes('q_emqueca')) {
+      const _d_emqueca = defaults.find(d => d.id === 'q_emqueca');
+      if(_d_emqueca) {
+        store.set('q_emqueca', _d_emqueca);
+        store.set('q_' + 'q_emqueca', _d_emqueca);
+        catalog.push('q_emqueca');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── BSGQ (v170) ──
+    if(!catalog.includes('q_bsgq')) {
+      const _d_bsgq = defaults.find(d => d.id === 'q_bsgq');
+      if(_d_bsgq) {
+        store.set('q_bsgq', _d_bsgq);
+        store.set('q_' + 'q_bsgq', _d_bsgq);
+        catalog.push('q_bsgq');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── MEQ pais (v169) ──
+    if(!catalog.includes('q_meq_p')) {
+      const _d_meqp = defaults.find(d => d.id === 'q_meq_p');
+      if(_d_meqp) {
+        store.set('q_meq_p', _d_meqp);
+        store.set('q_' + 'q_meq_p', _d_meqp);
+        catalog.push('q_meq_p');
+        store.set('catalog', catalog);
+      }
+    }
+    // ── EAQ30 (v168) ──
+    if(!catalog.includes('q_eaq30')) {
+      const _d_eaq30 = defaults.find(d => d.id === 'q_eaq30');
+      if(_d_eaq30) {
+        store.set('q_eaq30', _d_eaq30);
+        store.set('q_' + 'q_eaq30', _d_eaq30);
+        catalog.push('q_eaq30');
         store.set('catalog', catalog);
       }
     }
@@ -7680,6 +7948,134 @@ function formatScoreSummary(scores, syncKey) {
     const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
     if(_g('Total') != null) {
       return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">ASA-27 total ' + _g('Total') + '/81' + (_g('Media_Item') != null ? ' &middot; m&eacute;dia ' + _g('Media_Item') : '') + (_g('N_Itens_2_3') != null ? ' &middot; itens &ge;2: ' + _g('N_Itens_2_3') : '') + '</span>' + (_g('Perfil_Focal') === 'Sim' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">perfil focal</span>' : '');
+    }
+  }
+  // ── PAQ (v181) ─ descritivo em azul ──
+  if(syncKey === 'paq') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['S_N_DIF','S_P_DIF','S_N_DDF','S_P_DDF','S_G_EOT','S_TOTAL'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">PAQ N-DIF ' + _v('S_N_DIF') + ' &middot; P-DIF ' + _v('S_P_DIF') + ' &middot; N-DDF ' + _v('S_N_DDF') + ' &middot; P-DDF ' + _v('S_P_DDF') + ' &middot; G-EOT ' + _v('S_G_EOT') + ' &middot; total ' + _v('S_TOTAL') + '</span>' + ' <span style="font-size:0.72rem;color:var(--blue);">(somas)</span>';
+    }
+  }
+  // ── QCA_RC (v180) ─ descritivo em azul ──
+  if(syncKey === 'qca_rc') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_C','M_G','M_S','M_T'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">QCA-RC compreensão ' + _v('M_C') + ' &middot; gestão ' + _v('M_G') + ' &middot; significado ' + _v('M_S') + ' &middot; total ' + _v('M_T') + '</span>' + ' <span style="font-size:0.72rem;color:var(--blue);">(exploratório)</span>';
+    }
+  }
+  // ── TEIQue_ASF (v179) ─ descritivo em azul ──
+  if(syncKey === 'teique_asf') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_T','M_WB','M_SC','M_EM','M_SO'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">TEIQue-ASF global ' + _v('M_T') + ' &middot; bem-estar ' + _v('M_WB') + ' &middot; autocontrolo ' + _v('M_SC') + ' &middot; emocionalidade ' + _v('M_EM') + ' &middot; sociabilidade ' + _v('M_SO') + '</span>' + (Number(_g('Item12')) >= 5 ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">&#9888; item 12</span>' : '');
+    }
+  }
+  // ── Mood_Questionnaire (v178) ─ descritivo em azul ──
+  if(syncKey === 'mood') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_ME','M_AL','M_RA','M_TR'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">Mood medo ' + _v('M_ME') + ' &middot; alegria ' + _v('M_AL') + ' &middot; raiva ' + _v('M_RA') + ' &middot; tristeza ' + _v('M_TR') + '</span>' + '';
+    }
+  }
+  // ── SCL (v177) ─ descritivo em azul ──
+  if(syncKey === 'scl') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['S_TOT','M_TOT'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">SCL soma ' + _v('S_TOT') + ' &middot; média ' + _v('M_TOT') + '</span>' + '';
+    }
+  }
+  // ── AQC_Alexitimia (v176) ─ descritivo em azul ──
+  if(syncKey === 'aqc') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['S_DIF','S_DDF','S_EOT','S_TOTAL'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">AQC DIF ' + _v('S_DIF') + ' &middot; DDF ' + _v('S_DDF') + ' &middot; EOT ' + _v('S_EOT') + ' &middot; total ' + _v('S_TOTAL') + '</span>' + ' <span style="font-size:0.72rem;color:var(--blue);">(somas; exploratório)</span>';
+    }
+  }
+  // ── BFI_Amigo (v175) ─ descritivo em azul ──
+  if(syncKey === 'bfi_amigo') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_CP','M_CN'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">BFI melhor amigo positivas ' + _v('M_CP') + ' &middot; negativas ' + _v('M_CN') + '</span>' + (Number(_g('Item18')) >= 3 ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">&#9888; item 18</span>' : '') + (_g('Tem_Amigo') === 'Não' ? ' &middot; sem melhor amigo/a' : '');
+    }
+  }
+  // ── IRPA (v174) ─ descritivo em azul ──
+  if(syncKey === 'irpa') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_REA','M_PRO'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">IRPA reativa ' + _v('M_REA') + ' &middot; proativa ' + _v('M_PRO') + '</span>' + (Number(_g('N_Bullying')) > 0 ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">&#9888; bullying</span>' : '');
+    }
+  }
+  // ── Coping_Agressoes (v173) ─ descritivo em azul ──
+  if(syncKey === 'coping_agr') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_RES','M_APO','M_EXT','M_INT','M_DIS','M_DES'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">Coping resolução ' + _v('M_RES') + ' &middot; apoio ' + _v('M_APO') + ' &middot; externalização ' + _v('M_EXT') + ' &middot; internalização ' + _v('M_INT') + ' &middot; distração ' + _v('M_DIS') + ' &middot; desvalorização ' + _v('M_DES') + '</span>' + (_g('Ja_Aconteceu') === 'Agora' ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">&#9888; a acontecer agora</span>' : '');
+    }
+  }
+  // ── PEC_Pais (v172) ─ descritivo em azul ──
+  if(syncKey === 'pec_p') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_TOT'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">PEC comunicação emocional ' + _v('M_TOT') + '</span>';
+    }
+  }
+  // ── EmQue_Pais (v171) ─ descritivo em azul ──
+  if(syncKey === 'emque_p') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_PT_C','M_PT_A','M_PT_P'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EmQue pais contágio ' + _v('M_PT_C') + ' &middot; atenção ' + _v('M_PT_A') + ' &middot; pró-social ' + _v('M_PT_P') + '</span>';
+    }
+  }
+  // ── EmQue_Educador (v171) ─ descritivo em azul ──
+  if(syncKey === 'emque_e') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_PT_C','M_PT_A','M_PT_P'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EmQue educador contágio ' + _v('M_PT_C') + ' &middot; atenção ' + _v('M_PT_A') + ' &middot; pró-social ' + _v('M_PT_P') + '</span>';
+    }
+  }
+  // ── EmQue_CA (v171) ─ descritivo em azul ──
+  if(syncKey === 'emqueca') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_AF','M_CO','M_PR'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EmQue-CA afetiva ' + _v('M_AF') + ' &middot; cognitiva ' + _v('M_CO') + ' &middot; pró-social ' + _v('M_PR') + '</span>';
+    }
+  }
+  // ── BSGQ (v170) ─ médias 1–3, descritivo em azul ──
+  if(syncKey === 'bsgq') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_CU','M_VE'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">BSGQ culpa ' + _v('M_CU') + ' &middot; vergonha ' + _v('M_VE') + '</span>';
+    }
+  }
+  // ── MEQ pais (v169) ─ médias 0–2 em azul; vermelho só no alerta dos itens 7/12 ──
+  if(syncKey === 'meq_p') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_VE','M_CU','M_OR'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">MEQ vergonha ' + _v('M_VE') + ' &middot; culpa ' + _v('M_CU') + ' &middot; orgulho ' + _v('M_OR') + '</span>' + (_g('Alerta_Itens') != null ? ' <span style="font-size:0.78rem;color:var(--red);font-weight:700;">&#9888; itens 7/12</span>' : '');
+    }
+  }
+  // ── EAQ30 (v168) ─ médias 1–3, descritivo em azul ──
+  if(syncKey === 'eaq30') {
+    const _g = function(k){ const v = scores[k] != null ? scores[k] : scores[k.toLowerCase()]; return (v != null && v !== '') ? v : null; };
+    const _v = function(k){ const v = _g(k); return v != null ? String(v).replace('.', ',') : '–'; };
+    if(['M_ADIF6','M_ATALK','M_AHIDE','M_ABOD','M_AOTH','M_AOWN'].some(function(k){ return _g(k) != null; })) {
+      return '<span style="font-size:0.78rem;color:var(--blue);font-weight:700;">EAQ-30 ADIF-6 ' + _v('M_ADIF6') + ' &middot; ATALK ' + _v('M_ATALK') + ' &middot; AHIDE ' + _v('M_AHIDE') + ' &middot; ABOD ' + _v('M_ABOD') + ' &middot; AOTH ' + _v('M_AOTH') + ' &middot; AOWN ' + _v('M_AOWN') + '</span>';
     }
   }
   // ── PRAG (v166) ─ descritivo em azul ──
